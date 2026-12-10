@@ -15,8 +15,6 @@ const spread = (count: number, half: number) =>
  * build_reference_overhead.py; the GLB itself is unchanged. */
 const TOGGLES: Record<string, { id: string; detents?: number[] }> = {
   CAB_UTIL: { id: 'cabUtil' }, IFE_PASS: { id: 'ifePass' },
-  // Second APU GEN switch: APU generator to transfer bus 2.
-  APU_2_BUS: { id: 'APU_GENERATOR_2' },
   WINDOW_HEAT_2: { id: 'windowHeat3' }, WINDOW_HEAT_3: { id: 'windowHeat4' },
   PROBE_HEAT_FO: { id: 'probeHeat2' }, RECIRC_0: { id: 'recircFanL' }, RECIRC_1: { id: 'recircFanR' },
   ALTERNATE_FLAPS_LEVER: { id: 'altFlapsPosition', detents: [-TOGGLE, 0, TOGGLE] },
@@ -65,6 +63,16 @@ export function bindReferenceHardware(root: THREE.Object3D) {
     const node = find('STATIC_TOGGLE_' + name);
     if (node) Object.assign(node.userData, { controlId: id, controlType: 'toggle', detentAngles: detents ?? [-TOGGLE, TOGGLE],
       ...(detents ? { minimum: 0, maximum: detents.length - 1, step: 1 } : {}) });
+  }
+  // Both APU GEN switches are spring-loaded to neutral like GEN 1/2: ON
+  // connects the APU generator to that switch's transfer bus, OFF disconnects
+  // it, and the bus state is shown by the APU GEN OFF BUS / SOURCE OFF lights.
+  for (const [name, id] of [['CTRL_APU_GENERATOR', 'APU_GENERATOR'], ['STATIC_TOGGLE_APU_2_BUS', 'APU_GENERATOR_2']] as const) {
+    const node = find(name);
+    if (!node) continue;
+    delete node.userData.detentAngles; delete node.userData.detentLabels;
+    Object.assign(node.userData, { controlId: id, controlType: 'generatorCommand',
+      commandAngles: [-TOGGLE, 0, TOGGLE], commandLabels: ['OFF', 'NEUTRAL', 'ON'] });
   }
   for (const [name, { id, detents }] of Object.entries(ROCKERS)) {
     const node = find('STATIC_ROCKER_' + name);

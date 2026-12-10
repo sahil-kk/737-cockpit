@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useAircraftStore, type AircraftStore } from '@/store/aircraftStore';
@@ -11,6 +11,8 @@ import dimensions from '@/cockpit/homebuilder-dimensions.json';
 import { Legend, useFlash } from './AftOverhead';
 import { nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
+import { RADIOS, RADIO_COARSE_CLICKS, formatAdf, formatComm, formatNav, stepStandby, type RadioUnit } from '@/simulation/systems/radios';
+import { CARGO_DET_DETENTS, WXR_MODES, pedestalOutputs } from '@/simulation/systems/pedestal';
 
 /* Aft (P8) electronic pedestal in the standard Boeing NG arrangement:
  * VHF COMM / NAV / ADF radios, two audio control panels, WX radar, ATC,
@@ -166,71 +168,124 @@ function Toggle({ at, up = true, onClick }: { at: [number, number]; up?: boolean
   </group>;
 }
 
-const freq = (khz: number) => (khz / 1000).toFixed(3);
-const navFreq = (v: number) => (v / 100).toFixed(2);
+/** Lit legend lens over the plate, bound to a lamp id for the live audit. */
+function LitLegend({ at, size, id, on, color, label, offColor = '#3b3f42' }: {
+  at: [number, number]; size: [number, number]; id: string; on: boolean; color: string; label: string; offColor?: string;
+}) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(size[0] * 16); canvas.height = Math.round(size[1] * 16);
+    const c = canvas.getContext('2d')!;
+    c.setTransform(16, 0, 0, 16, 0, 0);
+    text(c, label, size[0] / 2, size[1] / 2, Math.min(2.4, size[1] * .32, size[0] / (Math.max(...label.split('\n').map(l => l.length)) * .75)), 'center', '#ffffff');
+    const t = new THREE.CanvasTexture(canvas);
+    // The module's child group mirrors y; keep the lettering upright.
+    t.flipY = false;
+    return t;
+  }, [label, size]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <group position={[at[0], at[1], .12]}>
+    <mesh><planeGeometry args={size} /><meshBasicMaterial color="#0b0d0e" /></mesh>
+    <mesh position={[0, 0, .05]} userData={{ annunciator: id }}>
+      <planeGeometry args={size} />
+      <meshStandardMaterial map={texture} emissiveMap={texture} transparent depthWrite={false}
+        color={on ? color : offColor} emissive={on ? color : '#000000'} emissiveIntensity={on ? 1.3 : 0} />
+    </mesh>
+  </group>;
+}
 
-function CommPanel({ title, x, z, live, active, standby }: { title: string; x: number; z: number; live?: boolean; active: number; standby: number }) {
+/** Push button / guard that holds while pressed and releases anywhere. */
+function useHold(id: string) {
+  useEffect(() => {
+    const release = () => { const s = useAircraftStore.getState(); if (s.overhead.controls[id as keyof typeof s.overhead.controls]) operateControl(s, id, 0); };
+    window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
+    return () => { window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', release); window.removeEventListener('blur', release); };
+  }, [id]);
+}
+function HoldHit({ at, size, name, controlId }: { at: [number, number]; size: [number, number]; name: string; controlId: string }) {
+  useHold(controlId);
+  return <mesh name={name} userData={{ controlId, controlType: 'momentary' }} position={[at[0], at[1], 1]} {...pointer}
+    onPointerDown={e => { e.stopPropagation(); if (e.button !== 0) return; operateControl(useAircraftStore.getState(), controlId, 1); void playControlSound('push'); }}>
+    <boxGeometry args={[size[0], size[1], 2]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} />
+  </mesh>;
+}
+
+const controlSetter = (id: string) => (dir: 1 | -1, st: AircraftStore) =>
+  operateControl(st, id, nextControlValue(st, id, st.overhead.controls[id as keyof typeof st.overhead.controls], 1, dir < 0));
+
+/** Frequency head shared by VHF COMM, VHF NAV and ADF: active/standby
+ * windows, transfer switch and concentric standby tuner. */
+function RadioHeadPanel({ title, x, z, unit, format, color = '#ffb347', children, extra }: {
+  title: string; x: number; z: number; unit: RadioUnit; format: (v: number) => string; color?: string;
+  children?: ReactNode; extra?: (c: Ctx) => void;
+}) {
+  const radio = RADIOS[unit];
   const on = useAircraftStore(s => overheadOutputs(s).dc);
-  return <Module name={`PEDESTAL_${title.replaceAll(' ', '_')}`} x={x} z={z} d={60} signature={`${on}${active}${standby}`} draw={(c, w, h) => {
+  const active = useAircraftStore(s => s.overhead.controls[radio.active]);
+  const standby = useAircraftStore(s => s.overhead.controls[radio.standby]);
+  const sig = useAircraftStore(s => extra ? JSON.stringify([s.overhead.controls.adfMode, s.overhead.controls.adfTone]) : '');
+  const tune = (clicks: number): Step => (dir, s) => operateControl(s, radio.standby,
+    stepStandby(radio, s.overhead.controls[radio.standby], dir * clicks));
+  return <Module name={`PEDESTAL_${title.replaceAll(' ', '_')}`} x={x} z={z} d={60} signature={`${on}${active}${standby}${sig}`} draw={(c, w, h) => {
     plate(c, w, h);
     text(c, 'ACTIVE', 33, 7.5, 2.2); text(c, 'STANDBY', 113, 7.5, 2.2);
-    lcd(c, 9, 11, 48, 15, freq(active), on, '#7dffb0'); lcd(c, 89, 11, 48, 15, freq(standby), on, '#7dffb0');
+    lcd(c, 9, 11, 48, 15, format(active), on, color); lcd(c, 89, 11, 48, 15, format(standby), on, color);
     text(c, 'TFR', 73, 9, 2.2);
     text(c, title, 73, 53, 2.8);
-    button(c, 9, 38, 16, 9, 'TEST');
-    text(c, 'MHz', 106, 52, 1.9); text(c, 'kHz', 124, 52, 1.9);
+    extra?.(c);
   }}>
-    <Toggle at={[73, 19]} onClick={live ? () => operateControl(useAircraftStore.getState(), 'comSwap', 1) : undefined} />
-    <Concentric at={[115, 41]} name={live ? 'CTRL_comStandby' : undefined}
-      outer={live ? (dir, s) => operateControl(s, 'comStandby', nextControlValue(s, 'comStandby', s.overhead.controls.comStandby, 40, dir < 0)) : () => {}}
-      inner={live ? (dir, s) => operateControl(s, 'comStandby', nextControlValue(s, 'comStandby', s.overhead.controls.comStandby, 1, dir < 0)) : () => {}} />
+    <Toggle at={[73, 19]} />
+    <Hit at={[73, 19]} size={[10, 12]} name={`CTRL_radioSwap_${unit}`} controlId={`radioSwap:${unit}`}
+      onClick={() => operateControl(useAircraftStore.getState(), `radioSwap:${unit}`, 1)} />
+    <Concentric at={[115, 41]} name={`CTRL_${radio.standby}`} outer={tune(RADIO_COARSE_CLICKS[unit])} inner={tune(1)} />
+    {children}
   </Module>;
 }
 
-function NavPanel({ title, x, z, live, active, standby }: { title: string; x: number; z: number; live?: boolean; active: number; standby: number }) {
-  const on = useAircraftStore(s => overheadOutputs(s).dc);
-  return <Module name={`PEDESTAL_${title.replaceAll(' ', '_')}`} x={x} z={z} d={60} signature={`${on}${active}${standby}`} draw={(c, w, h) => {
-    plate(c, w, h);
-    text(c, 'ACTIVE', 33, 7.5, 2.2); text(c, 'STANDBY', 113, 7.5, 2.2);
-    lcd(c, 12, 11, 42, 15, navFreq(active), on); lcd(c, 92, 11, 42, 15, navFreq(standby), on);
-    text(c, 'TFR', 73, 9, 2.2);
-    text(c, title, 73, 53, 2.8);
-    button(c, 9, 38, 16, 9, 'TEST');
-  }}>
-    <Toggle at={[73, 19]} onClick={live ? () => operateControl(useAircraftStore.getState(), 'navSwap', 1) : undefined} />
-    <Concentric at={[115, 41]}
-      outer={live ? (dir, s) => operateControl(s, 'navStandby', nextControlValue(s, 'navStandby', s.overhead.controls.navStandby, 20, dir < 0)) : () => {}}
-      inner={live ? (dir, s) => operateControl(s, 'navStandby', nextControlValue(s, 'navStandby', s.overhead.controls.navStandby, 1, dir < 0)) : () => {}} />
-  </Module>;
+function CommPanel({ title, x, z, unit }: { title: string; x: number; z: number; unit: RadioUnit }) {
+  return <RadioHeadPanel title={title} x={x} z={z} unit={unit} format={formatComm} color="#7dffb0"
+    extra={c => { button(c, 9, 38, 16, 9, 'TEST'); text(c, 'MHz', 106, 52, 1.9); text(c, 'kHz', 124, 52, 1.9); }} />;
 }
 
+function NavPanel({ title, x, z, unit }: { title: string; x: number; z: number; unit: RadioUnit }) {
+  return <RadioHeadPanel title={title} x={x} z={z} unit={unit} format={formatNav} extra={c => button(c, 9, 38, 16, 9, 'TEST')} />;
+}
+
+/** ADF head: ANT / ADF mode and BFO TONE switches; tuning only, no bearing. */
 function AdfPanel({ x, z }: { x: number; z: number }) {
-  const on = useAircraftStore(s => overheadOutputs(s).dc);
-  return <Module name="PEDESTAL_ADF" x={x} z={z} d={60} signature={`${on}`} draw={(c, w, h) => {
-    plate(c, w, h);
-    text(c, 'ACTIVE', 33, 7.5, 2.2); text(c, 'STANDBY', 113, 7.5, 2.2);
-    lcd(c, 14, 11, 38, 15, '352.0', on); lcd(c, 94, 11, 38, 15, '1250.0', on);
-    text(c, 'TFR', 73, 9, 2.2); text(c, 'ADF', 73, 53, 2.8);
-    text(c, 'ANT   ADF', 30, 37, 2); text(c, 'TONE', 30, 49, 2);
+  const mode = useAircraftStore(s => s.overhead.controls.adfMode);
+  const tone = useAircraftStore(s => s.overhead.controls.adfTone);
+  const flip = (id: 'adfMode' | 'adfTone') => () => { const s = useAircraftStore.getState(); operateControl(s, id, s.overhead.controls[id] ? 0 : 1); };
+  return <RadioHeadPanel title="ADF" x={x} z={z} unit="adf" format={formatAdf} extra={c => {
+    text(c, 'ADF', 22, 32, 1.9); text(c, 'ANT', 22, 49, 1.9);
+    text(c, 'TONE', 48, 32, 1.9); text(c, 'OFF', 48, 49, 1.9);
   }}>
-    <Toggle at={[73, 19]} /><Toggle at={[22, 43]} /><Concentric at={[115, 41]} outer={() => {}} inner={() => {}} />
-  </Module>;
+    <Toggle at={[22, 40]} up={!!mode} /><Toggle at={[48, 40]} up={!!tone} />
+    <Hit at={[22, 40]} size={[10, 12]} name="CTRL_adfMode" controlId="adfMode" onClick={flip('adfMode')} />
+    <Hit at={[48, 40]} size={[10, 12]} name="CTRL_adfTone" controlId="adfTone" onClick={flip('adfTone')} />
+  </RadioHeadPanel>;
 }
 
 const MIC = ['VHF 1', 'VHF 2', 'VHF 3', 'HF 1', 'HF 2', 'FLT', 'SVC', 'PA', 'SAT 1', 'SAT 2'];
 const RECEIVERS = ['NAV 1', 'NAV 2', 'ADF 1', 'ADF 2', 'MKR', 'SPKR'];
 
-/** Audio control panel: mic selectors with CALL lights, receiver volume rows. */
-function AudioControlPanel({ x, z, live, title }: { x: number; z: number; live?: boolean; title: string }) {
+/** Audio control panel: mic selectors with CALL lights, receiver volume rows.
+ * Each seat has its own VHF 1 mic select and speaker; CALL lights show on both. */
+function AudioControlPanel({ x, z, seat, title }: { x: number; z: number; seat: 'captain' | 'fo'; title: string }) {
   const s = useAircraftStore();
   const out = overheadOutputs(s);
+  const ped = pedestalOutputs(s);
   const calls = callLights(s);
-  const transmit = !!live && out.radioTransmit, speaker = !!live && out.speaker;
-  const sig = `${out.dc}${transmit}${speaker}${live && calls.cabin}${live && calls.ground}`;
+  const fo = seat === 'fo';
+  const transmit = fo ? ped.foTransmit : out.radioTransmit, speaker = fo ? ped.foSpeaker : out.speaker;
+  const transmitId = fo ? 'foTransmit' : 'radioTransmit', speakerId = fo ? 'foSpeaker' : 'speaker';
+  const current = (id: string, st: AircraftStore) => id === 'radioTransmit' ? st.audio.radioTransmitOn
+    : id === 'speaker' ? st.audio.speakerOn : !!st.overhead.controls[id as 'foTransmit' | 'foSpeaker'];
+  const sig = `${out.dc}${transmit}${speaker}${calls.cabin}${calls.ground}`;
   const pitch = 13.6, x0 = 5;
-  return <Module name={`PEDESTAL_${title.replaceAll(' ', '_')}`} x={x} z={z} d={116} signature={sig} draw={(c, w, h) => {
+  return <Module name={`PEDESTAL_${title.replaceAll(' ', '_').replaceAll('/', '')}`} x={x} z={z} d={116} signature={sig} draw={(c, w, h) => {
     plate(c, w, h);
-    MIC.forEach((label, i) => button(c, x0 + i * pitch, 6, 12, 13, label, '', live && out.dc && (label === 'SVC' && calls.cabin || label === 'FLT' && calls.ground)));
+    MIC.forEach((label, i) => button(c, x0 + i * pitch, 6, 12, 13, label, '', out.dc && (label === 'SVC' && calls.cabin || label === 'FLT' && calls.ground)));
     MIC.forEach((label, i) => text(c, label, x0 + 6 + i * pitch, 42, 1.8));
     RECEIVERS.forEach((label, i) => text(c, label, 12 + i * 17, 70, 1.9));
     text(c, 'V   B   R', 115, 54, 2); text(c, 'ALT', 122, 82, 1.8); text(c, 'NORM', 122, 101, 1.8);
@@ -241,17 +296,15 @@ function AudioControlPanel({ x, z, live, title }: { x: number; z: number; live?:
     {RECEIVERS.map((_, i) => <Knob key={i} at={[12 + i * 17, 60]} r={4.6} h={5.5} color={i === 5 ? '#2b2f33' : KNOB} />)}
     <Knob at={[115, 64]} r={5} h={6} />
     <Toggle at={[30, 92]} /><Toggle at={[72, 92]} /><Toggle at={[122, 92]} />
-    {live && <>
-      <Lamp at={[x0 + 6, 7.5]} size={[10, 3]} id="radioTransmit" on={transmit} color="#9bf3ff" />
-      <Hit at={[x0 + 6, 12.5]} size={[12, 13]} name="CTRL_radioTransmit" controlId="radioTransmit"
-        onClick={() => { const st = useAircraftStore.getState(); operateControl(st, 'radioTransmit', st.audio.radioTransmitOn ? 0 : 1); }} />
-      <Lamp at={[97, 52]} size={[5, 2]} id="speaker" on={speaker} color="#9bf3ff" />
-      <Hit at={[97, 60]} size={[10, 10]} name="CTRL_speaker" controlId="speaker"
-        onClick={() => { const st = useAircraftStore.getState(); operateControl(st, 'speaker', st.audio.speakerOn ? 0 : 1); }} />
-      {([['ground', 5], ['cabin', 6]] as const).map(([from, i]) =>
-        <Hit key={from} at={[x0 + 6 + i * pitch, 12.5]} size={[12, 13]} name={`CTRL_call_${from}`} controlId={`call_${from}`}
-          onClick={() => useAircraftStore.getState().acknowledgeCall(from)} />)}
-    </>}
+    <Lamp at={[x0 + 6, 7.5]} size={[10, 3]} id={transmitId} on={transmit} color="#9bf3ff" />
+    <Hit at={[x0 + 6, 12.5]} size={[12, 13]} name={`CTRL_${transmitId}`} controlId={transmitId}
+      onClick={() => { const st = useAircraftStore.getState(); operateControl(st, transmitId, current(transmitId, st) ? 0 : 1); }} />
+    <Lamp at={[97, 52]} size={[5, 2]} id={speakerId} on={speaker} color="#9bf3ff" />
+    <Hit at={[97, 60]} size={[10, 10]} name={`CTRL_${speakerId}`} controlId={speakerId}
+      onClick={() => { const st = useAircraftStore.getState(); operateControl(st, speakerId, current(speakerId, st) ? 0 : 1); }} />
+    {([['ground', 5], ['cabin', 6]] as const).map(([from, i]) =>
+      <Hit key={from} at={[x0 + 6 + i * pitch, 12.5]} size={[12, 13]} name={`CTRL_call_${from}${fo ? '_fo' : ''}`} controlId={`call_${from}`}
+        onClick={() => useAircraftStore.getState().acknowledgeCall(from)} />)}
   </Module>;
 }
 
@@ -281,32 +334,64 @@ function AtcPanel({ x, z }: { x: number; z: number }) {
   </Module>;
 }
 
+/** Weather radar control: mode push buttons, antenna tilt and gain. The
+ * selections are stored; no radar returns are drawn on the NDs. */
 function WeatherRadarPanel({ x, z }: { x: number; z: number }) {
-  return <Module name="PEDESTAL_WXR" x={x} z={z} d={58} signature="static" draw={(c, w, h) => {
+  const s = useAircraftStore();
+  const ped = pedestalOutputs(s);
+  const { wxrTilt, wxrGain } = s.overhead.controls;
+  return <Module name="PEDESTAL_WXR" x={x} z={z} d={58} signature={`${ped.dc}${wxrTilt}`} draw={(c, w, h) => {
     plate(c, w, h);
-    ['TEST', 'WX', 'WX/T', 'MAP'].forEach((label, i) => button(c, 36 + i * 19, 6, 16, 10, label));
     text(c, 'TILT', 18, 22, 2); dial(c, 18, 38, 8, ['15 UP', '0', '15 DN'], 160, 1.6);
     text(c, 'GAIN', 128, 22, 2); dial(c, 128, 38, 8, ['MIN', 'CAL', 'MAX'], 160, 1.6);
+    if (ped.dc) text(c, `${Math.abs(wxrTilt)}° ${wxrTilt > 0 ? 'UP' : wxrTilt < 0 ? 'DN' : ''}`, 73, 36, 2.2, 'center', '#7dffb0');
     text(c, 'WXR', 73, 52, 2.8);
   }}>
-    <Knob at={[18, 38]} r={5.5} h={6} /><Knob at={[128, 38]} r={5.5} h={6} angle={.8} />
+    {WXR_MODES.map((label, i) => <group key={label}>
+      <LitLegend at={[44 + i * 19, 11]} size={[16, 10]} id={`wxr_${label}`} on={ped.wxrMode === label} color="#d8f6ff" label={label} />
+      <Hit at={[44 + i * 19, 11]} size={[16, 10]} name={`CTRL_wxrMode_${i}`} controlId="wxrMode"
+        onClick={() => operateControl(useAircraftStore.getState(), 'wxrMode', i)} />
+    </group>)}
+    <Knob at={[18, 38]} r={5.5} h={6} name="CTRL_wxrTilt" angle={THREE.MathUtils.degToRad(-wxrTilt / 15 * 80)} onStep={controlSetter('wxrTilt')} />
+    <Knob at={[128, 38]} r={5.5} h={6} name="CTRL_wxrGain" angle={THREE.MathUtils.degToRad(-80 + wxrGain * 16)} onStep={controlSetter('wxrGain')} />
   </Module>;
 }
 
+/** Cargo fire module: DET SELECT, TEST, FWD/AFT ARM (red warning + white
+ * ARMED), guarded DISCH and DETECTOR FAULT. */
 function CargoFirePanel({ x, z }: { x: number; z: number }) {
+  const s = useAircraftStore();
+  const ped = pedestalOutputs(s);
+  const { cargoDetFwd, cargoDetAft } = s.overhead.controls;
+  const [guardOpen, setGuardOpen] = useState(false);
+  const arm = (id: 'cargoArmFwd' | 'cargoArmAft') => () => { const st = useAircraftStore.getState(); operateControl(st, id, st.overhead.controls[id] ? 0 : 1); };
   return <Module name="PEDESTAL_CARGO_FIRE" x={x} z={z} d={64} signature="static" draw={(c, w, h) => {
     plate(c, w, h);
     text(c, 'DET SELECT', 30, 6, 2);
-    dial(c, 18, 20, 5, ['A', 'ORM', 'B'], 120, 1.7); dial(c, 42, 20, 5, ['A', 'ORM', 'B'], 120, 1.7);
+    dial(c, 18, 20, 5, [...CARGO_DET_DETENTS], 120, 1.7); dial(c, 42, 20, 5, [...CARGO_DET_DETENTS], 120, 1.7);
     text(c, 'FWD', 18, 30, 1.8); text(c, 'AFT', 42, 30, 1.8);
-    button(c, 62, 6, 16, 10, 'TEST');
-    rect(c, 86, 6, 22, 12, '#3a0d0b', '#111'); text(c, 'FWD', 97, 10, 2, 'center', '#c9706b'); text(c, 'ARMED', 97, 14.5, 1.6, 'center', '#c9706b');
-    rect(c, 112, 6, 22, 12, '#3a0d0b', '#111'); text(c, 'AFT', 123, 10, 2, 'center', '#c9706b'); text(c, 'ARMED', 123, 14.5, 1.6, 'center', '#c9706b');
-    rect(c, 86, 26, 48, 10, '#2c3034', '#111'); text(c, 'DISCH', 110, 31, 2.2, 'center', '#c99a5a');
-    rect(c, 62, 26, 16, 10, '#2c3034', '#111'); text(c, 'DETECTOR\nFAULT', 70, 31, 1.4, 'center', '#c99a5a');
     text(c, 'CARGO FIRE', 73, 57, 2.6);
   }}>
-    <Knob at={[18, 20]} r={3.4} h={5} /><Knob at={[42, 20]} r={3.4} h={5} />
+    <Knob at={[18, 20]} r={3.4} h={5} name="CTRL_cargoDetFwd" angle={THREE.MathUtils.degToRad(-60 + cargoDetFwd * 60)} onStep={controlSetter('cargoDetFwd')} />
+    <Knob at={[42, 20]} r={3.4} h={5} name="CTRL_cargoDetAft" angle={THREE.MathUtils.degToRad(-60 + cargoDetAft * 60)} onStep={controlSetter('cargoDetAft')} />
+    <LitLegend at={[70, 11]} size={[16, 10]} id="cargoTest" on={!!s.overhead.controls.cargoFireTest && ped.dc} color="#ffffff" label="TEST" />
+    <HoldHit at={[70, 11]} size={[16, 10]} name="CTRL_cargoFireTest" controlId="cargoFireTest" />
+    {(['Fwd', 'Aft'] as const).map((zone, i) => <group key={zone}>
+      <LitLegend at={[97 + i * 26, 9.5]} size={[22, 7]} id={`cargoWarning${zone}`} on={ped[`cargoWarning${zone}`]} color="#ff3b30" label={zone.toUpperCase()} />
+      <LitLegend at={[97 + i * 26, 16]} size={[22, 5]} id={`cargoArmed${zone}`} on={ped[`cargoArmed${zone}`]} color="#ffffff" label="ARMED" />
+      <Hit at={[97 + i * 26, 12]} size={[22, 12]} name={`CTRL_cargoArm${zone}`} controlId={`cargoArm${zone}`} onClick={arm(`cargoArm${zone}`)} />
+    </group>)}
+    <LitLegend at={[70, 31]} size={[16, 10]} id="cargoDetectorFault" on={ped.cargoDetectorFault} color="#ffb000" label={'DETECTOR\nFAULT'} />
+    <LitLegend at={[110, 31]} size={[48, 10]} id="cargoDischarged" on={ped.cargoDischarged} color="#ffb000" label="DISCH" />
+    {/* Red guard: first click lifts it, a click on the exposed switch discharges and the guard closes. */}
+    <group position={[110, 26, 0]} rotation={[guardOpen ? -1.1 : 0, 0, 0]}>
+      <mesh name="CTRL_cargoDischargeGuard" position={[0, 5, 3]} {...pointer}
+        onClick={e => { e.stopPropagation(); setGuardOpen(!guardOpen); void playControlSound('toggle'); }}>
+        <boxGeometry args={[50, 12, 2]} /><meshStandardMaterial color="#b3241f" roughness={.5} transparent opacity={.55} />
+      </mesh>
+    </group>
+    {guardOpen && <Hit at={[110, 31]} size={[48, 10]} name="CTRL_cargoDischarge" controlId="cargoDischarge"
+      onClick={() => { operateControl(useAircraftStore.getState(), 'cargoDischarge', 1); setGuardOpen(false); }} />}
   </Module>;
 }
 
@@ -343,26 +428,43 @@ function TrimPanel({ x, z }: { x: number; z: number }) {
   </Module>;
 }
 
+const PEDESTAL_LIGHTS = [['FLOOD', 'pedFlood'], ['PANEL', 'pedPanel'], ['AFT ELEC', 'aftElecLight']] as const;
+/** Pedestal flood / panel / aft electronic panel dimmers (selection only). */
 function LightingPanel({ x, z }: { x: number; z: number }) {
-  return <Module name="PEDESTAL_LIGHTING" x={x} z={z} d={64} signature="static" draw={(c, w, h) => {
-    plate(c, w, h);
-    ['FLOOD', 'PANEL', 'AFT ELEC'].forEach((label, i) => { text(c, label, 25 + i * 48, 8, 2); dial(c, 25 + i * 48, 28, 8, ['OFF', 'BRT'], 200, 1.6); });
-    text(c, 'PEDESTAL LIGHTS', 73, 56, 2.4);
+  const c = useAircraftStore(s => s.overhead.controls);
+  return <Module name="PEDESTAL_LIGHTING" x={x} z={z} d={64} signature="static" draw={(ctx, w, h) => {
+    plate(ctx, w, h);
+    PEDESTAL_LIGHTS.forEach(([label], i) => { text(ctx, label, 25 + i * 48, 8, 2); dial(ctx, 25 + i * 48, 28, 8, ['OFF', 'BRT'], 200, 1.6); });
+    text(ctx, 'PEDESTAL LIGHTS', 73, 56, 2.4);
   }}>
-    {[0, 1, 2].map(i => <Knob key={i} at={[25 + i * 48, 28]} r={5.5} h={6} color="#d8d6cc" angle={.6} />)}
+    {PEDESTAL_LIGHTS.map(([, id], i) => <Knob key={id} at={[25 + i * 48, 28]} r={5.5} h={6} color="#d8d6cc" name={`CTRL_${id}`}
+      angle={THREE.MathUtils.degToRad(-100 + c[id] * 20)} onStep={controlSetter(id)} />)}
   </Module>;
 }
 
+/** EVAC command (guarded), flashing EVAC light and HORN SHUTOFF. */
 function EvacPanel({ x, z }: { x: number; z: number }) {
-  return <Module name="PEDESTAL_EVAC" x={x} z={z} d={64} signature="static" draw={(c, w, h) => {
-    plate(c, w, h);
-    rect(c, 18, 8, 26, 12, '#3a0d0b', '#111'); text(c, 'EVAC', 31, 14, 2.4, 'center', '#c9706b');
+  const s = useAircraftStore();
+  const ped = pedestalOutputs(s);
+  const command = !!s.overhead.controls.evacCommand;
+  const phase = useFlash(ped.evacLight);
+  const toggle = () => { const st = useAircraftStore.getState(); operateControl(st, 'evacCommand', st.overhead.controls.evacCommand ? 0 : 1); };
+  return <Module name="PEDESTAL_EVAC" x={x} z={z} d={64} signature="static" draw={(c) => {
+    plate(c, COLUMN * 1000, 64);
     text(c, 'COMMAND', 73, 8, 2); text(c, 'OFF      ON', 73, 30, 1.8);
-    button(c, 104, 8, 26, 12, 'HORN SHUTOFF');
     text(c, 'EVAC', 73, 56, 2.6);
   }}>
-    <mesh position={[73, 20, 4]}><boxGeometry args={[12, 10, 8]} /><meshStandardMaterial color="#b3241f" roughness={.5} /></mesh>
-    <Toggle at={[73, 20]} up={false} />
+    <LitLegend at={[31, 14]} size={[26, 12]} id="evacLight" on={ped.evacLight && phase} color="#ff3b30" label="EVAC" />
+    <LitLegend at={[117, 14]} size={[26, 12]} id="evacHornShutoff" on={ped.dc && !!s.overhead.controls.evacHornShutoff} color="#ffffff" label={'HORN\nSHUTOFF'} />
+    <Hit at={[117, 14]} size={[26, 12]} name="CTRL_evacHornShutoff" controlId="evacHornShutoff"
+      onClick={() => operateControl(useAircraftStore.getState(), 'evacHornShutoff', 1)} />
+    <group position={[73, 20, 0]} rotation={[command ? -1.1 : 0, 0, 0]}>
+      <mesh name="CTRL_evacCommand" userData={{ controlId: 'evacCommand', controlType: 'guardedSwitch' }} position={[0, 0, 4]} {...pointer}
+        onClick={e => { e.stopPropagation(); toggle(); void playControlSound('toggle'); }}>
+        <boxGeometry args={[12, 10, 8]} /><meshStandardMaterial color="#b3241f" roughness={.5} transparent opacity={command ? .6 : 1} />
+      </mesh>
+    </group>
+    <Toggle at={[73, 20]} up={command} />
   </Module>;
 }
 
@@ -448,21 +550,20 @@ function Housing() {
 }
 
 export function PedestalCabinPanels() {
-  const c = useAircraftStore(s => s.overhead.controls);
   return <>
     <Housing />
     <ParkingBrake />
     {/* Row 1 is the engine/APU fire panel (FirePanel). */}
-    <CommPanel title="VHF COMM 1" x={COL.capt} z={-.628} live active={c.comActive} standby={c.comStandby} />
+    <CommPanel title="VHF COMM 1" x={COL.capt} z={-.628} unit="com1" />
     <AdfPanel x={COL.centre} z={-.628} />
-    <CommPanel title="VHF COMM 2" x={COL.fo} z={-.628} active={121900} standby={124350} />
-    <NavPanel title="NAV 1" x={COL.capt} z={-.690} live active={c.navActive} standby={c.navStandby} />
-    <CommPanel title="VHF COMM 3" x={COL.centre} z={-.690} active={131550} standby={129125} />
-    <NavPanel title="NAV 2" x={COL.fo} z={-.690} active={11330} standby={10970} />
-    <AudioControlPanel title="CAPT AUDIO" x={COL.capt} z={-.781} live />
+    <CommPanel title="VHF COMM 2" x={COL.fo} z={-.628} unit="com2" />
+    <NavPanel title="NAV 1" x={COL.capt} z={-.690} unit="nav1" />
+    <CommPanel title="VHF COMM 3" x={COL.centre} z={-.690} unit="com3" />
+    <NavPanel title="NAV 2" x={COL.fo} z={-.690} unit="nav2" />
+    <AudioControlPanel title="CAPT AUDIO" x={COL.capt} z={-.781} seat="captain" />
     <WeatherRadarPanel x={COL.centre} z={-.752} />
     <AtcPanel x={COL.centre} z={-.811} />
-    <AudioControlPanel title="F/O AUDIO" x={COL.fo} z={-.781} />
+    <AudioControlPanel title="F/O AUDIO" x={COL.fo} z={-.781} seat="fo" />
     <CargoFirePanel x={COL.capt} z={-.875} />
     <TrimPanel x={COL.centre} z={-.875} />
     <DoorLockPanel x={COL.fo} z={-.875} />

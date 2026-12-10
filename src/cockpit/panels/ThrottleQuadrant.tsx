@@ -18,7 +18,16 @@ function control(object: THREE.Object3D): THREE.Object3D | undefined {
 
 export function ThrottleQuadrant() {
   const { scene } = useGLTF(PATH);
-  const model = useMemo(() => scene.clone(true), [scene]);
+  const model = useMemo(() => {
+    const clone = scene.clone(true);
+    // Real NG quadrants are dark grey; the black trim wheels keep their white stripes.
+    clone.traverse(o => {
+      if (!(o instanceof THREE.Mesh) || (o.material as THREE.Material).name !== 'Quadrant neutral grey paint') return;
+      o.material = (o.material as THREE.MeshStandardMaterial).clone();
+      (o.material as THREE.MeshStandardMaterial).color.set('#34383b');
+    });
+    return clone;
+  }, [scene]);
   const controls = useMemo(() => {
     const result: THREE.Object3D[] = [];
     model.traverse(o => { if (o.userData.controlId) result.push(o); });

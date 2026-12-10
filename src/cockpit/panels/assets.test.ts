@@ -84,14 +84,13 @@ describe('Blender runtime asset contract', () => {
       expect(node, name).toBeDefined();
       expect(node?.extras?.controlId, name).toBeUndefined();
     }
-    for (const id of ['GROUND_POWER', 'APU_GENERATOR']) {
-      expect(nodes.find((node) => node.name === `CTRL_${id}`)?.extras?.controlType).toBe('toggle');
-    }
+    expect(nodes.find((node) => node.name === 'CTRL_GROUND_POWER')?.extras?.controlType).toBe('toggle');
     expect(nodes.find((node) => node.name === 'CTRL_pressMode')?.extras?.controlType)
       .toBe('rotaryBinary');
     expect(nodes.find((node) => node.name === 'STATIC_LENS_PRESS_MANUAL')?.extras)
       .toMatchObject({ annunciator: 'PRESS_MANUAL', annunciatorColor: 'green' });
-    for (const id of ['GENERATOR_1','GENERATOR_2']) {
+    // GEN 1/2 and APU GEN are spring-loaded to neutral.
+    for (const id of ['GENERATOR_1','GENERATOR_2','APU_GENERATOR']) {
       expect(nodes.find(node=>node.extras?.controlId===id)?.extras).toMatchObject({controlType:'generatorCommand',commandLabels:['OFF','NEUTRAL','ON']});
     }
     for (const name of ['STATIC_TOGGLE_GEN_1_BUS','STATIC_TOGGLE_GEN_2_BUS']) {

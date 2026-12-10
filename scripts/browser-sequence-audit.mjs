@@ -392,6 +392,13 @@ try {
     aircraft.setApuSwitch(true);advance(61);aircraft.setApuGenerator(0,false);aircraft.setApuGenerator(1,false);`);
   await clickAt(`o=>o.userData.controlId==='APU_GENERATOR_2'`);
   await physical('APU GEN 2 switch puts the APU generator on transfer bus 2',s=>s.electrical.apuGenerator2On&&!s.electrical.apuGeneratorOn);
+  // APU GEN switches are spring-loaded: they return to neutral, and Shift-click commands OFF.
+  const apuGen2Angle=await evaluate(`${access}let n;fiber.scene.traverse(o=>{if(!n&&o.userData.controlId==='APU_GENERATOR_2')n=o;});return n.rotation.x;`);
+  await physical('APU GEN 2 springs back to neutral after release',()=>Math.abs(apuGen2Angle)<.05);
+  await clickAt(`o=>o.userData.controlId==='APU_GENERATOR_2'`,8);
+  await physical('Shift-click APU GEN 2 disconnects transfer bus 2',s=>!s.electrical.apuGenerator2On);
+  const apuEgt=await evaluate(`${access}return fiber.scene.getObjectByName('GAUGE_NEEDLE_PIVOT_APU_EGT')?.userData.apuEgt??-1;`);
+  await physical('APU EGT needle follows the running APU',()=>apuEgt>300&&apuEgt<700);
   await clickAt(`o=>o.userData.controlId==='cabUtil'`);
   await physical('reference CAB/UTIL toggle switches off',s=>s.overhead.controls.cabUtil===0);
   await clickAt(`o=>o.userData.controlId==='cabUtil'`);
@@ -424,6 +431,38 @@ try {
   await clickAt(`o=>o.name==='CTRL_parkingBrake'`);
   await physical('parking brake lever toggles',s=>s.overhead.controls.parkingBrake===(brake0?0:1));
   await clickAt(`o=>o.name==='CTRL_parkingBrake'`);
+  // Remaining pedestal modules are live.
+  const com2=(await snapshot()).overhead.controls;
+  await clickAt(`o=>o.name==='CTRL_radioSwap_com2'`);
+  await physical('VHF COMM 2 transfer switch swaps frequencies',s=>s.overhead.controls.com2Active===com2.com2Standby&&s.overhead.controls.com2Standby===com2.com2Active);
+  await clickAt(`o=>o.name==='CTRL_adfStandby_INNER'`);
+  await physical('ADF inner knob steps the standby 0.5 kHz',s=>s.overhead.controls.adfStandby===com2.adfStandby+5);
+  await clickAt(`o=>o.name==='CTRL_nav2Standby_INNER'`);
+  await physical('NAV 2 inner knob steps the standby 50 kHz',s=>s.overhead.controls.nav2Standby===com2.nav2Standby+5);
+  await clickAt(`o=>o.name==='CTRL_foTransmit'`);
+  await physical('F/O audio panel VHF 1 mic select lights',s=>s.overhead.controls.foTransmit===1&&s.lamps.foTransmit>0);
+  await clickAt(`o=>o.name==='CTRL_wxrMode_3'`);
+  await physical('WXR MAP selects and lights',s=>s.overhead.controls.wxrMode===3&&s.lamps.wxr_MAP>0&&s.lamps.wxr_WX===0);
+  const cargoTest=await pointAt(`o=>o.name==='CTRL_cargoFireTest'`);
+  await press(cargoTest); await wait(400);
+  await physical('held cargo fire TEST lights FWD and AFT',s=>s.overhead.controls.cargoFireTest===1&&s.lamps.cargoWarningFwd>0&&s.lamps.cargoWarningAft>0);
+  await release(cargoTest); await wait(400);
+  await physical('cargo fire TEST releases',s=>s.overhead.controls.cargoFireTest===0&&s.lamps.cargoWarningFwd===0);
+  await evaluate(`${access}aircraft.setCargoSmoke('aft',true);`);
+  await clickAt(`o=>o.name==='CTRL_cargoArmAft'`);
+  await clickAt(`o=>o.name==='CTRL_cargoDischargeGuard'`);
+  await clickAt(`o=>o.name==='CTRL_cargoDischarge'`);
+  await physical('guarded cargo DISCH into the ARMed aft hold puts out the smoke',s=>s.fireProtection.cargoBottleDischarged&&!s.fireProtection.cargoSmoke.aft&&s.lamps.cargoDischarged>0&&s.lamps.cargoArmedAft>0);
+  await evaluate(`${access}aircraft.setOverhead('cargoArmAft',0);if(aircraft.overhead.controls.fireBellCutout)aircraft.setOverhead('fireBellCutout',0);`);
+  await clickAt(`o=>o.name==='CTRL_evacCommand'`);
+  await physical('EVAC command on sounds the horn',s=>s.overhead.controls.evacCommand===1);
+  await clickAt(`o=>o.name==='CTRL_evacHornShutoff'`);
+  await physical('EVAC HORN SHUTOFF latches',s=>s.overhead.controls.evacHornShutoff===1);
+  await clickAt(`o=>o.name==='CTRL_evacCommand'`);
+  await physical('EVAC command off resets the shutoff',s=>s.overhead.controls.evacCommand===0&&s.overhead.controls.evacHornShutoff===0);
+  const furnishings=await evaluate(`${access}const f=fiber.scene.getObjectByName('COCKPIT_FURNISHINGS');let meshes=0;f?.traverse(o=>{if(o.isMesh)meshes++;});
+    return {meshes,tiller:fiber.scene.getObjectByName('NOSEWHEEL_TILLER')?.children.length??0};`);
+  await physical('tiller, mask boxes, cranks, EFBs, vents and dome lights are placed on the shell',()=>furnishings.tiller===1&&furnishings.meshes>=44);
   // Captain's split trim switches: hold both = nose up; release returns to neutral.
   await evaluate(`${access}for(const id of ['trimMainCutout','trimAutopilotCutout'])aircraft.setOverhead(id,0);`);
   const trim0=(await snapshot()).overhead.controls.stabilizerTrim;

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { FlightControls } from "@/cockpit/FlightControls";
 import { CockpitShell } from "@/cockpit/CockpitShell";
+import { CockpitFurnishings } from "@/cockpit/CockpitFurnishings";
 import { ReferenceOverhead } from "@/cockpit/panels/ReferenceOverhead";
 import { SystemPanels } from '@/cockpit/panels/SystemPanels';
 import { FrontPanel } from '@/cockpit/panels/FrontPanel';
@@ -33,6 +34,7 @@ export function Cockpit() {
 
       <Suspense fallback={null}>
         <CockpitShell />
+        <CockpitFurnishings />
         <AftOverhead />
         <AftOxygen />
         <group position={FLIGHT_CONTROL_POSITION} scale={FLIGHT_CONTROL_SCALE}><FlightControls /></group>

@@ -7,6 +7,7 @@ import { FUEL_PUMPS, type FuelPump } from '@/simulation/systems/fuel';
 import { NAVIGATION_SELECTORS } from '@/simulation/systems/navigation';
 import { fireHandleUnlocked } from '@/simulation/systems/fireProtection';
 import { aircraftElectricalState, electricalPower } from '@/simulation/systems/electrical';
+import { RADIOS, radioForStandby, stepStandby, type RadioUnit } from '@/simulation/systems/radios';
 
 export function controlValue(state: AircraftStore, id: string): number {
   if (id === 'trimWheelLeft' || id === 'trimWheelRight') return state.overhead.controls.stabilizerTrim;
@@ -82,6 +83,15 @@ export function operateControl(state: AircraftStore, id: string, value: number) 
     return;
   }
   if (id.startsWith('fmc:')) { state.pressFmcKey(id.slice(4)); return; }
+  // Transfer switch on any radio head: `radioSwap:com2`, `radioSwap:adf`, …
+  if (id.startsWith('radioSwap:')) {
+    const radio = RADIOS[id.slice(10) as RadioUnit];
+    if (!radio) return;
+    const c = state.overhead.controls;
+    const active = c[radio.active as OverheadControl], standby = c[radio.standby as OverheadControl];
+    state.setOverhead(radio.active as OverheadControl, standby); state.setOverhead(radio.standby as OverheadControl, active);
+    return;
+  }
   switch (id) {
     case 'trimWheelLeft': case 'trimWheelRight': state.setOverhead('stabilizerTrim', value); return;
     case 'GENERATOR_1': state.setEngineGenerator(0, Boolean(value)); return;
@@ -110,14 +120,10 @@ export function operateControl(state: AircraftStore, id: string, value: number) 
       if (value === 0) state.setApuSwitch(false);
       else if (value === 2) state.setApuSwitch(true);
       return;
-    case 'comSwap': {
-      const { comActive, comStandby } = state.overhead.controls;
-      state.setOverhead('comActive', comStandby); state.setOverhead('comStandby', comActive); return;
-    }
-    case 'navSwap': {
-      const { navActive, navStandby } = state.overhead.controls;
-      state.setOverhead('navActive', navStandby); state.setOverhead('navStandby', navActive); return;
-    }
+    case 'comSwap': operateControl(state, 'radioSwap:com1', 1); return;
+    case 'navSwap': operateControl(state, 'radioSwap:nav1', 1); return;
+    // Guarded DISCH push: fires the cargo bottle into the ARMed compartment.
+    case 'cargoDischarge': if (value) state.dischargeCargoBottle(); return;
     case 'throttle1': state.setThrottle(0, value); return;
     case 'throttle2': state.setThrottle(1, value); return;
     case 'flaps': {
@@ -196,8 +202,12 @@ export function nextControlValue(state: AircraftStore, id: string, current: numb
   if (id === 'verticalSpeed') return THREE.MathUtils.clamp(current + direction * 100, -6000, 6000);
   if (id === 'baroLeft' || id === 'baroRight' || id === 'baroStandby') return THREE.MathUtils.clamp(current + direction, 950, 1050);
   if (id === 'rangeLeft' || id === 'rangeRight') return THREE.MathUtils.clamp(current + direction * 5, 5, 640);
-  if (id === 'comStandby') return THREE.MathUtils.clamp(current + direction * 25, 118000, 136975);
-  if (id === 'navStandby') return THREE.MathUtils.clamp(current + direction * 5, 10800, 11795);
+  const radio = radioForStandby(id);
+  if (radio) return stepStandby(radio, current, direction);
+  if (id === 'wxrMode') return (current + (shift ? -1 : 1) + 4) % 4;
+  if (id === 'wxrTilt') return THREE.MathUtils.clamp(current + direction, -15, 15);
+  if (['wxrGain', 'pedFlood', 'pedPanel', 'aftElecLight'].includes(id)) return THREE.MathUtils.clamp(current + direction, 0, 10);
+  if (id === 'cargoDetFwd' || id === 'cargoDetAft') return (current + (shift ? -1 : 1) + 3) % 3;
   if (id.startsWith('xpdr') && id !== 'xpdrMode') return (current + direction + 8) % 8;
   if (id === 'xpdrMode') return THREE.MathUtils.clamp(current + direction, 0, 2);
   if (id === 'rudderTrim' || id === 'aileronTrim') return THREE.MathUtils.clamp(current + direction, -10, 10);

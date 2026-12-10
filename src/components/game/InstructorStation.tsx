@@ -29,6 +29,12 @@ export function InstructorStation() {
         <input type="checkbox" checked={f.loopFault[engine][loop]} onChange={e => s.setDetectorLoopFault(engine, loop, e.target.checked)} />
         engine {engine + 1} loop {loop ? 'B' : 'A'} fault</label>))}
       <label className={box}><input type="checkbox" checked={f.apuLoopFault} onChange={e => s.setApuLoopFault(e.target.checked)} /> APU detector fault</label>
+      {(['fwd', 'aft'] as const).map(zone => <label key={zone} className={box}>
+        <input type="checkbox" checked={f.cargoSmoke[zone]} onChange={e => s.setCargoSmoke(zone, e.target.checked)} /> {zone} cargo smoke</label>)}
+      {(['fwd', 'aft'] as const).flatMap(zone => ([0, 1] as const).map(loop => <label key={`${zone}${loop}`} className={box}>
+        <input type="checkbox" checked={f.cargoLoopFault[zone][loop]} onChange={e => s.setCargoLoopFault(zone, loop, e.target.checked)} />
+        {zone} cargo loop {loop ? 'B' : 'A'} fault</label>))}
+      <div>Cargo bottle: {f.cargoBottleDischarged ? 'discharged' : 'charged'}</div>
     </fieldset>
     <fieldset className="mt-2 space-y-1"><legend className="font-bold">Electrical</legend>
       {([0, 1, 2] as const).map(i => <label key={i} className={box}>

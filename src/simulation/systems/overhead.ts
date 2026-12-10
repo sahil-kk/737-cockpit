@@ -1,6 +1,7 @@
 import type { AircraftState } from '../AircraftState';
 import { aircraftElectricalState, electricalPower } from './electrical';
 import { engineFeedTank } from './fuel';
+import { radioRanges } from './radios';
 
 export const OVERHEAD_DEFAULTS = {
   hydEng1: 0, hydEng2: 0, hydElec1: 0, hydElec2: 0,
@@ -50,6 +51,20 @@ export const OVERHEAD_DEFAULTS = {
   airTempSource: 0, cabZoneCont: 22, cabZoneAft: 22, controlPanelSource: 1,
   spoilerA: 1, spoilerB: 1, altFlapsArm: 0, altFlapsPosition: 1,
   windowOverheatTest: 0, tatTest: 0,
+  // Aft pedestal: VHF COMM 2/3, NAV 2 and ADF heads (see radios.ts for units),
+  // ADF ANT/ADF mode and BFO tone.
+  com2Active: 121900, com2Standby: 124350, com3Active: 131550, com3Standby: 129125,
+  nav2Active: 11330, nav2Standby: 10970, adfActive: 3520, adfStandby: 12500, adfMode: 1, adfTone: 0,
+  // Weather radar: mode 0 TEST / 1 WX / 2 WX/T / 3 MAP, antenna tilt (deg), gain 0–10 (5 = CAL).
+  wxrMode: 1, wxrTilt: 0, wxrGain: 5,
+  // Cargo fire: DET SELECT A / NORM / B, ARM push-switches, TEST (held).
+  cargoDetFwd: 1, cargoDetAft: 1, cargoArmFwd: 0, cargoArmAft: 0, cargoFireTest: 0,
+  // First officer's audio control panel: VHF 1 mic select and speaker.
+  foTransmit: 0, foSpeaker: 0,
+  // EVAC command switch and horn shutoff (latched until the command is cancelled).
+  evacCommand: 0, evacHornShutoff: 0,
+  // Pedestal lighting: flood, panel and aft electronic panel dimmers (0–10).
+  pedFlood: 0, pedPanel: 6, aftElecLight: 6,
 } satisfies Record<string, number>;
 export type OverheadControl = keyof typeof OVERHEAD_DEFAULTS;
 export const IRS_MODES = ['OFF', 'ALIGN', 'NAV', 'ATT'] as const;
@@ -121,7 +136,9 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
     courseLeft: [0, 359], courseRight: [0, 359],
     baroLeft: [950, 1050], baroRight: [950, 1050], baroStandby: [950, 1050],
     rangeLeft: [5, 640], rangeRight: [5, 640],
-    comActive: [118000, 136975], comStandby: [118000, 136975], navActive: [10800, 11795], navStandby: [10800, 11795],
+    ...radioRanges(),
+    wxrMode: [0, 3], wxrTilt: [-15, 15], wxrGain: [0, 10], cargoDetFwd: [0, 2], cargoDetAft: [0, 2],
+    pedFlood: [0, 10], pedPanel: [0, 10], aftElecLight: [0, 10],
     xpdr1: [0, 7], xpdr2: [0, 7], xpdr3: [0, 7], xpdr4: [0, 7], xpdrMode: [0, 2],
     rudderTrim: [-10, 10], aileronTrim: [-10, 10], stabilizerTrim: [0, 15],
     electricTrim: [-1, 1],
@@ -134,7 +151,8 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
     'emerExitLights', 'noSmoking', 'fastenBelts', 'vhfNav', 'irsSource', 'fmcSource',
     'xpdr1', 'xpdr2', 'xpdr3', 'xpdr4', 'xpdrMode', 'irsLeft', 'irsRight', 'electricTrim',
     'dcMeter', 'acMeter', 'ovhtDet1', 'ovhtDet2', 'fireTest', 'extTest', 'flightDeckLock', 'wiperLeft', 'wiperRight',
-    'displaysSource', 'airTempSource', 'altFlapsPosition', 'controlPanelSource'].includes(id);
+    'displaysSource', 'airTempSource', 'altFlapsPosition', 'controlPanelSource',
+    'wxrMode', 'wxrTilt', 'wxrGain', 'cargoDetFwd', 'cargoDetAft', 'pedFlood', 'pedPanel', 'aftElecLight'].includes(id);
   if (discrete && !Number.isInteger(value)) return state;
   const [min, max] = ranges[id] ?? [0, 1];
   const controls = { ...state.controls, [id]: Math.max(min, Math.min(max, value)) };
@@ -144,6 +162,9 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
   }
   if (id === 'autothrottle' && !controls.autothrottle) controls.n1 = controls.speed = 0;
   if (id === 'passengerOxygenGuard' && !controls.passengerOxygenGuard) controls.passengerOxygen = 0;
+  // HORN SHUTOFF only silences the current evacuation command.
+  if (id === 'evacCommand' && !controls.evacCommand) controls.evacHornShutoff = 0;
+  if (id === 'evacHornShutoff' && !controls.evacCommand) controls.evacHornShutoff = 0;
   const irsElapsed: [number, number] = [...state.irsElapsed];
   if (id === 'irsLeft' || id === 'irsRight') {
     const index = id === 'irsLeft' ? 0 : 1;

@@ -74,7 +74,6 @@ export function FlightControls() {
     controls.wheels.forEach((wheel, i) => {
       if (!wheel) return;
       // Three.js scene nodes are intentionally animated imperatively each frame.
-      // eslint-disable-next-line react-hooks/immutability
       wheel.rotation.z = THREE.MathUtils.damp(wheel.rotation.z, -roll * .55, 12, delta);
       // Pitch is a small fore/aft displacement of the wheel, not flight motion.
       wheel.position.z = THREE.MathUtils.damp(wheel.position.z, controls.wheelBase[i] - pitch * .09, 12, delta);
@@ -86,6 +85,7 @@ export function FlightControls() {
         -brakes[index % 2] * .35, 12, delta);
     });
     for (const { seat, index, node } of controls.switches) {
+      // eslint-disable-next-line react-hooks/immutability
       node.rotation.x = THREE.MathUtils.damp(node.rotation.x, -yokeTrim[seat][index] * .35, 25, delta);
     }
   });

@@ -269,7 +269,7 @@ controls = [
     ('STANDBY_POWER', '', .336, .469, 'standbySelector'),
     ('GROUND_POWER', '', .336, .599, 'toggle'),
     ('BUS_TRANSFER', '', .337, .656, 'horizontal'),
-    ('APU_GENERATOR', '', .310, .736, 'toggle'),
+    ('APU_GENERATOR', '', .310, .736, 'generatorCommand'),
     ('GENERATOR_1', '', .260, .736, 'generatorCommand'),
     ('GENERATOR_2', '', .409, .736, 'generatorCommand'),
     # Window heat, anti-ice and hydraulics.
@@ -478,12 +478,13 @@ def static_rocker(name, caption, u, v, red=False, width=.017):
     legend('STATIC_LABEL_' + name, caption, x, z-(.017 if red else .022), .0032)
 
 
-def static_toggle(name, caption, u, v, detent_legends=True):
+def static_toggle(name, caption, u, v, detent_legends=True, spring_neutral=False):
     """A nonfunctional white-tipped reference switch, never a hit target."""
     x, z = xcoord(u), zcoord(v)
     mount = empty('STATIC_TOGGLE_MOUNT_' + name, (x, -.011, z))
     moving = empty('STATIC_TOGGLE_' + name, (x, -.016, z))
-    moving.rotation_euler.x = -TOGGLE_DETENT_ANGLE
+    # Spring-loaded switches (APU GEN) rest at neutral, not at a detent.
+    moving.rotation_euler.x = 0 if spring_neutral else -TOGGLE_DETENT_ANGLE
     build_toggle('STATIC_' + name, mount, moving, scale=.74)
     lettering = INK if name.startswith('RECIRC_') else WHITE
     if v < .90 and detent_legends:
@@ -812,7 +813,7 @@ for side, u in ((1, .260), (2, .409)):
     placard('SOURCE_OFF_'+str(side), 'SOURCE OFF', u, .692, AMBER, .022, .007)
     placard('TRANSFER_BUS_'+str(side), 'GEN OFF BUS', u, .714, BLUE, .022, .007)['annunciator'] = 'GEN_OFF_BUS_'+str(side)
 placard('APU_GEN_OFF', 'APU GEN OFF BUS', .341, .714, BLUE, .023, .007)['annunciator'] = 'APU_GEN_OFF_BUS'
-static_toggle('APU_2_BUS', '', .374, .736, detent_legends=False)
+static_toggle('APU_2_BUS', '', .374, .736, detent_legends=False, spring_neutral=True)
 legend('GEN_BUS_NUMBERS', '1                                      2', xcoord(.337), zcoord(.765), .0025)
 legend('APU_GEN_TITLE', 'APU GEN', xcoord(.341), zcoord(.761), .0026)
 gauge('APU_EGT', '', .275, .842, .019)

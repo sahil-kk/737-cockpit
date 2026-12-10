@@ -109,6 +109,7 @@ export interface TransponderState {
 }
 
 export type FireZone = 'engine1' | 'engine2' | 'apu';
+export type CargoCompartment = 'fwd' | 'aft';
 export interface FireProtectionState {
   /** Two shared engine bottles: null=charged, 1/2=spent into that engine. */
   engineBottleDestination: [1 | 2 | null, 1 | 2 | null];
@@ -125,6 +126,15 @@ export interface FireProtectionState {
   apuLoopFault: boolean;
   /** Warnings that were present when BELL CUTOUT was pressed; a new warning re-arms the bell. */
   silencedWarnings: FireZone[];
+  /** Instructor-injected cargo smoke; detection derives from this. */
+  cargoSmoke: Record<CargoCompartment, boolean>;
+  /** Cargo detector loop faults per compartment [loop A, loop B]. */
+  cargoLoopFault: Record<CargoCompartment, [boolean, boolean]>;
+  /** Single cargo bottle, shared by both compartments. */
+  cargoBottleDischarged: boolean;
+  /** Compartments that received cargo agent since their smoke started. */
+  cargoAgent: Record<CargoCompartment, boolean>;
+  cargoSilenced: CargoCompartment[];
 }
 export interface OxygenState {
   passengerMasksDeployed: boolean;
@@ -231,7 +241,9 @@ export const initialAircraftState: AircraftState = {
     firePersistent: { engine1: false, engine2: false, apu: false },
     agentApplied: { engine1: 0, engine2: 0, apu: 0 },
     overheat: [false, false], loopFault: [[false, false], [false, false]], apuLoopFault: false,
-    silencedWarnings: []},
+    silencedWarnings: [],
+    cargoSmoke: { fwd: false, aft: false }, cargoLoopFault: { fwd: [false, false], aft: [false, false] },
+    cargoBottleDischarged: false, cargoAgent: { fwd: false, aft: false }, cargoSilenced: []},
   oxygen: {passengerMasksDeployed: false, crewBottlePsi: 1850, crewMaskOn: [false, false], passengerGeneratorSeconds: 720},
   communications: { cabinCallPending: false, groundCallPending: false, attendantChimeCount: 0, groundHornActive: false },
   recorders: { cvrTestHeld: 0, cvrTestPassed: false, cvrEraseHeld: 0, cvrErasedCount: 0, cvrRecordedSeconds: 0, fdrRecordedSeconds: 0 },

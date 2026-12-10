@@ -53,7 +53,7 @@ Open <http://localhost:3000>, press **Play** and pick a seat.
 
 ### Cold-and-dark to engines running
 
-1. **BAT** on → APU switch to **START** → after about 60 s, **both APU GEN** switches on (one per bus).
+1. **BAT** on → APU switch to **START** → after about 60 s, click **both APU GEN** switches to ON (one per bus). Like GEN 1/2 they spring back to neutral; Shift-click commands OFF.
 2. **APU BLEED** on → engine start switch to **GRD**.
 3. At 20 % N2, start lever to **IDLE** → the engine reaches idle in about 45 s.
 4. **IRS** selectors to **NAV**, type `N4727W12218` into the CDU and press **INIT REF**.

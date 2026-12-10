@@ -52,8 +52,11 @@ function Handle({target, x}: {target: FireTarget; x: number}) {
     <mesh><boxGeometry args={[.048, .035, .005]} /><meshStandardMaterial color="#080a0c" roughness={.7} metalness={.1} /></mesh>
     <group name={`CTRL_${id}`} userData={{controlId: id, controlType: 'fireHandle'}} onClick={click} onWheel={turn} {...pointer}>
       <group ref={grip}>
-        <mesh name={`FIRE_GRIP_${id}`}><boxGeometry args={[.042, .025, .016]} /><meshStandardMaterial color="#8b0a0d" roughness={.45} metalness={.15} emissive="#ff2222" emissiveIntensity={warning ? 1.2 : 0} /></mesh>
-        <Legend text={target === 'apu' ? 'APU' : target === 'engine1' ? '1' : '2'} position={[0, 0, .009]} width={.022} />
+        {/* T-handle: a stem from the panel and a crossbar grip carrying the
+            number; the grip's lamp lights red on a detected fire. */}
+        <mesh name={`FIRE_STEM_${id}`} position={[0, -.004, .004]}><boxGeometry args={[.010, .014, .010]} /><meshStandardMaterial color="#5a0709" roughness={.5} metalness={.15} /></mesh>
+        <mesh name={`FIRE_GRIP_${id}`} position={[0, .004, .012]}><boxGeometry args={[.046, .014, .012]} /><meshStandardMaterial color="#8b0a0d" roughness={.45} metalness={.15} emissive="#ff2222" emissiveIntensity={warning ? 1.2 : 0} /></mesh>
+        <Legend text={target === 'apu' ? 'APU' : target === 'engine1' ? '1' : '2'} position={[0, .004, .0185]} width={.022} />
       </group>
     </group>
   </group>;

@@ -15,6 +15,7 @@ import { applyAmberLegend, applyBlackAnnunciatorFace } from './annunciatorAppear
 import { standbyBusPowered } from '@/simulation/systems/electrical';
 import { OVERHEAD_SCALE, OVERHEAD_POSITION, OVERHEAD_TILT_DEG } from "./referenceOverheadPlacement";
 import { bindReferenceHardware, referenceLamps } from './referenceOverheadBindings';
+import { aircraftApuEgt, apuEgtNeedleAngle } from '@/simulation/systems/apu';
 
 const PATH = "/models/reference-overhead.glb";
 const FUEL_PATH = "/models/fuel-pump-reference.glb";
@@ -78,6 +79,9 @@ export function ReferenceOverhead() {
     return clone;
   }, [scene]);
   const fuelPanel = useMemo(() => cloneWithMaterials(fuelScene), [fuelScene]);
+  const apuEgtNeedle = useRef<THREE.Object3D | null>(null);
+  useEffect(() => { apuEgtNeedle.current = panel.getObjectByName('GAUGE_NEEDLE_PIVOT_APU_EGT') ?? null; }, [panel]);
+  const apuEgtShown = useRef(0);
   const aircraft = useAircraftStore();
   const outputs = overheadOutputs(aircraft);
   const electrical = aircraft.electrical;
@@ -176,6 +180,15 @@ export function ReferenceOverhead() {
 
   useFrame((_, delta) => {
     aircraft.tickApu(delta);
+    const needle = apuEgtNeedle.current;
+    if (needle) {
+      // Thermal lag: EGT climbs quickly but takes about a minute to cool.
+      const target = aircraftApuEgt(useAircraftStore.getState());
+      apuEgtShown.current = THREE.MathUtils.damp(apuEgtShown.current, target, target > apuEgtShown.current ? 1.5 : .08, delta);
+      // Blender's gauge-face Y rotation exports as -Z in the glTF frame.
+      needle.rotation.z = -apuEgtNeedleAngle(apuEgtShown.current);
+      needle.userData.apuEgt = apuEgtShown.current;
+    }
     for (const source of [panel, fuelPanel]) source.traverse((node) => {
       const id = node.userData.controlId as string | undefined;
       if (!id) return;

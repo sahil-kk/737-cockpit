@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { setApuSwitch, tickApu, APU_START_DURATION } from "./apu";
+import { setApuSwitch, tickApu, APU_START_DURATION, apuEgt, apuEgtNeedleAngle, APU_PEAK_START_EGT, APU_IDLE_EGT } from "./apu";
 import type { ElectricalState } from "../AircraftState";
 
 const base: ElectricalState = {
@@ -104,5 +104,30 @@ describe("tickApu", () => {
   it("continues starting when ground power replaces the battery", () => {
     const starting = { ...base, groundPowerOn: true, busPowered: true, apuSwitchOn: true, apuPhase: "starting" as const, apuStartElapsed: 4 };
     expect(tickApu(starting, 1).apuStartElapsed).toBe(5);
+  });
+});
+
+describe("apuEgt", () => {
+  const powered = { dc: true, bleed: false, generatorBuses: 0 };
+  it("reads zero before light-off and without DC power", () => {
+    expect(apuEgt({ ...base, apuPhase: 'starting', apuStartElapsed: 3 }, powered)).toBe(0);
+    expect(apuEgt({ ...base, apuPhase: 'running' }, { ...powered, dc: false })).toBe(0);
+  });
+  it("peaks during the start, then settles to idle", () => {
+    const peak = apuEgt({ ...base, apuPhase: 'starting', apuStartElapsed: APU_START_DURATION * .45 }, powered);
+    expect(peak).toBeCloseTo(APU_PEAK_START_EGT);
+    const end = apuEgt({ ...base, apuPhase: 'starting', apuStartElapsed: APU_START_DURATION - .01 }, powered);
+    expect(end).toBeGreaterThan(APU_IDLE_EGT); expect(end).toBeLessThan(APU_IDLE_EGT + 1);
+    expect(apuEgt({ ...base, apuPhase: 'running' }, powered)).toBe(APU_IDLE_EGT);
+  });
+  it("rises with generator and bleed load", () => {
+    const idle = apuEgt({ ...base, apuPhase: 'running' }, powered);
+    const loaded = apuEgt({ ...base, apuPhase: 'running' }, { dc: true, bleed: true, generatorBuses: 2 });
+    expect(loaded).toBeGreaterThan(idle + 150);
+  });
+  it("maps the scale ends to ±128°", () => {
+    expect(apuEgtNeedleAngle(0)).toBeCloseTo(-128 * Math.PI / 180);
+    expect(apuEgtNeedleAngle(1000)).toBeCloseTo(128 * Math.PI / 180);
+    expect(apuEgtNeedleAngle(5000)).toBeCloseTo(128 * Math.PI / 180);
   });
 });

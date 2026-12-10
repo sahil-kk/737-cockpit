@@ -61,6 +61,9 @@ export function FrontPanel() {
       }
       if (!(object instanceof THREE.Mesh)) return;
       object.material = Array.isArray(object.material) ? object.material.map(m => m.clone()) : object.material.clone();
+      // Boeing panel grey reads darker on the real MIP than the authored paint.
+      const paint = object.material as THREE.MeshStandardMaterial;
+      if (paint.name === 'MIP Boeing neutral grey paint') paint.color.multiplyScalar(.8);
       if (object.userData.status) lamps.push(object);
       if (!object.userData.display) return;
       const canvas = document.createElement('canvas');

@@ -37,7 +37,8 @@ import {
 import { setPanelBrightness as setPanelBrightnessSystem, updateEngineDisplay } from "@/simulation/systems/instruments";
 import { setThrottle as setThrottleSystem } from "@/simulation/systems/engines";
 import { dischargeFireBottle as dischargeFireBottleSystem, type FireTarget, fireDetection, tickFireProtection,
-  silenceFireBell, setFire as setFireSystem } from '@/simulation/systems/fireProtection';
+  silenceFireBell, setFire as setFireSystem, setCargoSmoke as setCargoSmokeSystem,
+  dischargeCargoBottle as dischargeCargoBottleSystem } from '@/simulation/systems/fireProtection';
 import { updateOxygen, tickOxygen, setCrewMask as setCrewMaskSystem } from '@/simulation/systems/oxygen';
 import { tickBattery } from '@/simulation/systems/electrical';
 import { apuProtectiveShutdown } from '@/simulation/systems/apu';
@@ -45,7 +46,7 @@ import { apuFeedTank } from '@/simulation/systems/fuel';
 import { tickDoors, tickRecorders, setDoorOpen as setDoorOpenSystem, setFlightDeckDoorOpen as setFlightDeckDoorOpenSystem,
   requestFlightDeckAccess as requestFlightDeckAccessSystem, applyFlightDeckLockSelection, pressAttendCall, setGroundCall,
   incomingCall as incomingCallSystem, acknowledgeCall as acknowledgeCallSystem } from '@/simulation/systems/cabinSystems';
-import type { DoorId, FireZone } from '@/simulation/AircraftState';
+import type { CargoCompartment, DoorId, FireZone } from '@/simulation/AircraftState';
 import { parseIrsPosition } from '@/simulation/systems/fmc';
 import {
   setSpeedBrakeIndex as setSpeedBrakeIndexSystem,
@@ -102,6 +103,10 @@ interface AircraftActions {
   setEngineOverheat: (engine: 0 | 1, on: boolean) => void;
   setDetectorLoopFault: (engine: 0 | 1, loop: 0 | 1, failed: boolean) => void;
   setApuLoopFault: (failed: boolean) => void;
+  setCargoSmoke: (zone: CargoCompartment, smoke: boolean) => void;
+  setCargoLoopFault: (zone: CargoCompartment, loop: 0 | 1, failed: boolean) => void;
+  /** Guarded cargo DISCH switch. */
+  dischargeCargoBottle: () => void;
   setTrFailed: (index: 0 | 1 | 2, failed: boolean) => void;
   setDoorOpen: (id: DoorId, open: boolean) => void;
   setFlightDeckDoorOpen: (open: boolean, fromCabin: boolean) => void;
@@ -273,6 +278,13 @@ export const useAircraftStore = create<AircraftStore>((set) => ({
     return { fireProtection: { ...state.fireProtection, loopFault } };
   }),
   setApuLoopFault: (failed) => set((state) => ({ fireProtection: { ...state.fireProtection, apuLoopFault: failed } })),
+  setCargoSmoke: (zone, smoke) => set((state) => ({ fireProtection: setCargoSmokeSystem(state.fireProtection, zone, smoke) })),
+  setCargoLoopFault: (zone, loop, failed) => set((state) => {
+    const pair: [boolean, boolean] = [...state.fireProtection.cargoLoopFault[zone]];
+    pair[loop] = failed;
+    return { fireProtection: { ...state.fireProtection, cargoLoopFault: { ...state.fireProtection.cargoLoopFault, [zone]: pair } } };
+  }),
+  dischargeCargoBottle: () => set((state) => ({ fireProtection: dischargeCargoBottleSystem(state) })),
   setTrFailed: (index, failed) => set((state) => {
     if (![0, 1, 2].includes(index)) return state;
     const trFailed: [boolean, boolean, boolean] = [...state.electrical.trFailed]; trFailed[index] = failed;

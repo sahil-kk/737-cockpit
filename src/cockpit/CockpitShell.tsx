@@ -11,7 +11,13 @@ export function CockpitShell() {
   useMemo(() => {
     // The enclosure is scenery, never a target for panel-control clicks.
     scene.traverse((child) => {
-      if (child instanceof THREE.Mesh) child.raycast = () => {};
+      if (!(child instanceof THREE.Mesh)) return;
+      child.raycast = () => {};
+      // NG flight-deck sidewalls and ceiling are a cream/off-white lining,
+      // not the mid grey the shell was authored in.
+      const material = child.material as THREE.MeshStandardMaterial;
+      if (material.name === 'Airframe moulded grey liner') material.color.set('#c9c1aa');
+      if (material.name === 'Airframe warm roof liner') material.color.set('#d4cdb8');
     });
   }, [scene]);
   return <primitive object={scene} />;

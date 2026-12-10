@@ -1,22 +1,37 @@
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { CockpitCamera, type CrewSeat } from "@/camera/CockpitCamera";
 import { Cockpit } from "@/cockpit/Cockpit";
 import { PilotKeyboard } from "@/cockpit/PilotKeyboard";
 import { AircraftSound } from '@/cockpit/audio/AircraftSound';
 import { InstructorStation } from '@/components/game/InstructorStation';
+import { LoadingOverlay } from '@/components/game/LoadingOverlay';
+
+/** Mounts only once every model in its Suspense boundary has loaded; reports
+ * after the first rendered frame so the overlay never reveals a blank canvas. */
+function Ready({ onReady }: { onReady: () => void }) {
+  const done = useRef(false);
+  useFrame(() => { if (!done.current) { done.current = true; onReady(); } });
+  return null;
+}
 
 export function CockpitScene({ seat, onSelectView }: {
   seat: CrewSeat;
   onSelectView: (seat: CrewSeat) => void;
 }) {
+  const [ready, setReady] = useState(false);
   return (
     <div className="relative h-screen w-screen bg-black">
       <PilotKeyboard />
       <Canvas camera={{ fov: 60, near: 0.01, far: 100 }}>
         <color attach="background" args={["#829aa6"]} />
         <CockpitCamera seat={seat} />
-        <Cockpit />
+        <Suspense fallback={null}>
+          <Cockpit />
+          <Ready onReady={() => setReady(true)} />
+        </Suspense>
       </Canvas>
+      <LoadingOverlay ready={ready} />
       <AircraftSound />
       <InstructorStation />
       <aside className="pointer-events-none absolute bottom-3 left-3 rounded bg-black/70 px-3 py-2 text-xs text-white">

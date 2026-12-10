@@ -388,6 +388,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -536,7 +537,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL"
         ]
@@ -570,7 +570,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9997592222223017,
+          "batteryCharge": 0.9997609999999736,
           "trFailed": [
             false,
             false,
@@ -929,6 +929,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -1077,7 +1078,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -1086,11 +1086,11 @@
           "CODE 1200 MODE STBY",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "53",
+          "05:01",
+          "46",
           "UTC",
-          "04:03",
-          "53"
+          "05:01",
+          "46"
         ]
       }
     },
@@ -1122,7 +1122,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9998877222223417,
+          "batteryCharge": 0.9998859999999737,
           "trFailed": [
             false,
             false,
@@ -1436,7 +1436,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 0.46260000014305114,
+          "cvrRecordedSeconds": 0.45,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -1481,6 +1481,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -1629,7 +1630,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -1638,11 +1638,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "53",
+          "05:01",
+          "47",
           "UTC",
-          "04:03",
-          "53",
+          "05:01",
+          "47",
           "1",
           "2",
           "0.0",
@@ -1763,7 +1763,7 @@
       "name": "physical irsLeft detent 1 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.7853958294848612,
+        "angle": -0.7853975399270022,
         "legend": "ffbd43"
       },
       "state": {
@@ -2034,7 +2034,7 @@
             0
           ],
           "irsElapsed": [
-            0.8018000001907349,
+            0.8605999999046323,
             0
           ],
           "reverserPosition": [
@@ -2105,7 +2105,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 1.583300000190735,
+          "cvrRecordedSeconds": 1.6997999999523161,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -2150,6 +2150,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -2298,7 +2299,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -2307,11 +2307,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "54",
+          "05:01",
+          "48",
           "UTC",
-          "04:03",
-          "54",
+          "05:01",
+          "48",
           "1",
           "2",
           "0.0",
@@ -2432,7 +2432,7 @@
       "name": "physical irsLeft detent 2 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -1.5707876456947196,
+        "angle": -1.570787561968918,
         "legend": "ffbd43"
       },
       "state": {
@@ -2703,7 +2703,7 @@
             0
           ],
           "irsElapsed": [
-            1.4850000000000003,
+            1.511299999952316,
             0
           ],
           "reverserPosition": [
@@ -2774,7 +2774,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 2.2665,
+          "cvrRecordedSeconds": 2.3504999999999994,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -2819,6 +2819,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -2967,7 +2968,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -2976,11 +2976,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "55",
+          "05:01",
+          "49",
           "UTC",
-          "04:03",
-          "55",
+          "05:01",
+          "49",
           "1",
           "2",
           "0.0",
@@ -3101,7 +3101,7 @@
       "name": "physical irsLeft detent 3 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -2.3561859468343753,
+        "angle": -2.3561858644224296,
         "legend": "24282a"
       },
       "state": {
@@ -3443,7 +3443,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 3.0164999999999997,
+          "cvrRecordedSeconds": 3.117200000047683,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -3488,6 +3488,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -3636,7 +3637,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -3645,11 +3645,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "56",
+          "05:01",
+          "50",
           "UTC",
-          "04:03",
-          "56",
+          "05:01",
+          "50",
           "1",
           "2",
           "0.0",
@@ -3770,7 +3770,7 @@
       "name": "physical irsLeft detent 0 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.000025711945266706518,
+        "angle": -0.000019777725112921686,
         "legend": "24282a"
       },
       "state": {
@@ -4112,7 +4112,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 3.7658000001907337,
+          "cvrRecordedSeconds": 3.866700000047683,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -4157,6 +4157,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -4305,7 +4306,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -4314,11 +4314,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "57",
+          "05:01",
+          "50",
           "UTC",
-          "04:03",
-          "57",
+          "05:01",
+          "50",
           "1",
           "2",
           "0.0",
@@ -4439,7 +4439,7 @@
       "name": "physical irsRight detent 1 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.7853895790019112,
+        "angle": -0.7853896881819247,
         "legend": "ffbd43"
       },
       "state": {
@@ -4711,7 +4711,7 @@
           ],
           "irsElapsed": [
             0,
-            0.6839999999999998
+            0.6477000000476837
           ],
           "reverserPosition": [
             0,
@@ -4781,7 +4781,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 4.449800000190734,
+          "cvrRecordedSeconds": 4.6167000000476826,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -4826,6 +4826,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -4974,7 +4975,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -4983,11 +4983,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "57",
+          "05:01",
+          "51",
           "UTC",
-          "04:03",
-          "57",
+          "05:01",
+          "51",
           "1",
           "2",
           "0.0",
@@ -5108,7 +5108,7 @@
       "name": "physical irsRight detent 2 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -1.5707852200320462,
+        "angle": -1.5707852200330488,
         "legend": "ffbd43"
       },
       "state": {
@@ -5380,7 +5380,7 @@
           ],
           "irsElapsed": [
             0,
-            1.4505999999046326
+            1.398
           ],
           "reverserPosition": [
             0,
@@ -5450,7 +5450,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 5.216400000095367,
+          "cvrRecordedSeconds": 5.366999999999999,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -5495,6 +5495,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -5643,7 +5644,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -5652,11 +5652,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "58",
+          "05:01",
+          "52",
           "UTC",
-          "04:03",
-          "58",
+          "05:01",
+          "52",
           "1",
           "2",
           "0.0",
@@ -5777,7 +5777,7 @@
       "name": "physical irsRight detent 3 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -2.3561880125872374,
+        "angle": -2.356186082468069,
         "legend": "24282a"
       },
       "state": {
@@ -6119,7 +6119,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 5.9990000000000006,
+          "cvrRecordedSeconds": 6.099900000095365,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -6164,6 +6164,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -6312,7 +6313,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -6321,11 +6321,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "59",
+          "05:01",
+          "53",
           "UTC",
-          "04:03",
-          "59",
+          "05:01",
+          "53",
           "1",
           "2",
           "0.0",
@@ -6446,7 +6446,7 @@
       "name": "physical irsRight detent 0 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.00003294884919732035,
+        "angle": -0.000025918467147525508,
         "legend": "24282a"
       },
       "state": {
@@ -6788,7 +6788,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 6.732200000047683,
+          "cvrRecordedSeconds": 6.882799999952313,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -6833,6 +6833,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -6981,7 +6982,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -6990,11 +6990,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:03",
-          "59",
+          "05:01",
+          "53",
           "UTC",
-          "04:03",
-          "59",
+          "05:01",
+          "53",
           "1",
           "2",
           "0.0",
@@ -7453,7 +7453,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 68.15050000000045,
+          "cvrRecordedSeconds": 68.30029999995278,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -7498,6 +7498,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -7646,7 +7647,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -7655,11 +7655,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "00",
+          "05:01",
+          "54",
           "UTC",
-          "04:04",
-          "00",
+          "05:01",
+          "54",
           "1",
           "2",
           "0.0",
@@ -8118,7 +8118,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 68.69900000000047,
+          "cvrRecordedSeconds": 68.8669000000958,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -8163,6 +8163,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -8311,7 +8312,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -8320,11 +8320,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "00",
+          "05:01",
+          "54",
           "UTC",
-          "04:04",
-          "00",
+          "05:01",
+          "54",
           "1",
           "2",
           "0.0",
@@ -8488,7 +8488,7 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2498.064864701515,
+            "LEFT": 2498.0648899010966,
             "RIGHT": 2500
           },
           "crossfeedPosition": 0
@@ -8783,7 +8783,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 130.13290000009232,
+          "cvrRecordedSeconds": 130.29999999999697,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -8828,6 +8828,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -8976,7 +8977,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -8985,11 +8985,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "01",
+          "05:01",
+          "55",
           "UTC",
-          "04:04",
-          "01",
+          "05:01",
+          "55",
           "1",
           "2",
           "0.0",
@@ -9153,7 +9153,7 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2498.0543627781685,
+            "LEFT": 2498.0502016981727,
             "RIGHT": 2500
           },
           "crossfeedPosition": 0
@@ -9448,7 +9448,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 130.46630000018766,
+          "cvrRecordedSeconds": 130.76629999994927,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -9493,6 +9493,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -9641,7 +9642,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -9650,11 +9650,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "01",
+          "05:01",
+          "55",
           "UTC",
-          "04:04",
-          "01",
+          "05:01",
+          "55",
           "1",
           "2",
           "0.0",
@@ -9818,8 +9818,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.8787869841567,
-            "RIGHT": 2499.2586990296013
+            "LEFT": 2495.878277322742,
+            "RIGHT": 2499.258696509647
           },
           "crossfeedPosition": 0
         },
@@ -10113,8 +10113,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 175.99960000013735,
-          "fdrRecordedSeconds": 4.517200000047685
+          "cvrRecordedSeconds": 176.1835999998991,
+          "fdrRecordedSeconds": 4.517299999952318
         },
         "engineDisplay": {
           "n1": 22,
@@ -10158,6 +10158,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -10306,7 +10307,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -10315,11 +10315,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "02",
+          "05:01",
+          "56",
           "UTC",
-          "04:04",
-          "02",
+          "05:01",
+          "56",
           "1",
           "2",
           "22.0",
@@ -10437,8 +10437,8 @@
     {
       "name": "physical GENERATOR_1 ON / spring return",
       "passed": true,
-      "held": 0.27015742979295615,
-      "neutral": 0.000006253617767464401,
+      "held": 0.2702314030917063,
+      "neutral": 0.0000056104667835707005,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -10483,8 +10483,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.81738758698,
-            "RIGHT": 2499.2314104086336
+            "LEFT": 2495.814604293804,
+            "RIGHT": 2499.2303973856733
           },
           "crossfeedPosition": 0
         },
@@ -10778,8 +10778,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 177.08249999999427,
-          "fdrRecordedSeconds": 5.600099999904636
+          "cvrRecordedSeconds": 177.30659999989902,
+          "fdrRecordedSeconds": 5.640299999952317
         },
         "engineDisplay": {
           "n1": 22,
@@ -10823,6 +10823,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -10971,7 +10972,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -10980,11 +10980,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "03",
+          "05:01",
+          "57",
           "UTC",
-          "04:04",
-          "03",
+          "05:01",
+          "57",
           "1",
           "2",
           "22.0",
@@ -11102,8 +11102,8 @@
     {
       "name": "physical GENERATOR_2 ON / spring return",
       "passed": true,
-      "held": 0.2700779756434284,
-      "neutral": 0.0000069736008641488595,
+      "held": 0.27047662550266294,
+      "neutral": 8.233302860424854e-7,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -11148,8 +11148,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.755942830556,
-            "RIGHT": 2499.204101627998
+            "LEFT": 2495.73103556953,
+            "RIGHT": 2499.1932557304417
           },
           "crossfeedPosition": 0
         },
@@ -11443,8 +11443,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 178.16620000004195,
-          "fdrRecordedSeconds": 6.6837999999523205
+          "cvrRecordedSeconds": 178.78049999999442,
+          "fdrRecordedSeconds": 7.114200000047685
         },
         "engineDisplay": {
           "n1": 22,
@@ -11488,6 +11488,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -11636,7 +11637,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -11645,11 +11645,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "04",
+          "05:01",
+          "58",
           "UTC",
-          "04:04",
-          "04",
+          "05:01",
+          "58",
           "1",
           "2",
           "22.0",
@@ -11811,8 +11811,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.744603021306,
-            "RIGHT": 2499.1927618187483
+            "LEFT": 2495.7134909946526,
+            "RIGHT": 2499.1796706389623
           },
           "crossfeedPosition": 0
         },
@@ -12106,8 +12106,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 178.616200000042,
-          "fdrRecordedSeconds": 7.133799999952322
+          "cvrRecordedSeconds": 179.3195999998991,
+          "fdrRecordedSeconds": 7.653299999952317
         },
         "engineDisplay": {
           "n1": 22,
@@ -12151,6 +12151,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -12299,7 +12300,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -12308,11 +12308,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "04",
+          "05:01",
+          "59",
           "UTC",
-          "04:04",
-          "04",
+          "05:01",
+          "59",
           "1",
           "2",
           "22.0",
@@ -12430,8 +12430,8 @@
     {
       "name": "physical GENERATOR_1 OFF / spring return",
       "passed": true,
-      "held": -0.2701690384025197,
-      "neutral": -0.000008208770138074285,
+      "held": -0.2702668020058516,
+      "neutral": -0.00000802984243443465,
       "state": {
         "electrical": {
           "batteryOn": false,
@@ -12476,8 +12476,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.7173043205057,
-            "RIGHT": 2499.165463117948
+            "LEFT": 2495.683289302682,
+            "RIGHT": 2499.149468946992
           },
           "crossfeedPosition": 0
         },
@@ -12771,8 +12771,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 179.6994999999943,
-          "fdrRecordedSeconds": 8.217099999904637
+          "cvrRecordedSeconds": 180.51809999989908,
+          "fdrRecordedSeconds": 8.851799999952316
         },
         "engineDisplay": {
           "n1": 22,
@@ -12816,6 +12816,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -12964,7 +12965,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -12973,11 +12973,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "05",
+          "05:02",
+          "00",
           "UTC",
-          "04:04",
-          "05",
+          "05:02",
+          "00",
           "1",
           "2",
           "22.0",
@@ -13139,8 +13139,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.7089053017835,
-            "RIGHT": 2499.157064099226
+            "LEFT": 2495.672377886226,
+            "RIGHT": 2499.1385575305358
           },
           "crossfeedPosition": 0
         },
@@ -13434,8 +13434,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.032800000185,
-          "fdrRecordedSeconds": 8.550400000095372
+          "cvrRecordedSeconds": 180.95109999989907,
+          "fdrRecordedSeconds": 9.284799999952316
         },
         "engineDisplay": {
           "n1": 22,
@@ -13479,6 +13479,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -13627,7 +13628,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -13636,11 +13636,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "06",
+          "05:02",
+          "00",
           "UTC",
-          "04:04",
-          "06",
+          "05:02",
+          "00",
           "1",
           "2",
           "22.0",
@@ -13758,8 +13758,8 @@
     {
       "name": "physical GENERATOR_2 OFF / spring return",
       "passed": true,
-      "held": -0.2701655947402638,
-      "neutral": -0.000006418092510107166,
+      "held": -0.2703593460899107,
+      "neutral": -0.00000551591766000924,
       "state": {
         "electrical": {
           "batteryOn": false,
@@ -13804,8 +13804,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.6786683304117,
-            "RIGHT": 2499.126827127854
+            "LEFT": 2495.6394042408847,
+            "RIGHT": 2499.1055838851944
           },
           "crossfeedPosition": 0
         },
@@ -14099,8 +14099,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.13560000013732,
-          "fdrRecordedSeconds": 8.65320000004769
+          "cvrRecordedSeconds": 181.0799000000898,
+          "fdrRecordedSeconds": 9.413600000143052
         },
         "engineDisplay": {
           "n1": 22,
@@ -14144,6 +14144,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -14292,7 +14293,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL"
         ]
@@ -14345,8 +14345,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.6706195857996,
-            "RIGHT": 2499.118778383242
+            "LEFT": 2495.633716696555,
+            "RIGHT": 2499.0998963408647
           },
           "crossfeedPosition": 0
         },
@@ -14640,8 +14640,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.13560000013732,
-          "fdrRecordedSeconds": 8.65320000004769
+          "cvrRecordedSeconds": 181.0799000000898,
+          "fdrRecordedSeconds": 9.413600000143052
         },
         "engineDisplay": {
           "n1": 22,
@@ -14685,6 +14685,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -14833,7 +14834,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL"
         ]
@@ -14867,7 +14867,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9662298611110922,
+          "batteryCharge": 0.9662929166666478,
           "trFailed": [
             false,
             false,
@@ -14886,8 +14886,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.185158485725,
-            "RIGHT": 2497.5682509850403
+            "LEFT": 2492.1221954548428,
+            "RIGHT": 2497.530459180748
           },
           "crossfeedPosition": 0
         },
@@ -15181,8 +15181,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.56310000013727,
-          "fdrRecordedSeconds": 9.080700000047688
+          "cvrRecordedSeconds": 181.73440000008978,
+          "fdrRecordedSeconds": 10.068100000143051
         },
         "engineDisplay": {
           "n1": 22,
@@ -15226,6 +15226,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -15374,7 +15375,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -15383,11 +15383,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "08",
+          "05:02",
+          "03",
           "UTC",
-          "04:04",
-          "08",
+          "05:02",
+          "03",
           "1",
           "2",
           "22.0",
@@ -15530,7 +15530,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9663213333333673,
+          "batteryCharge": 0.9664329722222167,
           "trFailed": [
             false,
             false,
@@ -15549,8 +15549,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.1664874897833,
-            "RIGHT": 2497.559952764622
+            "LEFT": 2492.0936077957203,
+            "RIGHT": 2497.5177535544717
           },
           "crossfeedPosition": 0
         },
@@ -15844,8 +15844,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.89240000032802,
-          "fdrRecordedSeconds": 9.410000000238423
+          "cvrRecordedSeconds": 182.2386000001375,
+          "fdrRecordedSeconds": 10.572300000190733
         },
         "engineDisplay": {
           "n1": 22,
@@ -15889,6 +15889,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -16037,7 +16038,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -16046,11 +16046,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "08",
+          "05:02",
+          "04",
           "UTC",
-          "04:04",
-          "08",
+          "05:02",
+          "04",
           "1",
           "2",
           "22.0",
@@ -16193,7 +16193,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9665587499999815,
+          "batteryCharge": 0.9667104722222168,
           "trFailed": [
             false,
             false,
@@ -16212,8 +16212,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.1180268149637,
-            "RIGHT": 2497.5384146869246
+            "LEFT": 2492.0369654485157,
+            "RIGHT": 2497.492579177937
           },
           "crossfeedPosition": 0
         },
@@ -16440,7 +16440,7 @@
             0
           ],
           "reverserPosition": [
-            0.3740499999523163,
+            0.38464999997615806,
             0
           ],
           "cabinAltitudeFt": 0,
@@ -16507,8 +16507,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 181.74710000013724,
-          "fdrRecordedSeconds": 10.264700000047686
+          "cvrRecordedSeconds": 183.23760000013758,
+          "fdrRecordedSeconds": 11.571300000190732
         },
         "engineDisplay": {
           "n1": 22,
@@ -16552,6 +16552,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -16700,7 +16701,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -16709,11 +16709,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "09",
+          "05:02",
+          "05",
           "UTC",
-          "04:04",
-          "09",
+          "05:02",
+          "05",
           "1",
           "2",
           "22.0",
@@ -16732,7 +16732,7 @@
           "FUEL KG",
           "2492",
           "0",
-          "2498",
+          "2497",
           "SELECTED",
           "0",
           "DEG",
@@ -16856,7 +16856,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9675078055555755,
+          "batteryCharge": 0.9676633888888824,
           "trFailed": [
             false,
             false,
@@ -16875,8 +16875,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.924308853539,
-            "RIGHT": 2497.4523178151776
+            "LEFT": 2491.8424593703576,
+            "RIGHT": 2497.406132032085
           },
           "crossfeedPosition": 0
         },
@@ -17170,8 +17170,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 185.16370000028013,
-          "fdrRecordedSeconds": 13.681300000190722
+          "cvrRecordedSeconds": 186.6681000001374,
+          "fdrRecordedSeconds": 15.00180000019072
         },
         "engineDisplay": {
           "n1": 22,
@@ -17215,6 +17215,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -17363,7 +17364,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -17372,11 +17372,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "09",
+          "05:02",
+          "05",
           "UTC",
-          "04:04",
-          "09",
+          "05:02",
+          "05",
           "1",
           "2",
           "22.0",
@@ -17519,7 +17519,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9676977777777578,
+          "batteryCharge": 0.9678730555555355,
           "trFailed": [
             false,
             false,
@@ -17538,8 +17538,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.885532375817,
-            "RIGHT": 2497.4350838250793
+            "LEFT": 2491.7996629302497,
+            "RIGHT": 2497.3871113920386
           },
           "crossfeedPosition": 0
         },
@@ -17766,7 +17766,7 @@
             0
           ],
           "reverserPosition": [
-            0.6580500000715253,
+            0.6226000000238419,
             0
           ],
           "cabinAltitudeFt": 0,
@@ -17833,8 +17833,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 185.84760000013702,
-          "fdrRecordedSeconds": 14.365200000047668
+          "cvrRecordedSeconds": 187.4229000000897,
+          "fdrRecordedSeconds": 15.756600000143035
         },
         "engineDisplay": {
           "n1": 22,
@@ -17878,6 +17878,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -18026,7 +18027,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -18035,11 +18035,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "10",
+          "05:02",
+          "06",
           "UTC",
-          "04:04",
-          "10",
+          "05:02",
+          "06",
           "1",
           "2",
           "22.0",
@@ -18182,7 +18182,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9686559444444498,
+          "batteryCharge": 0.9688301944444364,
           "trFailed": [
             false,
             false,
@@ -18201,8 +18201,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.6899546856794,
-            "RIGHT": 2497.3481604072367
+            "LEFT": 2491.6042950265855,
+            "RIGHT": 2497.3002812126288
           },
           "crossfeedPosition": 0
         },
@@ -18496,8 +18496,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 189.2970000002322,
-          "fdrRecordedSeconds": 17.81460000014305
+          "cvrRecordedSeconds": 190.8686000001372,
+          "fdrRecordedSeconds": 19.202300000190753
         },
         "engineDisplay": {
           "n1": 22,
@@ -18541,6 +18541,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -18689,7 +18690,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -18698,11 +18698,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "11",
+          "05:02",
+          "06",
           "UTC",
-          "04:04",
-          "11",
+          "05:02",
+          "06",
           "1",
           "2",
           "22.0",
@@ -18845,7 +18845,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9688411388889078,
+          "batteryCharge": 0.9690388611111165,
           "trFailed": [
             false,
             false,
@@ -18864,8 +18864,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.6521534315416,
-            "RIGHT": 2497.3313598498407
+            "LEFT": 2491.5617027030394,
+            "RIGHT": 2497.2813512910525
           },
           "crossfeedPosition": 0
         },
@@ -19093,7 +19093,7 @@
           ],
           "reverserPosition": [
             0,
-            0.33335000002384185
+            0.37560000002384186
           ],
           "cabinAltitudeFt": 0,
           "cabinTemperatureC": 20
@@ -19159,8 +19159,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 189.96370000027989,
-          "fdrRecordedSeconds": 18.481300000190732
+          "cvrRecordedSeconds": 191.61980000018494,
+          "fdrRecordedSeconds": 19.953500000238435
         },
         "engineDisplay": {
           "n1": 22,
@@ -19204,6 +19204,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -19352,7 +19353,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -19361,11 +19361,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "11",
+          "05:02",
+          "07",
           "UTC",
-          "04:04",
-          "11",
+          "05:02",
+          "07",
           "1",
           "2",
           "22.0",
@@ -19508,7 +19508,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.96979947222224,
+          "batteryCharge": 0.9699644166666708,
           "trFailed": [
             false,
             false,
@@ -19527,8 +19527,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.45654172198,
-            "RIGHT": 2497.2444213122553
+            "LEFT": 2491.3727814809363,
+            "RIGHT": 2497.1973863034473
           },
           "crossfeedPosition": 0
         },
@@ -19822,8 +19822,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 193.41370000027976,
-          "fdrRecordedSeconds": 21.93130000019077
+          "cvrRecordedSeconds": 194.9518000001847,
+          "fdrRecordedSeconds": 23.285500000238486
         },
         "engineDisplay": {
           "n1": 22,
@@ -19867,6 +19867,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -20015,7 +20016,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -20024,11 +20024,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "12",
+          "05:02",
+          "07",
           "UTC",
-          "04:04",
-          "12",
+          "05:02",
+          "07",
           "1",
           "2",
           "22.0",
@@ -20171,7 +20171,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.970012388888907,
+          "batteryCharge": 0.9701866666666443,
           "trFailed": [
             false,
             false,
@@ -20190,8 +20190,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.4130819030297,
-            "RIGHT": 2497.2251058371667
+            "LEFT": 2491.3274165740368,
+            "RIGHT": 2497.1772241226035
           },
           "crossfeedPosition": 0
         },
@@ -20419,7 +20419,7 @@
           ],
           "reverserPosition": [
             0,
-            0.6676999999284743
+            0.6594999999999998
           ],
           "cabinAltitudeFt": 0,
           "cabinTemperatureC": 20
@@ -20485,8 +20485,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 194.18020000027983,
-          "fdrRecordedSeconds": 22.697800000190764
+          "cvrRecordedSeconds": 195.7519000000893,
+          "fdrRecordedSeconds": 24.085600000143117
         },
         "engineDisplay": {
           "n1": 22,
@@ -20530,6 +20530,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -20678,7 +20679,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -20687,11 +20687,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "12",
+          "05:02",
+          "08",
           "UTC",
-          "04:04",
-          "12",
+          "05:02",
+          "08",
           "1",
           "2",
           "22.0",
@@ -20834,7 +20834,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.970970722222239,
+          "batteryCharge": 0.9711407222222386,
           "trFailed": [
             false,
             false,
@@ -20853,8 +20853,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.217470193469,
-            "RIGHT": 2497.1381672995813
+            "LEFT": 2491.1326780297804,
+            "RIGHT": 2497.0906736584857
           },
           "crossfeedPosition": 0
         },
@@ -21148,8 +21148,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 197.6302000002796,
-          "fdrRecordedSeconds": 26.147800000190802
+          "cvrRecordedSeconds": 199.18650000023214,
+          "fdrRecordedSeconds": 27.52020000028621
         },
         "engineDisplay": {
           "n1": 22,
@@ -21193,6 +21193,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -21341,7 +21342,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -21350,11 +21350,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "13",
+          "05:02",
+          "09",
           "UTC",
-          "04:04",
-          "13",
+          "05:02",
+          "09",
           "1",
           "2",
           "22.0",
@@ -21497,7 +21497,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9711835833333371,
+          "batteryCharge": 0.9713450555555454,
           "trFailed": [
             false,
             false,
@@ -21516,8 +21516,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.1740217143306,
-            "RIGHT": 2497.1188568644084
+            "LEFT": 2491.090970211363,
+            "RIGHT": 2497.0721368503
           },
           "crossfeedPosition": 0
         },
@@ -21811,8 +21811,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 198.39650000023184,
-          "fdrRecordedSeconds": 26.91410000014312
+          "cvrRecordedSeconds": 199.9221000001368,
+          "fdrRecordedSeconds": 28.255800000190845
         },
         "engineDisplay": {
           "n1": 22,
@@ -21856,6 +21856,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -22004,7 +22005,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -22013,11 +22013,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5.5",
           "UTC",
-          "04:04",
-          "14",
+          "05:02",
+          "09",
           "UTC",
-          "04:04",
-          "14",
+          "05:02",
+          "09",
           "1",
           "2",
           "22.0",
@@ -22160,7 +22160,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9713657499999906,
+          "batteryCharge": 0.9715569999999898,
           "trFailed": [
             false,
             false,
@@ -22179,8 +22179,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.136838479803,
-            "RIGHT": 2497.102330982397
+            "LEFT": 2491.0477088390744,
+            "RIGHT": 2497.0529095737265
           },
           "crossfeedPosition": 0
         },
@@ -22474,8 +22474,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 199.05230000018418,
-          "fdrRecordedSeconds": 27.569900000095434
+          "cvrRecordedSeconds": 200.68510000013677,
+          "fdrRecordedSeconds": 29.018800000190843
         },
         "engineDisplay": {
           "n1": 22,
@@ -22519,6 +22519,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -22667,7 +22668,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -22676,11 +22676,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "14",
+          "05:02",
+          "10",
           "UTC",
-          "04:04",
-          "14",
+          "05:02",
+          "10",
           "1",
           "2",
           "22.0",
@@ -22823,7 +22823,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9715772222221994,
+          "batteryCharge": 0.9717659444444473,
           "trFailed": [
             false,
             false,
@@ -22842,8 +22842,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.0936734958955,
-            "RIGHT": 2497.0831465451047
+            "LEFT": 2491.005059816483,
+            "RIGHT": 2497.033954452575
           },
           "crossfeedPosition": 0
         },
@@ -23137,8 +23137,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 199.8136000001365,
-          "fdrRecordedSeconds": 28.33120000004774
+          "cvrRecordedSeconds": 201.4373000001844,
+          "fdrRecordedSeconds": 29.77100000023853
         },
         "engineDisplay": {
           "n1": 22,
@@ -23182,6 +23182,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -23330,7 +23331,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -23339,11 +23339,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "15",
+          "05:02",
+          "11",
           "UTC",
-          "04:04",
-          "15",
+          "05:02",
+          "11",
           "1",
           "2",
           "22.0",
@@ -23486,7 +23486,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.971817750000004,
+          "batteryCharge": 0.9720199444444737,
           "trFailed": [
             false,
             false,
@@ -23505,8 +23505,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.0445777917425,
-            "RIGHT": 2497.0613262321485
+            "LEFT": 2490.953214208586,
+            "RIGHT": 2497.0109119601766
           },
           "crossfeedPosition": 0
         },
@@ -23800,8 +23800,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 200.67950000023177,
-          "fdrRecordedSeconds": 29.197100000143106
+          "cvrRecordedSeconds": 202.35170000027978,
+          "fdrRecordedSeconds": 30.685400000333907
         },
         "engineDisplay": {
           "n1": 22,
@@ -23845,6 +23845,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -23993,7 +23994,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -24002,11 +24002,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "16",
+          "05:02",
+          "12",
           "UTC",
-          "04:04",
-          "16",
+          "05:02",
+          "12",
           "1",
           "2",
           "22.0",
@@ -24149,7 +24149,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.972026166666657,
+          "batteryCharge": 0.9722351666666829,
           "trFailed": [
             false,
             false,
@@ -24168,8 +24168,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.0020364973443,
-            "RIGHT": 2497.042418990194
+            "LEFT": 2490.909283787553,
+            "RIGHT": 2496.991387328606
           },
           "crossfeedPosition": 0
         },
@@ -24463,8 +24463,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 201.4298000001841,
-          "fdrRecordedSeconds": 29.94740000009543
+          "cvrRecordedSeconds": 203.12650000023206,
+          "fdrRecordedSeconds": 31.46020000028623
         },
         "engineDisplay": {
           "n1": 22,
@@ -24508,6 +24508,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -24656,7 +24657,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -24665,11 +24665,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "17",
+          "05:02",
+          "13",
           "UTC",
-          "04:04",
-          "17",
+          "05:02",
+          "13",
           "1",
           "2",
           "22.0",
@@ -24812,7 +24812,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.972211444444435,
+          "batteryCharge": 0.9724835833333365,
           "trFailed": [
             false,
             false,
@@ -24831,8 +24831,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.9642182334956,
-            "RIGHT": 2497.0256108729272
+            "LEFT": 2490.8585778304946,
+            "RIGHT": 2496.9688513476904
           },
           "crossfeedPosition": 0
         },
@@ -25126,8 +25126,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 202.09680000018412,
-          "fdrRecordedSeconds": 30.614400000095433
+          "cvrRecordedSeconds": 204.02080000018435,
+          "fdrRecordedSeconds": 32.35450000023855
         },
         "engineDisplay": {
           "n1": 22,
@@ -25171,6 +25171,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -25319,7 +25320,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
@@ -25328,11 +25328,11 @@
           "CODE 1200 MODE ALT",
           "RUDDER 0 / AILERON 0 / STAB 5",
           "UTC",
-          "04:04",
-          "17",
+          "05:02",
+          "13",
           "UTC",
-          "04:04",
-          "17",
+          "05:02",
+          "13",
           "1",
           "2",
           "22.0",
@@ -25475,7 +25475,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9727067777777818,
+          "batteryCharge": 0.9730082222222383,
           "trFailed": [
             false,
             false,
@@ -25494,8 +25494,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.86311249422,
-            "RIGHT": 2496.980674988804
+            "LEFT": 2490.75149034184,
+            "RIGHT": 2496.9212569082893
           },
           "crossfeedPosition": 0
         },
@@ -25638,7 +25638,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -25789,8 +25789,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 203.88000000023175,
-          "fdrRecordedSeconds": 32.39760000014311
+          "cvrRecordedSeconds": 205.90950000023213,
+          "fdrRecordedSeconds": 34.24320000028623
         },
         "engineDisplay": {
           "n1": 22,
@@ -25834,6 +25834,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -25982,20 +25983,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "19",
+          "05:02",
+          "15",
           "UTC",
-          "04:04",
-          "19",
+          "05:02",
+          "15",
           "1",
           "2",
           "22.0",
@@ -26138,7 +26138,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9729197222221999,
+          "batteryCharge": 0.9732525833333627,
           "trFailed": [
             false,
             false,
@@ -26157,8 +26157,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.8196470053713,
-            "RIGHT": 2496.961356993759
+            "LEFT": 2490.7016121908514,
+            "RIGHT": 2496.8990888411827
           },
           "crossfeedPosition": 0
         },
@@ -26301,7 +26301,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -26452,8 +26452,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 204.64660000013635,
-          "fdrRecordedSeconds": 33.164200000047764
+          "cvrRecordedSeconds": 206.78920000027978,
+          "fdrRecordedSeconds": 35.12290000033391
         },
         "engineDisplay": {
           "n1": 22,
@@ -26497,6 +26497,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -26645,20 +26646,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "20",
+          "05:02",
+          "16",
           "UTC",
-          "04:04",
-          "20",
+          "05:02",
+          "16",
           "1",
           "2",
           "22.0",
@@ -26801,7 +26801,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.973401222222227,
+          "batteryCharge": 0.973781722222212,
           "trFailed": [
             false,
             false,
@@ -26820,8 +26820,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.7213648785955,
-            "RIGHT": 2496.9176760485234
+            "LEFT": 2490.593606177657,
+            "RIGHT": 2496.8510861686527
           },
           "crossfeedPosition": 0
         },
@@ -26964,7 +26964,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -27115,8 +27115,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 206.38000000023166,
-          "fdrRecordedSeconds": 34.89760000014313
+          "cvrRecordedSeconds": 208.69410000013676,
+          "fdrRecordedSeconds": 37.02780000019083
         },
         "engineDisplay": {
           "n1": 22,
@@ -27160,6 +27160,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -27308,20 +27309,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "22",
+          "05:02",
+          "18",
           "UTC",
-          "04:04",
-          "22",
+          "05:02",
+          "18",
           "1",
           "2",
           "22.0",
@@ -27408,7 +27408,7 @@
           "RIGHT AFT",
           "OFF",
           "GEAR SEL DOWN  |  AUTO BRAKE SEL OFF",
-          "APU RUNNING  |  TOTAL 4988 KG",
+          "APU RUNNING  |  TOTAL 4987 KG",
           "Y/D",
           "OFF",
           "MOD RTE 1",
@@ -27464,7 +27464,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9736141666666451,
+          "batteryCharge": 0.9739939722222515,
           "trFailed": [
             false,
             false,
@@ -27483,8 +27483,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.677899389746,
-            "RIGHT": 2496.8983580534778
+            "LEFT": 2490.550282436409,
+            "RIGHT": 2496.8318311725434
           },
           "crossfeedPosition": 0
         },
@@ -27627,7 +27627,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -27778,8 +27778,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 207.1466000001362,
-          "fdrRecordedSeconds": 35.66420000004776
+          "cvrRecordedSeconds": 209.45820000027982,
+          "fdrRecordedSeconds": 37.791900000333875
         },
         "engineDisplay": {
           "n1": 22,
@@ -27823,6 +27823,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -27971,20 +27972,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "22",
+          "05:02",
+          "19",
           "UTC",
-          "04:04",
-          "22",
+          "05:02",
+          "19",
           "1",
           "2",
           "22.0",
@@ -28071,7 +28071,7 @@
           "RIGHT AFT",
           "OFF",
           "GEAR SEL DOWN  |  AUTO BRAKE SEL OFF",
-          "APU RUNNING  |  TOTAL 4988 KG",
+          "APU RUNNING  |  TOTAL 4987 KG",
           "Y/D",
           "OFF",
           "MOD RTE 1",
@@ -28102,7 +28102,7 @@
     {
       "name": "physical crossfeed OPEN / valve / lamp",
       "passed": true,
-      "angle": 1.570796326750578,
+      "angle": 1.5707963267612939,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -28128,7 +28128,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9740631944444229,
+          "batteryCharge": 0.9744641388888917,
           "trFailed": [
             false,
             false,
@@ -28147,8 +28147,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.5862453814825,
-            "RIGHT": 2496.8576229386936
+            "LEFT": 2490.4543136307298,
+            "RIGHT": 2496.789178370019
           },
           "crossfeedPosition": 1
         },
@@ -28291,7 +28291,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -28442,8 +28442,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 208.76310000013606,
-          "fdrRecordedSeconds": 37.280700000047744
+          "cvrRecordedSeconds": 211.15080000018457,
+          "fdrRecordedSeconds": 39.484500000238505
         },
         "engineDisplay": {
           "n1": 22,
@@ -28487,6 +28487,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -28635,20 +28636,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "24",
+          "05:02",
+          "21",
           "UTC",
-          "04:04",
-          "24",
+          "05:02",
+          "21",
           "1",
           "2",
           "22.0",
@@ -28665,7 +28665,7 @@
           "FF 200 PPH",
           "N2 %",
           "FUEL KG",
-          "2491",
+          "2490",
           "0",
           "2497",
           "SELECTED",
@@ -28766,7 +28766,7 @@
     {
       "name": "physical crossfeed CLOSED / valve / lamp",
       "passed": true,
-      "angle": 4.785635038369936e-11,
+      "angle": 3.75849543937624e-11,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -28792,7 +28792,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9744937777777958,
+          "batteryCharge": 0.9749121944444474,
           "trFailed": [
             false,
             false,
@@ -28811,8 +28811,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.498356189883,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2490.362858069126,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -28955,7 +28955,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -29106,8 +29106,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 210.31320000027898,
-          "fdrRecordedSeconds": 38.83080000019081
+          "cvrRecordedSeconds": 212.7638000001847,
+          "fdrRecordedSeconds": 41.09750000023849
         },
         "engineDisplay": {
           "n1": 22,
@@ -29151,6 +29151,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -29299,20 +29300,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "26",
+          "05:02",
+          "22",
           "UTC",
-          "04:04",
-          "26",
+          "05:02",
+          "22",
           "1",
           "2",
           "22.0",
@@ -29455,7 +29455,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9995863333333284,
+          "batteryCharge": 1,
           "trFailed": [
             false,
             false,
@@ -29474,8 +29474,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6529082540537,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2487.5135986974096,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -29618,7 +29618,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -29769,8 +29769,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.64640000033415,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 303.2180000002405,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -29814,6 +29814,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -29962,20 +29963,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "26",
+          "05:02",
+          "23",
           "UTC",
-          "04:04",
-          "26",
+          "05:02",
+          "23",
           "1",
           "2",
           "0.0",
@@ -30120,7 +30120,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9655367222220925,
+          "batteryCharge": 0.9658678333333939,
           "trFailed": [
             false,
             false,
@@ -30139,8 +30139,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6491850166894,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2487.5135986974096,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -30283,7 +30283,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -30434,8 +30434,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.7646000001434,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 303.2180000002405,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -30479,6 +30479,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -30627,20 +30628,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "26",
+          "05:02",
+          "23",
           "UTC",
-          "04:04",
-          "26"
+          "05:02",
+          "23"
         ]
       }
     },
@@ -30672,7 +30672,7 @@
             false
           ],
           "busPowered": false,
-          "batteryCharge": 0.9655367222220925,
+          "batteryCharge": 0.9657996666667008,
           "trFailed": [
             false,
             false,
@@ -30691,8 +30691,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6491850166894,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2487.5135986974096,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -30835,7 +30835,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -30986,8 +30986,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.7646000001434,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 303.2180000002405,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -31031,6 +31031,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -31179,7 +31180,6 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL"
         ]
@@ -31213,7 +31213,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9656570833331906,
+          "batteryCharge": 0.9658916111111453,
           "trFailed": [
             false,
             false,
@@ -31232,8 +31232,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6491850166894,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2487.5135986974096,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -31376,7 +31376,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -31527,8 +31527,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 301.1979000000958,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 303.54900000024054,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -31572,6 +31572,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -31720,20 +31721,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "27",
+          "05:02",
+          "24",
           "UTC",
-          "04:04",
-          "27",
+          "05:02",
+          "24",
           "1",
           "2",
           "0.0",
@@ -31878,7 +31878,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9827219166665262,
+          "batteryCharge": 0.9829906666666499,
           "trFailed": [
             false,
             false,
@@ -31897,8 +31897,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6491850166894,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2487.5135986974096,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -32041,7 +32041,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -32192,8 +32192,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 362.63130000020504,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 365.10560000015903,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -32237,6 +32237,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -32385,20 +32386,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "28",
+          "05:02",
+          "24",
           "UTC",
-          "04:04",
-          "28",
+          "05:02",
+          "24",
           "1",
           "2",
           "0.0",
@@ -32543,7 +32543,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9997867222220442,
+          "batteryCharge": 1,
           "trFailed": [
             false,
             false,
@@ -32562,8 +32562,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.714068617891,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.58126055187,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -32706,7 +32706,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -32857,8 +32857,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 424.0646000001712,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 426.4507000003159,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -32902,6 +32902,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -33050,20 +33051,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "28",
+          "05:02",
+          "25",
           "UTC",
-          "04:04",
-          "28",
+          "05:02",
+          "25",
           "1",
           "2",
           "0.0",
@@ -33152,7 +33152,7 @@
           "RIGHT AFT",
           "OFF",
           "GEAR SEL DOWN  |  AUTO BRAKE SEL OFF",
-          "APU RUNNING  |  TOTAL 4983 KG",
+          "APU RUNNING  |  TOTAL 4982 KG",
           "Y/D",
           "OFF",
           "MOD RTE 1",
@@ -33227,8 +33227,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.6274482249623,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.4909673207185,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -33371,7 +33371,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -33522,8 +33522,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 426.81450000002854,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 429.3172000003161,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -33567,6 +33567,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -33715,20 +33716,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "30",
+          "05:02",
+          "27",
           "UTC",
-          "04:04",
-          "30",
+          "05:02",
+          "27",
           "1",
           "2",
           "0.0",
@@ -33747,7 +33747,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -33892,8 +33892,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.5429256967313,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.4038082868465,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -34036,7 +34036,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -34187,8 +34187,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 429.4978000002197,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 432.0842000003162,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -34232,6 +34232,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -34380,20 +34381,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "32",
+          "05:02",
+          "29",
           "UTC",
-          "04:04",
-          "32",
+          "05:02",
+          "29",
           "1",
           "2",
           "0.0",
@@ -34412,7 +34412,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -34544,7 +34544,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -34557,8 +34557,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -34701,7 +34701,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -34852,8 +34852,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 432.2977000000771,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 434.9340000002687,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -34897,6 +34897,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -34943,7 +34944,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -35045,20 +35046,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "33",
+          "05:02",
+          "30",
           "UTC",
-          "04:04",
-          "33",
+          "05:02",
+          "30",
           "1",
           "2",
           "0.0",
@@ -35077,7 +35077,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -35209,7 +35209,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -35222,8 +35222,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -35366,7 +35366,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -35517,8 +35517,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 432.94770000007696,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 435.57250000026875,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -35562,6 +35562,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -35608,7 +35609,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -35710,20 +35711,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "34",
+          "05:02",
+          "31",
           "UTC",
-          "04:04",
-          "34",
+          "05:02",
+          "31",
           "1",
           "2",
           "0.0",
@@ -35742,7 +35742,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -35874,7 +35874,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -35887,8 +35887,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -36031,7 +36031,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -36182,8 +36182,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 433.4810000000294,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 436.2348000002212,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -36227,6 +36227,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -36273,7 +36274,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -36375,20 +36376,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "35",
+          "05:02",
+          "32",
           "UTC",
-          "04:04",
-          "35",
+          "05:02",
+          "32",
           "1",
           "2",
           "0.0",
@@ -36407,7 +36407,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -36539,7 +36539,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -36552,8 +36552,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -36696,7 +36696,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -36847,8 +36847,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 434.59770000007705,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 437.43390000036436,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -36892,6 +36892,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -36938,7 +36939,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -37040,20 +37041,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "36",
+          "05:02",
+          "33",
           "UTC",
-          "04:04",
-          "36",
+          "05:02",
+          "33",
           "1",
           "2",
           "0.0",
@@ -37072,7 +37072,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -37204,7 +37204,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -37217,8 +37217,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -37361,7 +37361,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -37512,8 +37512,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 435.5975000000296,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 438.4175000002691,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -37557,6 +37557,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -37603,7 +37604,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -37705,20 +37706,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "37",
+          "05:02",
+          "34",
           "UTC",
-          "04:04",
-          "37",
+          "05:02",
+          "34",
           "1",
           "2",
           "0.0",
@@ -37737,7 +37737,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -37869,7 +37869,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -37882,8 +37882,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -38026,7 +38026,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -38177,8 +38177,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 436.0143000002202,
-          "fdrRecordedSeconds": 42.13080000019086
+          "cvrRecordedSeconds": 438.8510000002691,
+          "fdrRecordedSeconds": 44.39750000023854
         },
         "engineDisplay": {
           "n1": 0,
@@ -38222,6 +38222,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -38268,7 +38269,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -38370,20 +38371,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "37",
+          "05:02",
+          "34",
           "UTC",
-          "04:04",
-          "37",
+          "05:02",
+          "34",
           "1",
           "2",
           "0.0",
@@ -38402,7 +38402,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -38534,7 +38534,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -38547,8 +38547,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -38691,7 +38691,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -38842,8 +38842,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 436.5670000000295,
-          "fdrRecordedSeconds": 42.68350000000012
+          "cvrRecordedSeconds": 439.3933000002214,
+          "fdrRecordedSeconds": 44.83120000028623
         },
         "engineDisplay": {
           "n1": 0,
@@ -38887,6 +38887,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -38933,7 +38934,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -39035,20 +39036,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "38",
+          "05:02",
+          "35",
           "UTC",
-          "04:04",
-          "38",
+          "05:02",
+          "35",
           "1",
           "2",
           "0.0",
@@ -39067,7 +39067,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -39199,7 +39199,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -39212,8 +39212,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -39356,7 +39356,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -39507,8 +39507,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 437.7465000000296,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 440.62660000017365,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -39552,6 +39552,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -39598,7 +39599,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -39700,20 +39701,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "39",
+          "05:02",
+          "36",
           "UTC",
-          "04:04",
-          "39",
+          "05:02",
+          "36",
           "1",
           "2",
           "0.0",
@@ -39732,7 +39732,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -39864,7 +39864,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -39877,8 +39877,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -40021,7 +40021,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.2463599999904655,
+            "stabilizerTrim": 5.2623400000095355,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -40172,8 +40172,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 438.99860000017264,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 441.94320000031666,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -40217,6 +40217,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -40263,7 +40264,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -40365,20 +40366,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.2463599999904655",
+          "RUDDER 0 / AILERON 0 / STAB 5.2623400000095355",
           "UTC",
-          "04:04",
-          "40",
+          "05:02",
+          "37",
           "UTC",
-          "04:04",
-          "40",
+          "05:02",
+          "37",
           "1",
           "2",
           "0.0",
@@ -40397,7 +40397,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -40529,7 +40529,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -40542,8 +40542,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -40686,7 +40686,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.499439999961856,
+            "stabilizerTrim": 5.536880000019073,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -40837,8 +40837,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 440.2640000000295,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 443.4270000002688,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -40882,6 +40882,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -40928,7 +40929,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -41030,20 +41031,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.499439999961856",
+          "RUDDER 0 / AILERON 0 / STAB 5.536880000019073",
           "UTC",
-          "04:04",
-          "41",
+          "05:02",
+          "39",
           "UTC",
-          "04:04",
-          "41",
+          "05:02",
+          "39",
           "1",
           "2",
           "0.0",
@@ -41062,7 +41062,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -41194,7 +41194,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -41207,8 +41207,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -41351,7 +41351,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.499439999961856,
+            "stabilizerTrim": 5.536880000019073,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -41502,8 +41502,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 440.59790000012487,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 443.73960000017337,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -41547,6 +41547,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -41593,7 +41594,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -41695,20 +41696,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.499439999961856",
+          "RUDDER 0 / AILERON 0 / STAB 5.536880000019073",
           "UTC",
-          "04:04",
-          "42",
+          "05:02",
+          "39",
           "UTC",
-          "04:04",
-          "42",
+          "05:02",
+          "39",
           "1",
           "2",
           "0.0",
@@ -41727,7 +41727,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -41859,7 +41859,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -41872,8 +41872,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -42016,7 +42016,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.499439999961856,
+            "stabilizerTrim": 5.536880000019073,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -42167,8 +42167,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 441.71400000002967,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 444.84210000017345,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -42212,6 +42212,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -42258,7 +42259,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -42360,20 +42361,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.499439999961856",
+          "RUDDER 0 / AILERON 0 / STAB 5.536880000019073",
           "UTC",
-          "04:04",
-          "43",
+          "05:02",
+          "40",
           "UTC",
-          "04:04",
-          "43",
+          "05:02",
+          "40",
           "1",
           "2",
           "0.0",
@@ -42392,7 +42392,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -42524,7 +42524,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -42537,8 +42537,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -42587,7 +42587,7 @@
             false,
             false
           ],
-          "passengerGeneratorSeconds": 718.8355
+          "passengerGeneratorSeconds": 718.7831000001431
         },
         "audio": {
           "radioTransmitOn": true,
@@ -42681,7 +42681,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.499439999961856,
+            "stabilizerTrim": 5.536880000019073,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -42832,8 +42832,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 444.38060000017293,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 447.93330000022115,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -42877,6 +42877,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -42923,7 +42924,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -43025,20 +43026,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.499439999961856",
+          "RUDDER 0 / AILERON 0 / STAB 5.536880000019073",
           "UTC",
-          "04:04",
-          "45",
+          "05:02",
+          "43",
           "UTC",
-          "04:04",
-          "45",
+          "05:02",
+          "43",
           "1",
           "2",
           "0.0",
@@ -43057,7 +43057,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",
@@ -43189,7 +43189,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -43202,8 +43202,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.541268824605,
-            "RIGHT": 2496.81856107576
+            "LEFT": 2485.400652039937,
+            "RIGHT": 2496.7485314537525
           },
           "crossfeedPosition": 0
         },
@@ -43252,7 +43252,7 @@
             false,
             false
           ],
-          "passengerGeneratorSeconds": 717.5167000000473
+          "passengerGeneratorSeconds": 717.4826000001433
         },
         "audio": {
           "radioTransmitOn": true,
@@ -43346,7 +43346,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.499439999961856,
+            "stabilizerTrim": 5.536880000019073,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -43497,8 +43497,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 445.6994000001251,
-          "fdrRecordedSeconds": 42.78630000019086
+          "cvrRecordedSeconds": 449.2338000002213,
+          "fdrRecordedSeconds": 44.93900000023855
         },
         "engineDisplay": {
           "n1": 0,
@@ -43542,6 +43542,7 @@
           "BAT_DISCHARGE": 0,
           "TR_UNIT": 0,
           "ELEC": 0,
+          "GRD_POWER_AVAILABLE": 1.1,
           "hydEng1_LOW_PRESSURE": 0,
           "hydElec1_LOW_PRESSURE": 0,
           "hydElec2_LOW_PRESSURE": 0,
@@ -43588,7 +43589,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -43690,20 +43691,19 @@
           "LOCK FAIL",
           "AUTO UNLK",
           "OPEN",
-          "INTERPHONE",
           "CAB CALL",
           "GND CALL",
           "118.000  STBY 121.500",
           "110.00  STBY 113.90",
           "TX SELECT ON   SPKR ON",
           "CODE 1200 MODE ALT",
-          "RUDDER 0 / AILERON 0 / STAB 5.499439999961856",
+          "RUDDER 0 / AILERON 0 / STAB 5.536880000019073",
           "UTC",
-          "04:04",
-          "47",
+          "05:02",
+          "45",
           "UTC",
-          "04:04",
-          "47",
+          "05:02",
+          "45",
           "1",
           "2",
           "0.0",
@@ -43722,7 +43722,7 @@
           "ENG OFF",
           "N2 %",
           "FUEL KG",
-          "2486",
+          "2485",
           "0",
           "2497",
           "SELECTED",

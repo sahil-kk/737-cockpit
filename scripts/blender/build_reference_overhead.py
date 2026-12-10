@@ -245,8 +245,8 @@ for name, u0, v0, u1, v1, mat in sections:
                     'SIGNS / CALL', 'WIPER', 'PANEL LIGHTS', 'HYDRAULICS', 'ELECTRICAL',
                     'STANDBY POWER', 'EMERGENCY', 'WINDOW HEAT', 'AIR TEMP', 'BLEED AIR',
                     'PRESSURIZATION', 'ANTI-ICE'):
-        legend('TITLE_' + name, name, xcoord((u0+u1)/2), zcoord(v0+.014),
-               .0038 if name == 'NAVIGATION' else .0047 if u1-u0 > .15 else .0033,
+        legend('TITLE_' + name, name, xcoord(.075 if name == 'FLT CONTROL' else (u0+u1)/2), zcoord(v0+.014),
+               .0038 if name == 'NAVIGATION' else .0034 if name == 'FLT CONTROL' else .0042 if u1-u0 > .15 else .0033,
                mat=INK if mat == PALE else WHITE)
     # Fasteners and seam detail belong to each independently mounted sub-panel.
     for u in ((.05, .95) if name == 'LIGHTS / ENGINE START' else (u0+.011, u1-.011)):
@@ -298,7 +298,7 @@ controls = [
     ('apuBleed', '', .870, .575, 'toggle'),
     ('bleed2', '', .963, .575, 'toggle'),
     ('cabinTemp', '', .890, .253, 'rotary'),
-    ('landingAltitude', '', .847, .793, 'rotary'),
+    ('landingAltitude', '', .847, .800, 'rotary'),
     ('pressMode', '', .942, .794, 'rotaryBinary'),
     ('outflow', '', .942, .735, 'rotary'),
     # The lower light/start strip is authored separately from the reference crop.
@@ -425,8 +425,9 @@ for identifier, label, u, v, kind in controls:
                                                          'hydEng1', 'hydEng2', 'hydElec1', 'hydElec2',
                                                          'equipSupply', 'equipExhaust', 'noSmoking', 'fastenBelts'):
         lettering = INK if identifier.startswith(('bleed', 'apuBleed', 'pack')) or identifier == 'isolation' else WHITE
-        legend('OFF_'+identifier, 'OFF', x+.010, z+.011, .0021, mat=lettering)
-        legend('ON_'+identifier, 'ON', x+.010, z-.006, .0021, mat=lettering)
+        side = -.011 if identifier == 'yawDamper' else .010
+        legend('OFF_'+identifier, 'OFF', x+side, z+(.004 if identifier == 'yawDamper' else .011), .0021, mat=lettering)
+        legend('ON_'+identifier, 'ON', x+side, z-.006, .0021, mat=lettering)
     label_offset = .019 if kind == 'toggle' else .012
     if identifier in ('yawDamper', 'oxygen', 'probeHeat', 'wingIce', 'engineIce1',
                       'engineIce2', 'bleed1', 'apuBleed', 'bleed2',
@@ -488,8 +489,9 @@ def static_toggle(name, caption, u, v, detent_legends=True):
     if v < .90 and detent_legends:
         legend('STATIC_TOGGLE_OFF_' + name, 'OFF', x+.010, z+.011, .0021, mat=lettering)
         legend('STATIC_TOGGLE_ON_' + name, 'ON', x+.010, z-.006, .0021, mat=lettering)
+    small = name in ('CAB_UTIL', 'IFE_PASS')
     legend('STATIC_TOGGLE_LABEL_' + name, caption, x,
-           z-(.009 if v >= .90 else .019), .003, mat=lettering)
+           z-(.009 if v >= .90 else .015 if small else .019), .0025 if small else .003, mat=lettering)
 
 
 def static_horizontal(name, caption, u, v):
@@ -553,7 +555,7 @@ def digital(name, caption, u, v):
         (x, -.017, z), DISPLAY, .0005)
     legend('STATIC_DIGITAL_SEGMENTS_' + name, '88888', x, z, .006,
            y=-.018, mat=AMBER_TEXT)
-    legend('STATIC_DIGITAL_LABEL_' + name, caption, x, z-.014, .003)
+    legend('STATIC_DIGITAL_LABEL_' + name, caption, x, z-.0122, .0024)
 
 
 def static_knob(name, caption, u, v, radius=.009):
@@ -747,7 +749,7 @@ for idx, name in enumerate(('BAT\nDISCHARGE', 'TR UNIT', 'ELEC')):
         bpy.data.objects['STATIC_TEXT_ELECTRICAL_0']['annunciatorText'] = 'BAT_DISCHARGE'
 cylinder('ELECTRICAL_MAINT_BEZEL', .005, .002, (xcoord(.401), -.015, zcoord(.225)), STEEL)
 cylinder('ELECTRICAL_MAINT_BUTTON', .0038, .002, (xcoord(.401), -.017, zcoord(.225)), RIM)
-legend('ELECTRICAL_MAINT_LABEL', 'MAINT', xcoord(.401), zcoord(.245), .0025)
+legend('ELECTRICAL_MAINT_LABEL', 'MAINT', xcoord(.424), zcoord(.225), .0022)
 
 def electrical_line(name, u0, v0, u1, v1):
     trace('ELECTRICAL_LINE_'+name, u0, v0, u1, v1)
@@ -772,7 +774,8 @@ legend('STANDBY_DETENTS', 'BAT   OFF   AUTO', xcoord(.337), zcoord(.490), .0026)
 for idx, u in enumerate((.272, .407), start=1):
     legend('DISCONNECT_TITLE_'+str(idx), 'DISCONNECT', xcoord(u), zcoord(.458), .0025)
     legend('DRIVE_NUMBER_'+str(idx), str(idx), xcoord(u), zcoord(.420), .0026)
-legend('GROUND_POWER_TITLE', 'GRD PWR', xcoord(.336), zcoord(.575), .003)
+placard('GRD_POWER_AVAILABLE', 'GRD POWER\nAVAILABLE', .336, .569, BLUE, .024, .009, font_size=.0022)
+legend('GROUND_POWER_TITLE', 'GRD\nPOWER', xcoord(.300), zcoord(.600), .0026)
 legend('BUS_TRANSFER_TITLE', 'BUS TRANSFER', xcoord(.337), zcoord(.637), .0035)
 legend('BUS_TRANSFER_OFF', 'OFF', xcoord(.303), zcoord(.656), .0025)
 legend('BUS_TRANSFER_AUTO', 'AUTO', xcoord(.371), zcoord(.656), .0025)
@@ -800,8 +803,8 @@ for name, u, labels in [('DC_SEL', .275, ['STBY\nPWR', 'BAT\nBUS', 'BAT', 'TR1',
                         u+dx*.031, .289-dz*.031)
         legend('SELECTOR_LABEL_'+name+'_'+str(idx), caption,
                xcoord(u+dx*.038), zcoord(.289-dz*.038), .0023)
-static_toggle('CAB_UTIL', 'CAB UTIL', .350, .350)
-static_toggle('IFE_PASS', 'IFE / PASS\nSEAT', .397, .350)
+static_toggle('CAB_UTIL', 'CAB UTIL', .350, .332)
+static_toggle('IFE_PASS', 'IFE / PASS\nSEAT', .397, .332)
 # The electrical fault lenses above already supply these captions; another
 # vertical stack printed across the selector handles obscured both selectors.
 for side, u in ((1, .260), (2, .409)):
@@ -825,15 +828,15 @@ for name, u in [('LEFT', .390), ('RIGHT', .500)]:
 
 # Narrow lighting, equipment cooling and emergency-exit strip.
 static_selector('CIRCUIT_BRIGHT', '', .500, .203)
-box('CIRCUIT_BREAKER_HOUSING', (.033, .008, .054),
-    (xcoord(.500), -.015, zcoord(.100)), MID, .003)
-box('CIRCUIT_BREAKER_SLOT', (.011, .002, .025),
-    (xcoord(.500), -.020, zcoord(.100)), RIM, .001)
-legend('CIRCUIT_BREAKER_LEGEND', 'CIRCUIT BREAKER',
-       xcoord(.500), zcoord(.158), .0025)
-legend('CIRCUIT_BRIGHT_LEGEND', 'BRIGHT', xcoord(.500), zcoord(.176), .003)
-legend('CIRCUIT_BREAKER_TITLE', 'CIRCUIT BREAKER', xcoord(.500), zcoord(.164), .0028)
-legend('PANEL_BRIGHT_LEGEND', 'PANEL\nBRIGHT', xcoord(.502), zcoord(.248), .003)
+box('CIRCUIT_BREAKER_HOUSING', (.033, .008, .044),
+    (xcoord(.500), -.015, zcoord(.088)), MID, .003)
+box('CIRCUIT_BREAKER_SLOT', (.011, .002, .022),
+    (xcoord(.500), -.020, zcoord(.088)), RIM, .001)
+legend('CIRCUIT_BREAKER_TITLE', 'CIRCUIT BREAKER', xcoord(.500), zcoord(.154), .0026)
+legend('CIRCUIT_BRIGHT_LEGEND', 'BRIGHT', xcoord(.500), zcoord(.166), .0026)
+legend('CIRCUIT_OFF_LEGEND', 'OFF', xcoord(.466), zcoord(.222), .0022)
+legend('PANEL_BRIGHT_LEGEND', 'PANEL  BRIGHT', xcoord(.502), zcoord(.241), .0026)
+legend('PANEL_OFF_LEGEND', 'OFF', xcoord(.468), zcoord(.300), .0022)
 placard('LAVATORY', 'SMOKE', .500, .363, BLUE, .018, .008)
 legend('LAVATORY_TITLE', 'LAVATORY', xcoord(.500), zcoord(.336), .003)
 legend('COOLING_SUPPLY_TITLE', 'SUPPLY', xcoord(.471), zcoord(.413), .0028)
@@ -841,7 +844,7 @@ legend('COOLING_EXHAUST_TITLE', 'EXHAUST', xcoord(.532), zcoord(.413), .0028)
 legend('COOLING_MODES', 'NORMAL\n\nALTERNATE', xcoord(.500), zcoord(.445), .0025)
 placard('COOLING_SUPPLY_OFF', 'OFF', .471, .477, BLUE, .013, .007)
 placard('COOLING_EXHAUST_OFF', 'OFF', .532, .477, BLUE, .013, .007)
-legend('EXIT_TITLE', 'EMER EXIT LIGHTS', xcoord(.500), zcoord(.506), .0028)
+legend('EXIT_TITLE', 'EMER EXIT LIGHTS', xcoord(.500), zcoord(.500), .0025)
 legend('EXIT_DETENTS', 'OFF\n\nARMED\n\nON', xcoord(.535), zcoord(.550), .0022)
 legend('SIGNS_TITLES', 'NO          FASTEN\nSMOKING        BELTS', xcoord(.500), zcoord(.601), .0027)
 legend('SIGNS_DETENTS', 'OFF\nAUTO\nON', xcoord(.503), zcoord(.632), .0022)
@@ -896,14 +899,14 @@ gauge('AIR_TEMP', '', .837, .102, .017)
 legend('AIR_TEMP_GAUGE_TITLE', 'AIR TEMP', xcoord(.918), zcoord(.069), .003)
 static_selector('AIR_TEMP_SEL', '', .934, .118)
 legend('TRIM_AIR_TITLE', 'TRIM AIR', xcoord(.887), zcoord(.143), .003)
-legend('AIR_TEMP_SELECTOR_ARC', 'FWD       AFT\nCONT CAB   L  R PACK', xcoord(.934), zcoord(.154), .0026)
-legend('AIR_TEMP_SELECTOR_PASS', 'PASS\nCAB', xcoord(.966), zcoord(.073), .0027)
-for idx, (word, u, v) in enumerate((('SUPPLY', .924, .103),
-                                    ('FWD', .894, .142),
-                                    ('AFT', .960, .142),
-                                    ('PASS CAB', .915, .195))):
+legend('AIR_TEMP_SELECTOR_PASS', 'PASS\nCAB', xcoord(.972), zcoord(.073), .0026)
+for idx, (word, u, v) in enumerate((('SUPPLY\nDUCT', .872, .112),
+                                    ('FWD', .913, .085),
+                                    ('AFT', .956, .085),
+                                    ('CONT\nCAB', .935, .156),
+                                    ('L  R\nPACK', .972, .134))):
     legend('AIR_TEMP_SELECTOR_LEGEND_'+str(idx), word,
-           xcoord(u), zcoord(v), .00245)
+           xcoord(u), zcoord(v), .0022)
 for idx, (caption, u) in enumerate((('CONT CAB', .814), ('AFT CAB', .963))):
     static_selector('CAB_ZONE_' + str(idx), '', u, .253)
 for name, u in (('CONT', .814), ('FWD', .890), ('AFT', .963)):
@@ -916,19 +919,19 @@ for name, caption, u in [('DUAL_BLEED', 'DUAL\nBLEED', .829),
                           ('RAM_DOOR_L', 'RAM DOOR\nFULL OPEN', .871),
                           ('RAM_DOOR_R', 'RAM DOOR\nFULL OPEN', .958)]:
     placard(name, caption, u, .311, AMBER if name == 'DUAL_BLEED' else BLUE, .015, .006)
-gauge('DUCT_PRESS', '', .874, .395, .019, label_mat=INK)
-legend('DUCT_PRESS_FACE_TITLE', 'DUCT\nPRESS', xcoord(.874), zcoord(.395), .0023, y=-.0203)
+gauge('DUCT_PRESS', '', .874, .392, .016, label_mat=INK)
+legend('DUCT_PRESS_FACE_TITLE', 'DUCT\nPRESS', xcoord(.874), zcoord(.405), .0019, y=-.0203)
 for idx, (caption, u) in enumerate((('L RECIRC FAN', .831), ('R RECIRC FAN', .956))):
     static_toggle('RECIRC_' + str(idx), '', u, .354, detent_legends=False)
     legend('RECIRC_TITLE_'+str(idx), caption, xcoord(u), zcoord(.329), .0028, mat=INK)
-    legend('RECIRC_MODES_'+str(idx), 'OFF\n\nAUTO', xcoord(u+.015), zcoord(.350), .0025, mat=INK)
+    legend('RECIRC_MODES_'+str(idx), 'OFF\n\nAUTO', xcoord(u+(.022 if idx == 0 else -.022)), zcoord(.352), .0023, mat=INK)
 for name, u in [('L', .814), ('R', .963)]:
     legend('PACK_TITLE_'+name, name+' PACK', xcoord(u), zcoord(.438), .003, mat=INK)
-    legend('PACK_DETENTS_'+name, 'OFF\nAUTO\nHIGH', xcoord(u+.018 if name == 'L' else u-.018), zcoord(.459), .0023, mat=INK)
+    legend('PACK_DETENTS_'+name, 'OFF\nAUTO\nHIGH', xcoord(u+.025 if name == 'L' else u-.025), zcoord(.461), .0021, mat=INK)
     for idx, caption in enumerate(('PACK', 'WING BODY\nOVHT', 'BLEED\nTRIP OFF')):
         placard('PACK_CAUTION_'+name+'_'+str(idx), caption, u+.027 if name == 'L' else u-.027,
                 .502+idx*.019, AMBER, .014, .006, font_size=.002)
-legend('ISOLATION_TITLE', 'ISOLATION\nVALVE', xcoord(.886), zcoord(.445), .003, mat=INK)
+legend('ISOLATION_TITLE', 'ISOLATION\nVALVE', xcoord(.886), zcoord(.449), .0026, mat=INK)
 legend('ISOLATION_DETENTS', 'CLOSE\n\nAUTO\n\nOPEN', xcoord(.912), zcoord(.482), .0022, mat=INK)
 for name, u in [('L', .791), ('R', .984)]:
     placard('WING_ANTI_ICE_PNEUMATIC_'+name, 'WING\nANTI\nICE', u, .510, DISPLAY, .008, .011, font_size=.002)
@@ -941,7 +944,7 @@ for idx, (u0, v0, u1, v1) in enumerate([
     trace('PNEUMATIC_ROUTE_'+str(idx), u0, v0, u1, v1)
     bpy.data.objects['PNEUMATIC_ROUTE_'+str(idx)].data.materials.clear()
     bpy.data.objects['PNEUMATIC_ROUTE_'+str(idx)].data.materials.append(INK)
-legend('BLEED_APU_TITLE', 'APU\nBLEED', xcoord(.884), zcoord(.599), .003, mat=INK)
+legend('BLEED_APU_TITLE', 'APU BLEED', xcoord(.870), zcoord(.594), .0022, mat=INK)
 cylinder('PNEUMATIC_TRIP_RESET_BEZEL', .0048, .002, (xcoord(.884), -.015, zcoord(.543)), STEEL)
 cylinder('PNEUMATIC_TRIP_RESET_BUTTON', .0036, .002, (xcoord(.884), -.017, zcoord(.543)), RIM)
 legend('PNEUMATIC_TRIP_RESET_TITLE', 'TRIP\n\nRESET', xcoord(.884), zcoord(.543), .0028, mat=INK)
@@ -988,23 +991,25 @@ gauge('CABIN_ALT', '', .631, .736, .024)
 gauge('PRESS_DIFF', '', .650, .851, .017)
 legend('PRESS_DIFF_FACE_TITLE', 'CABIN CLIMB\nx1000 FT/MIN', xcoord(.650), zcoord(.848), .0018, y=-.0203)
 legend('CABIN_PRESS_DIFF_LIMIT', 'PRESS DIFF\nLIMIT: TAKE-\nOFF & LDG\n.125 PSI', xcoord(.574), zcoord(.833), .0026)
-placard('PRESS_AUTO', 'AUTO\nFAIL', .826, .621, AMBER, .015, .006)
-placard('PRESS_OFF_SCHED', 'OFF SCHED\nDESCENT', .868, .621, AMBER, .015, .006)
-placard('PRESS_ALTN', 'ALTN', .912, .621, BLUE, .015, .006)
-manual_lens = placard('PRESS_MANUAL', 'MANUAL', .957, .621, GREEN_LENS, .015, .006)
+placard('PRESS_AUTO', 'AUTO\nFAIL', .826, .613, AMBER, .015, .006)
+placard('PRESS_OFF_SCHED', 'OFF SCHED\nDESCENT', .868, .613, AMBER, .015, .006)
+placard('PRESS_ALTN', 'ALTN', .912, .613, BLUE, .015, .006)
+manual_lens = placard('PRESS_MANUAL', 'MANUAL', .957, .613, GREEN_LENS, .015, .006)
 manual_lens['annunciator'] = 'PRESS_MANUAL'
 manual_lens['annunciatorColor'] = 'green'
 # AUTO/MAN is the single live pressMode selector, not two decorative toggles.
-digital('FLT_ALT', 'FLT ALT', .847, .668)
-digital('LAND_ALT', 'LAND ALT', .847, .748)
-static_knob('FLIGHT_ALT_SELECTOR', '', .847, .710, .008)
-legend('PRESS_AUTO_TITLE', 'AUTO', xcoord(.847), zcoord(.643), .003)
-legend('PRESS_MANUAL_TITLE', 'MANUAL', xcoord(.942), zcoord(.643), .003)
+digital('FLT_ALT', 'FLT ALT', .847, .654)
+digital('LAND_ALT', 'LAND ALT', .847, .743)
+static_knob('FLIGHT_ALT_SELECTOR', '', .847, .705, .006)
+legend('PRESS_AUTO_TITLE', 'AUTO', xcoord(.847), zcoord(.628), .0028)
+legend('PRESS_MANUAL_TITLE', 'MANUAL', xcoord(.942), zcoord(.628), .0028)
 gauge('OUTFLOW_POSITION', '', .942, .684, .012)
-legend('OUTFLOW_TITLE', 'VALVE', xcoord(.977), zcoord(.684), .0027)
+legend('OUTFLOW_TITLE', 'V\nA\nL\nV\nE', xcoord(.982), zcoord(.684), .0021)
 legend('OUTFLOW_CLOSE', 'C\nL\nO\nS\nE', xcoord(.918), zcoord(.735), .002)
 legend('OUTFLOW_OPEN', 'O\nP\nE\nN', xcoord(.969), zcoord(.735), .002)
-legend('PRESS_MODE_LEGEND', 'ALTN\nAUTO   MAN', xcoord(.942), zcoord(.768), .0028)
+legend('PRESS_MODE_ALTN', 'ALTN', xcoord(.942), zcoord(.760), .0025)
+legend('PRESS_MODE_AUTO', 'AUTO', xcoord(.897), zcoord(.800), .0025)
+legend('PRESS_MODE_MAN', 'MAN', xcoord(.982), zcoord(.800), .0025)
 # OUTFLOW already has a live paddle at this position.
 box('ALT_HORN_CUTOUT_FACE', (.020, .003, .084),
     (xcoord(.741), -.015, zcoord(.777)), ROUTE, .0015)
@@ -1093,8 +1098,8 @@ for idx, u in enumerate((.465, .650), start=1):
     index = box('STRIP_START_INDEX_'+identifier, (.00065, .0005, .008),
                 (0, -.0123, .004), RIM, .00015)
     index.parent = root
-    for label, du, v in [('GRD', -.019, .935), ('AUTO', 0, .928),
-                         ('CONT', .019, .935), ('FLT', .029, .944)]:
+    for label, du, v in [('GRD', -.030, .937), ('AUTO', 0, .925),
+                         ('CONT', .030, .937), ('FLT', .036, .954)]:
         strip_text(identifier+'_'+label, label, u+du, v, .0021)
     strip_text(identifier+'_NUMBER', str(idx), u, .984, .0026)
 
@@ -1107,12 +1112,12 @@ strip_text('IGN_LEFT', 'IGN\nL', .546, .958, .0021)
 strip_text('IGN_RIGHT', 'IGN\nR', .581, .958, .0021)
 
 for identifier, u, title in [('logoLight', .750, 'LOGO'),
-                            ('positionLightMode', .797, 'POSITION\nSTROBE &'),
+                            ('positionLightMode', .797, 'POSITION'),
                             ('beacon', .852, 'ANTI\nCOLLISION'),
                             ('wingLight', .892, 'WING'),
                             ('wheelWellLight', .931, 'WHEEL\nWELL')]:
     strip_switch(identifier, u, angles=(0, TOGGLE_DETENT_ANGLE, -TOGGLE_DETENT_ANGLE) if identifier == 'positionLightMode' else (-TOGGLE_DETENT_ANGLE, TOGGLE_DETENT_ANGLE))
-    strip_text(identifier+'_TITLE', title, u, .914 if '\n' in title else .908, .0030)
+    strip_text(identifier+'_TITLE', title, u, .914 if '\n' in title else .912 if identifier == 'positionLightMode' else .919, .0030)
     strip_text(identifier+'_OFF', 'OFF', u-.014, .950 if identifier == 'positionLightMode' else .932, .0019)
     if identifier == 'positionLightMode':
         strip_text(identifier+'_STROBE', 'STROBE &\nSTEADY', u, .932, .0017)

@@ -108,7 +108,7 @@ export function FirePanel() {
     return () => {window.removeEventListener('pointerup', release);window.removeEventListener('pointercancel', release);window.removeEventListener('blur', release);};
   }, []);
   return <group name="FIRE_PANEL" position={place.position as [number,number,number]} rotation={[-Math.PI/2,0,Math.PI]}>
-    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#1a1f22" roughness={.72} metalness={.08} /></mesh>
+    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#454c52" roughness={.75} metalness={.08} /></mesh>
     <Handle target="engine1" x={-.078}/><Handle target="apu" x={0}/><Handle target="engine2" x={.078}/>
     <Legend text="ENG 1 OVERHEAT" position={[-.078,.029,.005]} width={.05} warning="OVHT_1" lit={detection.engineOverheat[0]}/>
     <Legend text="APU" position={[0,.029,.005]} width={.035}/>
@@ -116,7 +116,7 @@ export function FirePanel() {
     {['L BOTTLE','APU BOTTLE','R BOTTLE'].map((text,i) => {
       const spent = i===1 ? apuBottleDischarged : engineBottleDestination[i===0?0:1]!==null;
       return <group key={text}>
-        <Legend text={`${text} DISCH`} position={[(i-1)*.078,-.024,.006]} width={.064} warning={`FIRE_${i}`} lit={detection.dc && spent}/>
+        <Legend text={`${text} DISCH`} position={[(i-1)*.078,-.024,.006]} width={.054} warning={`FIRE_${i}`} lit={detection.dc && spent}/>
         {/* Green squib-test light. */}
         <mesh position={[(i-1)*.078,-.033,.005]}><boxGeometry args={[.006,.003,.002]}/>
           <meshStandardMaterial color={detection.squibTest[i] ? '#3ddc5c' : '#0d1f12'} emissive={detection.squibTest[i] ? '#3ddc5c' : '#000000'} emissiveIntensity={1}/></mesh>
@@ -124,8 +124,8 @@ export function FirePanel() {
     })}
     <DetectorSelector id="ovhtDet1" x={-.118}/>
     <DetectorSelector id="ovhtDet2" x={.118}/>
-    <Legend text="FAULT" position={[-.118,-.026,.006]} width={.026} warning="FIRE_FAULT" lit={detection.fault}/>
-    <Legend text="APU DET INOP" position={[.118,-.026,.006]} width={.03} warning="APU_DET" lit={detection.apuDetInop}/>
+    <Legend text="FAULT" position={[-.119,-.026,.006]} width={.020} warning="FIRE_FAULT" lit={detection.fault}/>
+    <Legend text="APU DET INOP" position={[.119,-.026,.006]} width={.020} warning="APU_DET" lit={detection.apuDetInop}/>
     <Momentary id="fireTest" value={1} position={[-.039,.013,0]} label="OVHT/FIRE"/>
     <Momentary id="fireTest" value={2} position={[-.039,-.008,0]} label="FAULT/INOP"/>
     <Momentary id="fireBellCutout" position={[.039,.013,0]} label="BELL CUTOUT" color="#4b1210"/>

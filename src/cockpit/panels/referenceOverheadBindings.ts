@@ -54,6 +54,7 @@ const LAMPS: [string, string, 'amber' | 'blue' | 'green'][] = [
   ['DUAL_BLEED', 'DUAL_BLEED', 'amber'], ['RAM_DOOR_L', 'RAM_DOOR_L', 'blue'], ['RAM_DOOR_R', 'RAM_DOOR_R', 'blue'],
   ['WING_VALVE_L', 'WING_ANTI_ICE_PNEUMATIC_L', 'blue'], ['WING_VALVE_R', 'WING_ANTI_ICE_PNEUMATIC_R', 'blue'],
   ['COOLING_SUPPLY_OFF', 'COOLING_SUPPLY_OFF', 'blue'], ['COOLING_EXHAUST_OFF', 'COOLING_EXHAUST_OFF', 'blue'],
+  ['GRD_POWER_AVAILABLE', 'GRD_POWER_AVAILABLE', 'blue'],
 ];
 
 export function bindReferenceHardware(root: THREE.Object3D) {
@@ -145,6 +146,8 @@ export function referenceLamps(aircraft: AircraftState): Record<string, boolean>
     RAM_DOOR_L: dc, RAM_DOOR_R: dc,
     WING_VALVE_L: out.wingIce, WING_VALVE_R: out.wingIce,
     COOLING_SUPPLY_OFF: dc && !power.ac1, COOLING_EXHAUST_OFF: dc && !power.ac2,
+    // Powered by the ground cart itself: lit whenever external power is plugged in.
+    GRD_POWER_AVAILABLE: aircraft.electrical.groundPowerAvailable,
     CVR_TEST: recorderStatus(aircraft).cvrTestLight,
   };
 }

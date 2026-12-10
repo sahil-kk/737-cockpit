@@ -1110,8 +1110,9 @@ ignition['controlType'] = 'stripHorizontal'
 ignition.rotation_euler.x = 0
 # The ignition selector uses a broad lateral grip instead of an upright toggle.
 strip_text('IGN_BOTH', 'BOTH', .563, .921, .0024)
-strip_text('IGN_LEFT', 'IGN\nL', .546, .958, .0021)
-strip_text('IGN_RIGHT', 'IGN\nR', .581, .958, .0021)
+# Clear of the 20 mm grip (+/-.025 u) and its travel, as on the reference panel.
+strip_text('IGN_LEFT', 'IGN\nL', .528, .966, .0021)
+strip_text('IGN_RIGHT', 'IGN\nR', .598, .966, .0021)
 
 for identifier, u, title in [('logoLight', .750, 'LOGO'),
                             ('positionLightMode', .797, 'POSITION'),

@@ -224,8 +224,10 @@ describe('Blender runtime asset contract', () => {
         [`rudder${seat}${side}`, `brake${seat}${side}`])]) {
         expect(controls.find((node) => node.extras?.controlId === id)?.children?.length, id).toBeGreaterThan(0);
       }
-      expect(nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation?.[2]).toBeCloseTo(.673);
-      expect(nodes.find((node) => node.name === `${seat}_pedal_track`)?.translation?.[2]).toBeCloseTo(.831);
+      // Full-size: yoke axis 810 mm high, ~234 mm aft of the MIP (glTF -Z aft).
+      expect(nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation?.[1]).toBeCloseTo(.81);
+      expect(nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation?.[2]).toBeCloseTo(-.2336, 3);
+      expect(nodes.find((node) => node.name === `${seat}_pedal_track`)?.translation?.[1]).toBeCloseTo(.064);
     }
   });
   it('exports a complete CDU keypad with unique selectable key roots and a display plane', () => {

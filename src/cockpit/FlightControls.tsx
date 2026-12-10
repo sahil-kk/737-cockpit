@@ -19,23 +19,24 @@ function buildYokeSwitches(model: THREE.Object3D) {
   for (const [seat, prefix, outboard] of SEATS) {
     const arm = model.getObjectByName(`${prefix}_${outboard}_trim_switch`);
     if (!arm?.parent) continue;
-    const sign = outboard === 'left' ? -1 : 1;
+    const sign = outboard === 'left' ? 1 : -1; // pilot's left is +x
     const control = arm.clone();
     control.name = `${prefix}_trim_control_switch`;
     arm.parent.add(control);
     for (const [node, index] of [[arm, 0], [control, 1]] as const) {
       node.scale.x *= .6;
-      node.position.x += (index === 0 ? sign : -sign) * .0045;
+      node.position.x += (index === 0 ? sign : -sign) * .011;
       Object.assign(node.userData, { controlId: `yokeTrim_${seat}_${index}`, seat, switchIndex: index, controlType: 'yokeTrim' });
       switches.push({ seat, index, node });
     }
     // Autopilot disengage button on the same horn, behind the thumb rest.
     const rest = model.getObjectByName(`${prefix}_${outboard}_thumb_rest`);
     if (rest?.parent) {
-      const button = new THREE.Mesh(new THREE.CylinderGeometry(.0035, .0035, .004, 16),
+      const button = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .008, 20),
         new THREE.MeshStandardMaterial({ color: '#b0181a', roughness: .5 }));
       button.name = `${prefix}_ap_disengage`;
-      button.position.copy(rest.position).add(new THREE.Vector3(0, -.012, .006));
+      // Outboard horn, below the thumb rest on the pilot's side (sheet: ~80 mm above the lower yoke).
+      button.position.copy(rest.position).add(new THREE.Vector3(sign * .012, -.045, -.018));
       button.rotation.x = Math.PI / 2;
       button.userData = { controlId: `apDisengage_${seat}`, controlType: 'apDisengage' };
       rest.parent.add(button);
@@ -54,7 +55,7 @@ export function FlightControls() {
       rudder: model.getObjectByName(`${seat}_${side}_rudder_pivot`),
       brake: model.getObjectByName(`${seat}_${side}_toe_brake_pivot`),
     })));
-    return { wheels, pedals, switches: buildYokeSwitches(model) };
+    return { wheels, pedals, wheelBase: wheels.map(w => w?.position.z ?? 0), switches: buildYokeSwitches(model) };
   }, [model]);
 
   useEffect(() => {
@@ -70,14 +71,14 @@ export function FlightControls() {
 
   useFrame((_, delta) => {
     const { pitch, roll, rudder, brakes, yokeTrim } = useAircraftStore.getState().flightControls;
-    for (const wheel of controls.wheels) {
-      if (!wheel) continue;
+    controls.wheels.forEach((wheel, i) => {
+      if (!wheel) return;
       // Three.js scene nodes are intentionally animated imperatively each frame.
       // eslint-disable-next-line react-hooks/immutability
       wheel.rotation.z = THREE.MathUtils.damp(wheel.rotation.z, -roll * .55, 12, delta);
       // Pitch is a small fore/aft displacement of the wheel, not flight motion.
-      wheel.position.z = THREE.MathUtils.damp(wheel.position.z, .673 - pitch * .045, 12, delta);
-    }
+      wheel.position.z = THREE.MathUtils.damp(wheel.position.z, controls.wheelBase[i] - pitch * .09, 12, delta);
+    });
     controls.pedals.forEach(({ rudder: pedal, brake }, index) => {
       if (pedal) pedal.rotation.x = THREE.MathUtils.damp(pedal.rotation.x,
         (index % 2 === 0 ? 1 : -1) * rudder * .2, 12, delta);

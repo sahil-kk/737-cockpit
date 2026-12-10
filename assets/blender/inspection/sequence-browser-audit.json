@@ -742,7 +742,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9998146666667194,
+          "batteryCharge": 0.9997661666667461,
           "trFailed": [
             false,
             false,
@@ -1565,11 +1565,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "21",
+          "05:30",
+          "53",
           "UTC",
-          "05:19",
-          "21"
+          "05:30",
+          "53"
         ]
       }
     },
@@ -1601,7 +1601,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9998401388888223,
+          "batteryCharge": 0.999895111111204,
           "trFailed": [
             false,
             false,
@@ -1915,7 +1915,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 0.32889999985694884,
+          "cvrRecordedSeconds": 0.46420000004768364,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -2467,11 +2467,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "22",
+          "05:30",
+          "53",
           "UTC",
-          "05:19",
-          "22",
+          "05:30",
+          "53",
           "1",
           "2",
           "0.0",
@@ -2592,7 +2592,7 @@
       "name": "physical irsLeft detent 1 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.7853942564901764,
+        "angle": -0.7853981332861227,
         "legend": "ffbd43"
       },
       "state": {
@@ -2863,7 +2863,7 @@
             0
           ],
           "irsElapsed": [
-            0.7676000001430512,
+            1.0450000000000002,
             0
           ],
           "reverserPosition": [
@@ -2934,7 +2934,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 1.4315,
+          "cvrRecordedSeconds": 1.6215000000000002,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -3486,11 +3486,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "23",
+          "05:30",
+          "55",
           "UTC",
-          "05:19",
-          "23",
+          "05:30",
+          "55",
           "1",
           "2",
           "0.0",
@@ -3611,7 +3611,7 @@
       "name": "physical irsLeft detent 2 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -1.5707851844829077,
+        "angle": -1.5707882228893748,
         "legend": "ffbd43"
       },
       "state": {
@@ -3882,7 +3882,7 @@
             0
           ],
           "irsElapsed": [
-            1.522100000143051,
+            1.8376000001430517,
             0
           ],
           "reverserPosition": [
@@ -3953,7 +3953,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 2.1859999999999995,
+          "cvrRecordedSeconds": 2.4141000001430517,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -4505,11 +4505,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "24",
+          "05:30",
+          "55",
           "UTC",
-          "05:19",
-          "24",
+          "05:30",
+          "55",
           "1",
           "2",
           "0.0",
@@ -4630,7 +4630,7 @@
       "name": "physical irsLeft detent 3 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -2.3561855411303565,
+        "angle": -2.356186373292351,
         "legend": "24282a"
       },
       "state": {
@@ -4972,7 +4972,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 2.964699999809264,
+          "cvrRecordedSeconds": 3.1715000000000004,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -5524,11 +5524,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "24",
+          "05:30",
+          "56",
           "UTC",
-          "05:19",
-          "24",
+          "05:30",
+          "56",
           "1",
           "2",
           "0.0",
@@ -5649,7 +5649,7 @@
       "name": "physical irsLeft detent 0 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.000025344343382331328,
+        "angle": -0.000028212291847019096,
         "legend": "24282a"
       },
       "state": {
@@ -5991,7 +5991,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 3.614699999809264,
+          "cvrRecordedSeconds": 4.022,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -6543,11 +6543,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "25",
+          "05:30",
+          "57",
           "UTC",
-          "05:19",
-          "25",
+          "05:30",
+          "57",
           "1",
           "2",
           "0.0",
@@ -6668,7 +6668,7 @@
       "name": "physical irsRight detent 1 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.7853896746107063,
+        "angle": -0.7853896337666214,
         "legend": "ffbd43"
       },
       "state": {
@@ -6940,7 +6940,7 @@
           ],
           "irsElapsed": [
             0,
-            0.6523999998569487
+            0.6497999999523163
           ],
           "reverserPosition": [
             0,
@@ -7010,7 +7010,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 4.384899999856948,
+          "cvrRecordedSeconds": 4.671799999952318,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -7562,11 +7562,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "26",
+          "05:30",
+          "58",
           "UTC",
-          "05:19",
-          "26",
+          "05:30",
+          "58",
           "1",
           "2",
           "0.0",
@@ -7687,7 +7687,7 @@
       "name": "physical irsRight detent 2 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -1.5707878243469957,
+        "angle": -1.570787262399585,
         "legend": "ffbd43"
       },
       "state": {
@@ -7959,7 +7959,7 @@
           ],
           "irsElapsed": [
             0,
-            1.4150999999046323
+            1.4005000000000003
           ],
           "reverserPosition": [
             0,
@@ -8029,7 +8029,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 5.147599999904632,
+          "cvrRecordedSeconds": 5.422500000000005,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -8581,11 +8581,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "27",
+          "05:30",
+          "58",
           "UTC",
-          "05:19",
-          "27",
+          "05:30",
+          "58",
           "1",
           "2",
           "0.0",
@@ -8706,7 +8706,7 @@
       "name": "physical irsRight detent 3 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -2.3561892542236826,
+        "angle": -2.35618605550813,
         "legend": "24282a"
       },
       "state": {
@@ -9048,7 +9048,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 5.931199999809264,
+          "cvrRecordedSeconds": 6.187700000047688,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -9600,11 +9600,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "27",
+          "05:30",
+          "59",
           "UTC",
-          "05:19",
-          "27",
+          "05:30",
+          "59",
           "1",
           "2",
           "0.0",
@@ -9725,7 +9725,7 @@
       "name": "physical irsRight detent 0 / angle / ALIGN legend",
       "passed": true,
       "rendered": {
-        "angle": -0.000025466318170934667,
+        "angle": -0.000026675824190104448,
         "legend": "24282a"
       },
       "state": {
@@ -10067,7 +10067,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 6.6140999999046315,
+          "cvrRecordedSeconds": 7.05429999995232,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -10619,11 +10619,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "28",
+          "05:31",
+          "00",
           "UTC",
-          "05:19",
-          "28",
+          "05:31",
+          "00",
           "1",
           "2",
           "0.0",
@@ -11082,7 +11082,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 68.06469999980969,
+          "cvrRecordedSeconds": 68.4945000000004,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -11634,11 +11634,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "29",
+          "05:31",
+          "00",
           "UTC",
-          "05:19",
-          "29",
+          "05:31",
+          "00",
           "1",
           "2",
           "0.0",
@@ -12097,7 +12097,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 68.61439999985738,
+          "cvrRecordedSeconds": 69.02160000014347,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -12649,11 +12649,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "29",
+          "05:31",
+          "01",
           "UTC",
-          "05:19",
-          "29",
+          "05:31",
+          "01",
           "1",
           "2",
           "0.0",
@@ -12817,7 +12817,7 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2498.0649025008793,
+            "LEFT": 2498.064782802895,
             "RIGHT": 2500
           },
           "crossfeedPosition": 0
@@ -13112,7 +13112,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 130.0470999999016,
+          "cvrRecordedSeconds": 130.45810000014004,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -13664,11 +13664,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "01",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "01",
           "1",
           "2",
           "0.0",
@@ -13832,7 +13832,7 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2498.051751472097,
+            "LEFT": 2498.050705689694,
             "RIGHT": 2500
           },
           "crossfeedPosition": 0
@@ -14127,7 +14127,7 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 130.4645999999016,
+          "cvrRecordedSeconds": 130.904999999997,
           "fdrRecordedSeconds": 0
         },
         "engineDisplay": {
@@ -14679,11 +14679,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "02",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "02",
           "1",
           "2",
           "0.0",
@@ -14847,8 +14847,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.8789822808717,
-            "RIGHT": 2499.2583210359608
+            "LEFT": 2495.8768308670674,
+            "RIGHT": 2499.2578296442252
           },
           "crossfeedPosition": 0
         },
@@ -15142,8 +15142,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 175.89679999994672,
-          "fdrRecordedSeconds": 4.532200000047684
+          "cvrRecordedSeconds": 176.35670000004205,
+          "fdrRecordedSeconds": 4.551700000047685
         },
         "engineDisplay": {
           "n1": 22,
@@ -15694,11 +15694,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "02",
           "UTC",
-          "05:19",
-          "30",
+          "05:31",
+          "02",
           "1",
           "2",
           "22.0",
@@ -15816,8 +15816,8 @@
     {
       "name": "physical GENERATOR_1 ON / spring return",
       "passed": true,
-      "held": 0.2701678941850102,
-      "neutral": 0.000006953100334843816,
+      "held": 0.2702402250996362,
+      "neutral": 0.000007689583094394309,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -15862,8 +15862,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.8184503791003,
-            "RIGHT": 2499.2314179685063
+            "LEFT": 2495.814597993908,
+            "RIGHT": 2499.230170589488
           },
           "crossfeedPosition": 0
         },
@@ -16157,8 +16157,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 176.96439999985125,
-          "fdrRecordedSeconds": 5.599799999952319
+          "cvrRecordedSeconds": 177.4542999999468,
+          "fdrRecordedSeconds": 5.649299999952316
         },
         "engineDisplay": {
           "n1": 22,
@@ -16709,11 +16709,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "31",
+          "05:31",
+          "03",
           "UTC",
-          "05:19",
-          "31",
+          "05:31",
+          "03",
           "1",
           "2",
           "22.0",
@@ -16831,8 +16831,8 @@
     {
       "name": "physical GENERATOR_2 ON / spring return",
       "passed": true,
-      "held": 0.27016732070309535,
-      "neutral": 0.0000063040781543573315,
+      "held": 0.2701879401760055,
+      "neutral": 0.000006314654672128624,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -16877,8 +16877,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.7541933499883,
-            "RIGHT": 2499.2028592889
+            "LEFT": 2495.7475116823816,
+            "RIGHT": 2499.2003544510317
           },
           "crossfeedPosition": 0
         },
@@ -17172,8 +17172,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 178.09769999980352,
-          "fdrRecordedSeconds": 6.733099999904638
+          "cvrRecordedSeconds": 178.63749999999456,
+          "fdrRecordedSeconds": 6.832500000000001
         },
         "engineDisplay": {
           "n1": 22,
@@ -17724,11 +17724,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "33",
+          "05:31",
+          "05",
           "UTC",
-          "05:19",
-          "33",
+          "05:31",
+          "05",
           "1",
           "2",
           "22.0",
@@ -17890,8 +17890,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.742876220354,
-            "RIGHT": 2499.1915421592657
+            "LEFT": 2495.7365927060537,
+            "RIGHT": 2499.1894354747037
           },
           "crossfeedPosition": 0
         },
@@ -18185,8 +18185,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 178.5467999999466,
-          "fdrRecordedSeconds": 7.18220000004769
+          "cvrRecordedSeconds": 179.0707999999469,
+          "fdrRecordedSeconds": 7.265799999952318
         },
         "engineDisplay": {
           "n1": 22,
@@ -18737,11 +18737,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "33",
+          "05:31",
+          "05",
           "UTC",
-          "05:19",
-          "33",
+          "05:31",
+          "05",
           "1",
           "2",
           "22.0",
@@ -18859,8 +18859,8 @@
     {
       "name": "physical GENERATOR_1 OFF / spring return",
       "passed": true,
-      "held": -0.2701696091383156,
-      "neutral": -0.000006375134706321863,
+      "held": -0.27017131587821147,
+      "neutral": -0.0000054522594803284335,
       "state": {
         "electrical": {
           "batteryOn": false,
@@ -18905,8 +18905,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.7151365269724,
-            "RIGHT": 2499.163802465884
+            "LEFT": 2495.708454859363,
+            "RIGHT": 2499.161297628013
           },
           "crossfeedPosition": 0
         },
@@ -19200,8 +19200,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 179.6475999998989,
-          "fdrRecordedSeconds": 8.283000000000008
+          "cvrRecordedSeconds": 180.18740000008992,
+          "fdrRecordedSeconds": 8.382400000095366
         },
         "engineDisplay": {
           "n1": 22,
@@ -19752,11 +19752,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "34",
+          "05:31",
+          "06",
           "UTC",
-          "05:19",
-          "34",
+          "05:31",
+          "06",
           "1",
           "2",
           "22.0",
@@ -19918,8 +19918,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.704237710305,
-            "RIGHT": 2499.1529036492166
+            "LEFT": 2495.6974577643523,
+            "RIGHT": 2499.1503005330023
           },
           "crossfeedPosition": 0
         },
@@ -20213,8 +20213,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.08009999989886,
-          "fdrRecordedSeconds": 8.715500000000008
+          "cvrRecordedSeconds": 180.62379999994684,
+          "fdrRecordedSeconds": 8.818799999952315
         },
         "engineDisplay": {
           "n1": 22,
@@ -20765,11 +20765,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "34",
+          "05:31",
+          "07",
           "UTC",
-          "05:19",
-          "34",
+          "05:31",
+          "07",
           "1",
           "2",
           "22.0",
@@ -20887,8 +20887,8 @@
     {
       "name": "physical GENERATOR_2 OFF / spring return",
       "passed": true,
-      "held": -0.27017301444673414,
-      "neutral": -0.00000823520147722349,
+      "held": -0.27013868601890034,
+      "neutral": -0.000006233205698406443,
       "state": {
         "electrical": {
           "batteryOn": false,
@@ -20933,8 +20933,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.6777579957275,
-            "RIGHT": 2499.126423934639
+            "LEFT": 2495.670239702191,
+            "RIGHT": 2499.123082470841
           },
           "crossfeedPosition": 0
         },
@@ -21228,8 +21228,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.08009999989886,
-          "fdrRecordedSeconds": 8.715500000000008
+          "cvrRecordedSeconds": 180.62379999994684,
+          "fdrRecordedSeconds": 8.818799999952315
         },
         "engineDisplay": {
           "n1": 22,
@@ -21956,8 +21956,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2495.666854139143,
-            "RIGHT": 2499.115520078055
+            "LEFT": 2495.658897372986,
+            "RIGHT": 2499.111740141636
           },
           "crossfeedPosition": 0
         },
@@ -22251,8 +22251,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.08009999989886,
-          "fdrRecordedSeconds": 8.715500000000008
+          "cvrRecordedSeconds": 180.62379999994684,
+          "fdrRecordedSeconds": 8.818799999952315
         },
         "engineDisplay": {
           "n1": 22,
@@ -22960,7 +22960,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9662316666666477,
+          "batteryCharge": 0.9662331111111055,
           "trFailed": [
             false,
             false,
@@ -22979,8 +22979,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.1836049318576,
-            "RIGHT": 2497.5674093192
+            "LEFT": 2492.1753533306583,
+            "RIGHT": 2497.5634983449845
           },
           "crossfeedPosition": 0
         },
@@ -23274,8 +23274,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.51409999989883,
-          "fdrRecordedSeconds": 9.149500000000009
+          "cvrRecordedSeconds": 181.0629999999945,
+          "fdrRecordedSeconds": 9.258
         },
         "engineDisplay": {
           "n1": 22,
@@ -24093,11 +24093,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "36",
+          "05:31",
+          "08",
           "UTC",
-          "05:19",
-          "36",
+          "05:31",
+          "08",
           "1",
           "2",
           "22.0",
@@ -24240,7 +24240,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9663546666666343,
+          "batteryCharge": 0.9663518333333543,
           "trFailed": [
             false,
             false,
@@ -24259,8 +24259,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.158498594181,
-            "RIGHT": 2497.556250946899
+            "LEFT": 2492.1511201582857,
+            "RIGHT": 2497.552728046152
           },
           "crossfeedPosition": 0
         },
@@ -24554,8 +24554,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 180.9568999998512,
-          "fdrRecordedSeconds": 9.592299999952324
+          "cvrRecordedSeconds": 181.49040000008983,
+          "fdrRecordedSeconds": 9.685400000095365
         },
         "engineDisplay": {
           "n1": 22,
@@ -25373,11 +25373,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "37",
+          "05:31",
+          "09",
           "UTC",
-          "05:19",
-          "37",
+          "05:31",
+          "09",
           "1",
           "2",
           "22.0",
@@ -25520,7 +25520,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9665649722222296,
+          "batteryCharge": 0.9665372777777721,
           "trFailed": [
             false,
             false,
@@ -25539,8 +25539,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2492.115571746256,
-            "RIGHT": 2497.537172347821
+            "LEFT": 2492.113267875014,
+            "RIGHT": 2497.5359048091423
           },
           "crossfeedPosition": 0
         },
@@ -25767,7 +25767,7 @@
             0
           ],
           "reverserPosition": [
-            0.37855000007152556,
+            0.33379999995231635,
             0
           ],
           "cabinAltitudeFt": 0,
@@ -25834,8 +25834,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 181.71399999999414,
-          "fdrRecordedSeconds": 10.349400000095383
+          "cvrRecordedSeconds": 182.1579999999945,
+          "fdrRecordedSeconds": 10.352999999999996
         },
         "engineDisplay": {
           "n1": 22,
@@ -26653,11 +26653,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "38",
+          "05:31",
+          "10",
           "UTC",
-          "05:19",
-          "38",
+          "05:31",
+          "10",
           "1",
           "2",
           "22.0",
@@ -26800,7 +26800,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9675186666666598,
+          "batteryCharge": 0.9674953611110779,
           "trFailed": [
             false,
             false,
@@ -26819,8 +26819,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.920906910771,
-            "RIGHT": 2497.4506546431585
+            "LEFT": 2491.917707194601,
+            "RIGHT": 2497.448988951177
           },
           "crossfeedPosition": 0
         },
@@ -27114,8 +27114,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 185.1472999999463,
-          "fdrRecordedSeconds": 13.78270000004769
+          "cvrRecordedSeconds": 185.60709999989894,
+          "fdrRecordedSeconds": 13.802099999904621
         },
         "engineDisplay": {
           "n1": 22,
@@ -27933,11 +27933,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "38",
+          "05:31",
+          "10",
           "UTC",
-          "05:19",
-          "38",
+          "05:31",
+          "10",
           "1",
           "2",
           "22.0",
@@ -28080,7 +28080,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9676992222222149,
+          "batteryCharge": 0.967708527777771,
           "trFailed": [
             false,
             false,
@@ -28099,8 +28099,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.884052530708,
-            "RIGHT": 2497.4342749186862
+            "LEFT": 2491.8741963465022,
+            "RIGHT": 2497.4296507964664
           },
           "crossfeedPosition": 0
         },
@@ -28327,7 +28327,7 @@
             0
           ],
           "reverserPosition": [
-            0.6750000000000003,
+            0.6162999999523162,
             0
           ],
           "cabinAltitudeFt": 0,
@@ -28394,8 +28394,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 185.7972999999463,
-          "fdrRecordedSeconds": 14.432700000047692
+          "cvrRecordedSeconds": 186.37449999999427,
+          "fdrRecordedSeconds": 14.569499999999989
         },
         "engineDisplay": {
           "n1": 22,
@@ -29213,11 +29213,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "39",
+          "05:31",
+          "11",
           "UTC",
-          "05:19",
-          "39",
+          "05:31",
+          "11",
           "1",
           "2",
           "22.0",
@@ -29360,7 +29360,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9686852222221871,
+          "batteryCharge": 0.9686638888888675,
           "trFailed": [
             false,
             false,
@@ -29379,8 +29379,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.682793596146,
-            "RIGHT": 2497.344826503322
+            "LEFT": 2491.6791913167385,
+            "RIGHT": 2497.342981894346
           },
           "crossfeedPosition": 0
         },
@@ -29674,8 +29674,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 189.3468999998507,
-          "fdrRecordedSeconds": 17.982299999952346
+          "cvrRecordedSeconds": 189.8137999999464,
+          "fdrRecordedSeconds": 18.008799999952323
         },
         "engineDisplay": {
           "n1": 22,
@@ -30493,11 +30493,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "39",
+          "05:31",
+          "11",
           "UTC",
-          "05:19",
-          "39",
+          "05:31",
+          "11",
           "1",
           "2",
           "22.0",
@@ -30640,7 +30640,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9688936666666581,
+          "batteryCharge": 0.9688749999999786,
           "trFailed": [
             false,
             false,
@@ -30659,8 +30659,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.6402466318345,
-            "RIGHT": 2497.325916741407
+            "LEFT": 2491.6361000415877,
+            "RIGHT": 2497.323830216501
           },
           "crossfeedPosition": 0
         },
@@ -30888,7 +30888,7 @@
           ],
           "reverserPosition": [
             0,
-            0.37520000004768367
+            0.37999999999999995
           ],
           "cabinAltitudeFt": 0,
           "cabinTemperatureC": 20
@@ -30954,8 +30954,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 190.0972999999461,
-          "fdrRecordedSeconds": 18.732700000047714
+          "cvrRecordedSeconds": 190.5737999999464,
+          "fdrRecordedSeconds": 18.768799999952314
         },
         "engineDisplay": {
           "n1": 22,
@@ -31773,11 +31773,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "40",
+          "05:31",
+          "12",
           "UTC",
-          "05:19",
-          "40",
+          "05:31",
+          "12",
           "1",
           "2",
           "22.0",
@@ -31920,7 +31920,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9698240277777548,
+          "batteryCharge": 0.9698348888889061,
           "trFailed": [
             false,
             false,
@@ -31939,8 +31939,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.450344516234,
-            "RIGHT": 2497.241515801137
+            "LEFT": 2491.4401708173596,
+            "RIGHT": 2497.2367505612856
           },
           "crossfeedPosition": 0
         },
@@ -32234,8 +32234,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 193.4465999998982,
-          "fdrRecordedSeconds": 22.082000000000072
+          "cvrRecordedSeconds": 194.02940000008925,
+          "fdrRecordedSeconds": 22.224400000095407
         },
         "engineDisplay": {
           "n1": 22,
@@ -33053,11 +33053,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "40",
+          "05:31",
+          "12",
           "UTC",
-          "05:19",
-          "40",
+          "05:31",
+          "12",
           "1",
           "2",
           "22.0",
@@ -33200,7 +33200,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9700325833332968,
+          "batteryCharge": 0.9700509444444483,
           "trFailed": [
             false,
             false,
@@ -33219,8 +33219,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.4077748723116,
-            "RIGHT": 2497.2225959593943
+            "LEFT": 2491.3960702991885,
+            "RIGHT": 2497.2171503309874
           },
           "crossfeedPosition": 0
         },
@@ -33448,7 +33448,7 @@
           ],
           "reverserPosition": [
             0,
-            0.6246000000238416
+            0.6111000000238416
           ],
           "cabinAltitudeFt": 0,
           "cabinTemperatureC": 20
@@ -33514,8 +33514,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 194.1973999998506,
-          "fdrRecordedSeconds": 22.83279999995238
+          "cvrRecordedSeconds": 194.80720000004152,
+          "fdrRecordedSeconds": 23.002200000047722
         },
         "engineDisplay": {
           "n1": 22,
@@ -34333,11 +34333,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "41",
+          "05:31",
+          "13",
           "UTC",
-          "05:19",
-          "41",
+          "05:31",
+          "13",
           "1",
           "2",
           "22.0",
@@ -34480,7 +34480,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9709861666666553,
+          "batteryCharge": 0.9710047500000158,
           "trFailed": [
             false,
             false,
@@ -34499,8 +34499,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.2131327164366,
-            "RIGHT": 2497.136088334558
+            "LEFT": 2491.2013827840788,
+            "RIGHT": 2497.1306225464905
           },
           "crossfeedPosition": 0
         },
@@ -34794,8 +34794,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 197.63029999994583,
-          "fdrRecordedSeconds": 26.26570000004778
+          "cvrRecordedSeconds": 198.24090000008903,
+          "fdrRecordedSeconds": 26.435900000095444
         },
         "engineDisplay": {
           "n1": 22,
@@ -35613,11 +35613,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "42",
+          "05:31",
+          "14",
           "UTC",
-          "05:19",
-          "42",
+          "05:31",
+          "14",
           "1",
           "2",
           "22.0",
@@ -35760,7 +35760,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9711945555555572,
+          "batteryCharge": 0.9712223055555183,
           "trFailed": [
             false,
             false,
@@ -35779,8 +35779,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.1705970919365,
-            "RIGHT": 2497.1171836125577
+            "LEFT": 2491.1569760910675,
+            "RIGHT": 2497.1108862384854
           },
           "crossfeedPosition": 0
         },
@@ -36074,8 +36074,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 198.3804999999935,
-          "fdrRecordedSeconds": 27.015900000095456
+          "cvrRecordedSeconds": 199.02409999989828,
+          "fdrRecordedSeconds": 27.2190999999047
         },
         "engineDisplay": {
           "n1": 22,
@@ -36893,11 +36893,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "42",
+          "05:31",
+          "14",
           "UTC",
-          "05:19",
-          "42",
+          "05:31",
+          "14",
           "1",
           "2",
           "22.0",
@@ -37040,7 +37040,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9714121388888772,
+          "batteryCharge": 0.9714444444444204,
           "trFailed": [
             false,
             false,
@@ -37059,8 +37059,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.126184729012,
-            "RIGHT": 2497.097444784591
+            "LEFT": 2491.11163386378,
+            "RIGHT": 2497.0907341374686
           },
           "crossfeedPosition": 0
         },
@@ -37354,8 +37354,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 199.16379999994584,
-          "fdrRecordedSeconds": 27.799200000047776
+          "cvrRecordedSeconds": 199.82379999994595,
+          "fdrRecordedSeconds": 28.018799999952392
         },
         "engineDisplay": {
           "n1": 22,
@@ -38173,11 +38173,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "43",
+          "05:31",
+          "15",
           "UTC",
-          "05:19",
-          "43",
+          "05:31",
+          "15",
           "1",
           "2",
           "22.0",
@@ -38320,7 +38320,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9715924999999752,
+          "batteryCharge": 0.9716573611110872,
           "trFailed": [
             false,
             false,
@@ -38339,8 +38339,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.089370038284,
-            "RIGHT": 2497.081082699822
+            "LEFT": 2491.0681740448285,
+            "RIGHT": 2497.071418662379
           },
           "crossfeedPosition": 0
         },
@@ -38634,8 +38634,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 199.8130999998981,
-          "fdrRecordedSeconds": 28.448500000000095
+          "cvrRecordedSeconds": 200.59029999994596,
+          "fdrRecordedSeconds": 28.785299999952386
         },
         "engineDisplay": {
           "n1": 22,
@@ -39453,11 +39453,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "44",
+          "05:31",
+          "16",
           "UTC",
-          "05:19",
-          "44",
+          "05:31",
+          "16",
           "1",
           "2",
           "22.0",
@@ -39600,7 +39600,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9718241388888906,
+          "batteryCharge": 0.9718702222221849,
           "trFailed": [
             false,
             false,
@@ -39619,8 +39619,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2491.0420887036094,
-            "RIGHT": 2497.0600687732995
+            "LEFT": 2491.024725565688,
+            "RIGHT": 2497.052108227206
           },
           "crossfeedPosition": 0
         },
@@ -39914,8 +39914,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 200.64699999999343,
-          "fdrRecordedSeconds": 29.282400000095464
+          "cvrRecordedSeconds": 201.35659999989826,
+          "fdrRecordedSeconds": 29.55159999990471
         },
         "engineDisplay": {
           "n1": 22,
@@ -40733,11 +40733,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "45",
+          "05:31",
+          "17",
           "UTC",
-          "05:19",
-          "45",
+          "05:31",
+          "17",
           "1",
           "2",
           "22.0",
@@ -40880,7 +40880,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9720414722221844,
+          "batteryCharge": 0.972077499999976,
           "trFailed": [
             false,
             false,
@@ -40899,8 +40899,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.997727369831,
-            "RIGHT": 2497.040352624954
+            "LEFT": 2490.982416737373,
+            "RIGHT": 2497.0333043035107
           },
           "crossfeedPosition": 0
         },
@@ -41194,8 +41194,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 201.42939999985035,
-          "fdrRecordedSeconds": 30.06479999995242
+          "cvrRecordedSeconds": 202.10279999994594,
+          "fdrRecordedSeconds": 30.297799999952396
         },
         "engineDisplay": {
           "n1": 22,
@@ -42013,11 +42013,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "45",
+          "05:31",
+          "18",
           "UTC",
-          "05:19",
-          "45",
+          "05:31",
+          "18",
           "1",
           "2",
           "22.0",
@@ -42160,7 +42160,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9722546944444463,
+          "batteryCharge": 0.9722871388888781,
           "trFailed": [
             false,
             false,
@@ -42179,8 +42179,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.954205181921,
-            "RIGHT": 2497.0210094303275
+            "LEFT": 2490.939625967166,
+            "RIGHT": 2497.0142861834183
           },
           "crossfeedPosition": 0
         },
@@ -42474,8 +42474,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 202.19699999999344,
-          "fdrRecordedSeconds": 30.832400000095475
+          "cvrRecordedSeconds": 202.8574999999936,
+          "fdrRecordedSeconds": 31.05250000000008
         },
         "engineDisplay": {
           "n1": 22,
@@ -43293,11 +43293,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "46",
+          "05:31",
+          "18",
           "UTC",
-          "05:19",
-          "46",
+          "05:31",
+          "18",
           "1",
           "2",
           "22.0",
@@ -43440,7 +43440,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9727222777777664,
+          "batteryCharge": 0.9727732222222383,
           "trFailed": [
             false,
             false,
@@ -43459,8 +43459,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.8587636773705,
-            "RIGHT": 2496.97859098386
+            "LEFT": 2490.840408306127,
+            "RIGHT": 2496.97018944518
           },
           "crossfeedPosition": 0
         },
@@ -43603,7 +43603,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -43754,8 +43754,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 203.88029999994572,
-          "fdrRecordedSeconds": 32.51570000004779
+          "cvrRecordedSeconds": 204.60740000008886,
+          "fdrRecordedSeconds": 32.80240000009546
         },
         "engineDisplay": {
           "n1": 22,
@@ -44573,11 +44573,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "48",
+          "05:31",
+          "20",
           "UTC",
-          "05:19",
-          "48",
+          "05:31",
+          "20",
           "1",
           "2",
           "22.0",
@@ -44720,7 +44720,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9729398333333352,
+          "batteryCharge": 0.9730139722221853,
           "trFailed": [
             false,
             false,
@@ -44739,8 +44739,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.814356984346,
-            "RIGHT": 2496.9588546758487
+            "LEFT": 2490.791267242752,
+            "RIGHT": 2496.948348972571
           },
           "crossfeedPosition": 0
         },
@@ -44883,7 +44883,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -45034,8 +45034,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 204.6634999999933,
-          "fdrRecordedSeconds": 33.29890000009548
+          "cvrRecordedSeconds": 205.47409999989807,
+          "fdrRecordedSeconds": 33.66909999990472
         },
         "engineDisplay": {
           "n1": 22,
@@ -45853,11 +45853,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "49",
+          "05:31",
+          "21",
           "UTC",
-          "05:19",
-          "49",
+          "05:31",
+          "21",
           "1",
           "2",
           "22.0",
@@ -46000,7 +46000,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9734349722222242,
+          "batteryCharge": 0.9734951944444341,
           "trFailed": [
             false,
             false,
@@ -46019,8 +46019,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.7132909344045,
-            "RIGHT": 2496.9139364314287
+            "LEFT": 2490.6930418150214,
+            "RIGHT": 2496.904693226913
           },
           "crossfeedPosition": 0
         },
@@ -46163,7 +46163,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -46314,8 +46314,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 206.44599999999332,
-          "fdrRecordedSeconds": 35.08140000009548
+          "cvrRecordedSeconds": 207.20649999999344,
+          "fdrRecordedSeconds": 35.40150000000007
         },
         "engineDisplay": {
           "n1": 22,
@@ -47133,11 +47133,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "50",
+          "05:31",
+          "23",
           "UTC",
-          "05:19",
-          "50",
+          "05:31",
+          "23",
           "1",
           "2",
           "22.0",
@@ -47280,7 +47280,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9736481666666688,
+          "batteryCharge": 0.9737051666666825,
           "trFailed": [
             false,
             false,
@@ -47299,8 +47299,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.6697744164076,
-            "RIGHT": 2496.894595756763
+            "LEFT": 2490.6501830059556,
+            "RIGHT": 2496.885644867327
           },
           "crossfeedPosition": 0
         },
@@ -47443,7 +47443,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -47594,8 +47594,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 207.21349999999336,
-          "fdrRecordedSeconds": 35.848900000095476
+          "cvrRecordedSeconds": 207.9624000000888,
+          "fdrRecordedSeconds": 36.15740000009544
         },
         "engineDisplay": {
           "n1": 22,
@@ -48413,11 +48413,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "51",
+          "05:31",
+          "23",
           "UTC",
-          "05:19",
-          "51",
+          "05:31",
+          "23",
           "1",
           "2",
           "22.0",
@@ -48535,7 +48535,7 @@
     {
       "name": "physical crossfeed OPEN / valve / lamp",
       "passed": true,
-      "angle": 1.5707963267489167,
+      "angle": 1.5707963267534581,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -48561,7 +48561,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9740786944444069,
+          "batteryCharge": 0.9741387222222246,
           "trFailed": [
             false,
             false,
@@ -48580,8 +48580,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.5818965646313,
-            "RIGHT": 2496.8555389337507
+            "LEFT": 2490.5616871345715,
+            "RIGHT": 2496.8463133689347
           },
           "crossfeedPosition": 1
         },
@@ -48724,7 +48724,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -48875,8 +48875,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 208.76339999985026,
-          "fdrRecordedSeconds": 37.39879999995241
+          "cvrRecordedSeconds": 209.52320000004102,
+          "fdrRecordedSeconds": 37.718200000047766
         },
         "engineDisplay": {
           "n1": 22,
@@ -49694,11 +49694,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "53",
+          "05:31",
+          "25",
           "UTC",
-          "05:19",
-          "53",
+          "05:31",
+          "25",
           "1",
           "2",
           "22.0",
@@ -49816,7 +49816,7 @@
     {
       "name": "physical crossfeed CLOSED / valve / lamp",
       "passed": true,
-      "angle": 4.69462731192623e-11,
+      "angle": 4.7627190180916395e-11,
       "state": {
         "electrical": {
           "batteryOn": true,
@@ -49842,7 +49842,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9745136111110864,
+          "batteryCharge": 0.9745645555555582,
           "trFailed": [
             false,
             false,
@@ -49861,8 +49861,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2490.4931228679147,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2490.4747674966698,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -50005,7 +50005,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -50156,8 +50156,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 210.32909999989798,
-          "fdrRecordedSeconds": 38.9645000000001
+          "cvrRecordedSeconds": 211.05620000004097,
+          "fdrRecordedSeconds": 39.25120000004778
         },
         "engineDisplay": {
           "n1": 22,
@@ -50975,11 +50975,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "54",
+          "05:31",
+          "27",
           "UTC",
-          "05:19",
-          "54",
+          "05:31",
+          "27",
           "1",
           "2",
           "22.0",
@@ -51122,7 +51122,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9996342222221748,
+          "batteryCharge": 0.9996849444443712,
           "trFailed": [
             false,
             false,
@@ -51141,8 +51141,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6444934856004,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2487.6261633139375,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -51285,7 +51285,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -51436,8 +51436,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.76329999995323,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 301.4895999999055,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -52255,11 +52255,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "55",
+          "05:31",
+          "27",
           "UTC",
-          "05:19",
-          "55",
+          "05:31",
+          "27",
           "1",
           "2",
           "0.0",
@@ -52404,7 +52404,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9655540000000133,
+          "batteryCharge": 0.965555333333135,
           "trFailed": [
             false,
             false,
@@ -52423,8 +52423,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6444934856004,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2487.6261633139375,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -52567,7 +52567,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -52718,8 +52718,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.76329999995323,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 301.4895999999055,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -53537,11 +53537,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "55",
+          "05:31",
+          "27",
           "UTC",
-          "05:19",
-          "55"
+          "05:31",
+          "27"
         ]
       }
     },
@@ -53573,7 +53573,7 @@
             false
           ],
           "busPowered": false,
-          "batteryCharge": 0.9655540000000133,
+          "batteryCharge": 0.965555333333135,
           "trFailed": [
             false,
             false,
@@ -53592,8 +53592,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6444934856004,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2487.6261633139375,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -53736,7 +53736,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -53887,8 +53887,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 300.76329999995323,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 301.4895999999055,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -54863,7 +54863,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9656795000000662,
+          "batteryCharge": 0.9656756388886643,
           "trFailed": [
             false,
             false,
@@ -54882,8 +54882,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6444934856004,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2487.6261633139375,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -55026,7 +55026,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -55177,8 +55177,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 301.21510000014393,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 301.9226999998102,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -56263,11 +56263,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "56",
+          "05:31",
+          "28",
           "UTC",
-          "05:19",
-          "56",
+          "05:31",
+          "28",
           "1",
           "2",
           "0.0",
@@ -56412,7 +56412,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.9827485555555708,
+          "batteryCharge": 0.9827433888886663,
           "trFailed": [
             false,
             false,
@@ -56431,8 +56431,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2487.6444934856004,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2487.6261633139375,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -56575,7 +56575,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -56726,8 +56726,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 362.6637000000625,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 363.36659999991934,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -57812,11 +57812,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "56",
+          "05:31",
+          "29",
           "UTC",
-          "05:19",
-          "56",
+          "05:31",
+          "29",
           "1",
           "2",
           "0.0",
@@ -57961,7 +57961,7 @@
             false
           ],
           "busPowered": true,
-          "batteryCharge": 0.999808888888893,
+          "batteryCharge": 0.9998144999997529,
           "trFailed": [
             false,
             false,
@@ -57980,8 +57980,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.7098842282676,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.6903318771647,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -58124,7 +58124,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -58275,8 +58275,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 424.08090000012396,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 424.82259999993323,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -59361,11 +59361,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "57",
+          "05:31",
+          "29",
           "UTC",
-          "05:19",
-          "57",
+          "05:31",
+          "29",
           "1",
           "2",
           "0.0",
@@ -59454,7 +59454,7 @@
           "RIGHT AFT",
           "OFF",
           "GEAR SEL DOWN  |  AUTO BRAKE SEL OFF",
-          "APU RUNNING  |  TOTAL 4983 KG",
+          "APU RUNNING  |  TOTAL 4982 KG",
           "Y/D",
           "OFF",
           "MOD RTE 1",
@@ -59529,8 +59529,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.6190901555447,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.604228075541,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -59673,7 +59673,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -59824,8 +59824,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 426.96329999998136,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 427.5560999999336,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -60910,11 +60910,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:19",
-          "59",
+          "05:31",
+          "31",
           "UTC",
-          "05:19",
-          "59",
+          "05:31",
+          "31",
           "1",
           "2",
           "0.0",
@@ -61078,8 +61078,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.533493495389,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -61222,7 +61222,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -61373,8 +61373,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 429.68070000007697,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 430.4035000000291,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -62459,11 +62459,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "00",
+          "05:31",
+          "33",
           "UTC",
-          "05:20",
-          "00",
+          "05:31",
+          "33",
           "1",
           "2",
           "0.0",
@@ -62614,7 +62614,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -62627,8 +62627,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -62771,7 +62771,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -62922,8 +62922,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 432.44740000012496,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 433.2258999998862,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -63014,7 +63014,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -64008,11 +64008,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "02",
+          "05:31",
+          "34",
           "UTC",
-          "05:20",
-          "02",
+          "05:31",
+          "34",
           "1",
           "2",
           "0.0",
@@ -64163,7 +64163,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -64176,8 +64176,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -64320,7 +64320,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -64471,8 +64471,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 433.0806000001726,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 433.9058999998863,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -64563,7 +64563,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -65557,11 +65557,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "03",
+          "05:31",
+          "35",
           "UTC",
-          "05:20",
-          "03",
+          "05:31",
+          "35",
           "1",
           "2",
           "0.0",
@@ -65712,7 +65712,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -65725,8 +65725,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -65869,7 +65869,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -66020,8 +66020,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 433.6472000000772,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 434.458599999934,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -66112,7 +66112,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -67106,11 +67106,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "03",
+          "05:31",
+          "36",
           "UTC",
-          "05:20",
-          "03",
+          "05:31",
+          "36",
           "1",
           "2",
           "0.0",
@@ -67261,7 +67261,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -67274,8 +67274,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -67418,7 +67418,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -67569,8 +67569,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 434.86379999998167,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 435.5892999999818,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -67661,7 +67661,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -68655,11 +68655,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "05",
+          "05:31",
+          "37",
           "UTC",
-          "05:20",
-          "05",
+          "05:31",
+          "37",
           "1",
           "2",
           "0.0",
@@ -68810,7 +68810,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -68823,8 +68823,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -68967,7 +68967,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -69118,8 +69118,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 435.7471000001724,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 436.57259999993414,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -69210,7 +69210,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -70204,11 +70204,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "06",
+          "05:31",
+          "38",
           "UTC",
-          "05:20",
-          "06",
+          "05:31",
+          "38",
           "1",
           "2",
           "0.0",
@@ -70359,7 +70359,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -70372,8 +70372,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -70516,7 +70516,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -70667,8 +70667,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 436.1805000000294,
-          "fdrRecordedSeconds": 42.26450000000015
+          "cvrRecordedSeconds": 437.00609999993424,
+          "fdrRecordedSeconds": 42.55120000004783
         },
         "engineDisplay": {
           "n1": 0,
@@ -70759,7 +70759,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -71753,11 +71753,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "06",
+          "05:31",
+          "38",
           "UTC",
-          "05:20",
-          "06",
+          "05:31",
+          "38",
           "1",
           "2",
           "0.0",
@@ -71908,7 +71908,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -71921,8 +71921,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -72065,7 +72065,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -72216,8 +72216,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 436.9209000001248,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 437.69339999988654,
+          "fdrRecordedSeconds": 43.13690000009552
         },
         "engineDisplay": {
           "n1": 0,
@@ -72308,7 +72308,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -73302,11 +73302,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "07",
+          "05:31",
+          "39",
           "UTC",
-          "05:20",
-          "07",
+          "05:31",
+          "39",
           "1",
           "2",
           "0.0",
@@ -73457,7 +73457,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -73470,8 +73470,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -73614,7 +73614,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -73765,8 +73765,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 438.01379999998164,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 438.9060999999343,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -73857,7 +73857,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -74851,11 +74851,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "08",
+          "05:31",
+          "40",
           "UTC",
-          "05:20",
-          "08",
+          "05:31",
+          "40",
           "1",
           "2",
           "0.0",
@@ -75006,7 +75006,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -75019,8 +75019,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -75163,7 +75163,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -75314,8 +75314,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 439.11370000007696,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 439.989199999839,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -75406,7 +75406,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -76468,11 +76468,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "09",
+          "05:31",
+          "41",
           "UTC",
-          "05:20",
-          "09",
+          "05:31",
+          "41",
           "1",
           "2",
           "0.0",
@@ -76623,7 +76623,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -76636,8 +76636,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -76780,7 +76780,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -76931,8 +76931,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 439.64700000002927,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 440.53919999983896,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -77023,7 +77023,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -78094,11 +78094,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "09",
+          "05:31",
+          "42",
           "UTC",
-          "05:20",
-          "09",
+          "05:31",
+          "42",
           "1",
           "2",
           "0.0",
@@ -78249,7 +78249,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -78262,8 +78262,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -78406,7 +78406,7 @@
             "parkingBrake": 0,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.249979999971389,
+            "stabilizerTrim": 5.2623999999999995,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -78557,8 +78557,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 440.1792999999816,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 441.089199999839,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -78649,7 +78649,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -79720,11 +79720,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "10",
+          "05:31",
+          "42",
           "UTC",
-          "05:20",
-          "10",
+          "05:31",
+          "42",
           "1",
           "2",
           "0.0",
@@ -79875,7 +79875,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -79888,8 +79888,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -80032,7 +80032,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.489799999999999,
+            "stabilizerTrim": 5.509059999990464,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -80183,8 +80183,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 442.0294000001246,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 442.9725999999346,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -80275,7 +80275,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -81346,11 +81346,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "12",
+          "05:31",
+          "44",
           "UTC",
-          "05:20",
-          "12",
+          "05:31",
+          "44",
           "1",
           "2",
           "0.0",
@@ -81501,7 +81501,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -81514,8 +81514,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -81658,7 +81658,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.489799999999999,
+            "stabilizerTrim": 5.509059999990464,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -81809,8 +81809,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 442.3511000001723,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 443.3080000000299,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -81901,7 +81901,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -82972,11 +82972,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "12",
+          "05:31",
+          "45",
           "UTC",
-          "05:20",
-          "12",
+          "05:31",
+          "45",
           "1",
           "2",
           "0.0",
@@ -83127,7 +83127,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -83140,8 +83140,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -83284,7 +83284,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.489799999999999,
+            "stabilizerTrim": 5.509059999990464,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -83435,8 +83435,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 443.5385000000292,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 444.31019999983926,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -83527,7 +83527,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -84598,11 +84598,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "13",
+          "05:31",
+          "46",
           "UTC",
-          "05:20",
-          "13",
+          "05:31",
+          "46",
           "1",
           "2",
           "0.0",
@@ -84753,7 +84753,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -84766,8 +84766,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -84816,7 +84816,7 @@
             false,
             false
           ],
-          "passengerGeneratorSeconds": 718.7157000000476
+          "passengerGeneratorSeconds": 718.8859999999997
         },
         "audio": {
           "radioTransmitOn": true,
@@ -84910,7 +84910,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.489799999999999,
+            "stabilizerTrim": 5.509059999990464,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -85061,8 +85061,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 446.2467999999815,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 446.9225999999345,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -85153,7 +85153,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -86224,11 +86224,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "16",
+          "05:31",
+          "48",
           "UTC",
-          "05:20",
-          "16",
+          "05:31",
+          "48",
           "1",
           "2",
           "0.0",
@@ -86379,7 +86379,7 @@
             false,
             false
           ],
-          "apuFault": true
+          "apuFault": false
         },
         "fuel": {
           "pumps": {
@@ -86392,8 +86392,8 @@
           },
           "tankKg": {
             "CENTER": 0,
-            "LEFT": 2485.531863397809,
-            "RIGHT": 2496.816083957433
+            "LEFT": 2485.5145364842656,
+            "RIGHT": 2496.8076824187556
           },
           "crossfeedPosition": 0
         },
@@ -86442,7 +86442,7 @@
             false,
             false
           ],
-          "passengerGeneratorSeconds": 717.4147000000474
+          "passengerGeneratorSeconds": 717.5360999999042
         },
         "audio": {
           "radioTransmitOn": true,
@@ -86536,7 +86536,7 @@
             "parkingBrake": 1,
             "rudderTrim": 0,
             "aileronTrim": 0,
-            "stabilizerTrim": 5.489799999999999,
+            "stabilizerTrim": 5.509059999990464,
             "recircFanL": 0,
             "recircFanR": 0,
             "trimAirSwitch": 0,
@@ -86687,8 +86687,8 @@
           "cvrTestPassed": false,
           "cvrEraseHeld": 0,
           "cvrErasedCount": 0,
-          "cvrRecordedSeconds": 447.5477999999814,
-          "fdrRecordedSeconds": 42.78940000009552
+          "cvrRecordedSeconds": 448.27250000002994,
+          "fdrRecordedSeconds": 43.238400000095524
         },
         "engineDisplay": {
           "n1": 0,
@@ -86779,7 +86779,7 @@
         },
         "legends": {
           "APU_LOW_OIL": 0,
-          "APU_FAULT": 1,
+          "APU_FAULT": 0,
           "DOOR_FWD_ENTRY": 0,
           "DOOR_FWD_SERVICE": 0,
           "DOOR_LEFT_FWD_OVERWING": 0,
@@ -87850,11 +87850,11 @@
           "HORN SHUTOFF",
           "EVAC",
           "UTC",
-          "05:20",
-          "17",
+          "05:31",
+          "50",
           "UTC",
-          "05:20",
-          "17",
+          "05:31",
+          "50",
           "1",
           "2",
           "0.0",

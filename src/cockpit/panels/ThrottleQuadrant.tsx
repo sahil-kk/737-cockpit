@@ -59,7 +59,8 @@ export function ThrottleQuadrant() {
     operateControl(state, id, value);
     void playControlSound(o.userData.controlType);
   };
-  return <group position={[0, .40, -.3575]} rotation={[0, Math.PI, 0]}>
+  // Raised so the stab trim wheel axle is 437 mm above the floor (homebuilder sheet).
+  return <group position={[0, .462, -.3575]} rotation={[0, Math.PI, 0]}>
     <primitive object={model} onClick={click}
       onPointerOver={(e: ThreeEvent<PointerEvent>) => { if (control(e.object)) { e.stopPropagation(); document.body.style.cursor = 'pointer'; } }}
       onPointerOut={() => { document.body.style.cursor = 'default'; }} />

@@ -417,7 +417,7 @@ function ParkingBrake() {
   useFrame((_, delta) => {
     if (lever.current) lever.current.rotation.x = THREE.MathUtils.damp(lever.current.rotation.x, set ? -.55 : 0, 14, delta);
   });
-  return <group name="PARKING_BRAKE" position={[.118, .418, -.492]}>
+  return <group name="PARKING_BRAKE" position={[.118, .48, -.492]}>
     <mesh><boxGeometry args={[.03, .012, .04]} /><meshStandardMaterial color="#3a3f43" roughness={.7} /></mesh>
     <group ref={lever} position={[0, .006, .01]} name="CTRL_parkingBrake" userData={{ controlId: 'parkingBrake', controlType: 'lever' }} {...pointer}
       onClick={e => { e.stopPropagation(); const st = useAircraftStore.getState(); operateControl(st, 'parkingBrake', st.overhead.controls.parkingBrake ? 0 : 1); void playControlSound('toggle'); }}>

@@ -8,15 +8,18 @@ import { CentreCdu } from '@/cockpit/panels/CentreCdu';
 import { AftOverhead } from '@/cockpit/panels/AftOverhead';
 import { AftOxygen } from '@/cockpit/panels/AftOxygen';
 import { useAircraftStore } from '@/store/aircraftStore';
+import { CockpitEnvironment } from "@/cockpit/CockpitEnvironment";
 import { FRONT_POSITION, FRONT_SCALE, FLIGHT_CONTROL_POSITION, FLIGHT_CONTROL_SCALE } from './homebuilderPlacement';
 
 export function Cockpit() {
   const brightness = useAircraftStore((s) => s.instruments.panelBrightness);
   return (
     <group>
-      <ambientLight intensity={0.6} />
-      <hemisphereLight args={["#a8b8c4", "#1a1a1a", 0.5]} />
-      <directionalLight position={[0.6, 2.2, 1.8]} intensity={1.5} />
+      <CockpitEnvironment />
+      <ambientLight intensity={0.4} />
+      <hemisphereLight args={["#b9c8d4", "#2a2622", 0.45]} />
+      {/* Daylight through the windshield: warm key from forward and above. */}
+      <directionalLight position={[0.6, 2.2, 1.8]} intensity={1.7} color="#fff4e2" />
       {/* Neutral bounced daylight on crew-facing instrument surfaces. The
           exterior-facing key alone left the MIP black despite grey paint. */}
       <directionalLight position={[0, 1.4, -1.2]} intensity={0.85} color="#fffaf2" />

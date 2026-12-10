@@ -8,8 +8,10 @@ export const FRONT_POSITION: [number, number, number] = [
   0, dimensions.pfdLowerEdgeHeight - (1.32 - 577.5 * .00046) * FRONT_SCALE,
   -.902 * FRONT_SCALE,
 ];
-export const FLIGHT_CONTROL_SCALE: [number, number, number] = [dimensions.controlColumnSpacing / .36, 2.2, 2.2];
-export const FLIGHT_CONTROL_POSITION: [number, number, number] = [0, .81 - 1.048 * 2.2, -.22 - .673 * 2.2];
+// Flight controls are authored full-size in cockpit coordinates
+// (scripts/blender/build_flight_controls.py), so they need no adapter.
+export const FLIGHT_CONTROL_SCALE: [number, number, number] = [1, 1, 1];
+export const FLIGHT_CONTROL_POSITION: [number, number, number] = [0, 0, 0];
 export const PEDESTAL_PLACEMENTS: Record<string, { position: number[]; size: number[] }> = {
   // Full-width engine/APU fire panel: first row of the aft pedestal.
   fire: { position: [0, .388, -.556], size: [.446, .076] },

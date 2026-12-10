@@ -24,6 +24,9 @@ cover the same behaviour through the rendered cockpit.
 
 ## APU and fuel (`apu.ts`, `fuel.ts`)
 
+- Two APU GEN switches: each connects the APU generator to its own transfer
+  bus (`apuGeneratorOn` = bus 1, `apuGenerator2On` = bus 2).
+
 - APU start takes 60 s. It burns 250 pph from the left manifold (tank 1 or
   centre/crossfeed). No fuel feed, or a detected APU fire, causes a protective
   shutdown with the FAULT light; switching OFF clears it.
@@ -80,7 +83,7 @@ cover the same behaviour through the rendered cockpit.
   about 17 min at 78.25°; above that alignment is impossible.
 - When aligned, ALIGN flashes until a present position within 1° of the true
   position is entered: type `N4727W12218` into the CDU scratchpad and press
-  POS. NAV becomes available after a valid entry.
+  INIT REF (the POS INIT entry). NAV becomes available after a valid entry.
 - The instructor station has a fast-align option (60 s) for training.
 
 ## Timings that replaced placeholders

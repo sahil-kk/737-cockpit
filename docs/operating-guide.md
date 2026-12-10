@@ -81,11 +81,11 @@ without resetting cockpit state.
 
 ### Ground startup sequence
 
-1. Switch on the battery; click the APU control through ON to START, wait about 60 simulation seconds (the handle returns to ON), then connect APU GEN. The APU burns fuel from the left manifold and shuts itself down (FAULT) without fuel.
+1. Switch on the battery; click the APU control through ON to START, wait about 60 simulation seconds (the handle returns to ON), then connect both APU GEN switches (each feeds one transfer bus). The APU burns fuel from the left manifold and shuts itself down (FAULT) without fuel.
 2. Select APU bleed and isolation, then engine GRD start (the other selector detents do not crank the starter).
 3. Open the corresponding engine fuel cutoff to RUN. Starter air must raise N2 to 20% before ignition; idle (60% in this model) takes about 45 seconds.
 4. Electrical hydraulic pumps require AC power. Engine pumps require running engines.
-5. Packs need both AC and bleed air. IRS NAV alignment takes about 5–17 minutes depending on latitude; type the position (for example `N4727W12218`) into the CDU and press POS, otherwise ALIGN flashes and NAV stays unavailable. The instructor station (top left) has a 60-second fast-align option.
+5. Packs need both AC and bleed air. IRS NAV alignment takes about 5–17 minutes depending on latitude; type the position (for example `N4727W12218`) into the CDU and press INIT REF, otherwise ALIGN flashes and NAV stays unavailable. The instructor station (top left) has a 60-second fast-align option.
 6. Fire handles are locked unless their warning is lit (Shift-click = manual override). Fire TEST lights only while held. The instructor station injects fires, faults, door states and calls.
 
 See `docs/systems-realism-pass.md` for the electrical, fire, oxygen, door, recorder, trim and IRS details.

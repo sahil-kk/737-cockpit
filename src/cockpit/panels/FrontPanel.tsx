@@ -1,0 +1,158 @@
+"use client";
+
+import { useEffect, useMemo, useState } from 'react';
+import { useGLTF } from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import * as THREE from 'three';
+import { useAircraftStore } from '@/store/aircraftStore';
+import { controlValue, nextControlValue, operateControl } from './controlBinding';
+import { playControlSound } from './controlSound';
+import { frontPanelData } from './frontPanelData';
+import { drawFrontDisplay } from './drawFrontDisplay';
+
+const PATH = '/models/front-panel.glb';
+
+function control(object: THREE.Object3D): THREE.Object3D | null {
+  for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+    if (node.userData.controlId) return node;
+  }
+  return null;
+}
+
+interface ButtonRef {
+  object: THREE.Object3D;
+  id: string;
+  subType: 'latching' | 'momentary';
+  pressed: boolean;
+}
+
+export function FrontPanel() {
+  const { scene } = useGLTF(PATH);
+  const aircraft = useAircraftStore();
+  const [activeMomentary, setActiveMomentary] = useState<string | null>(null);
+  useEffect(() => {
+    const release = () => setActiveMomentary(null);
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    window.addEventListener('blur', release);
+    return () => {
+      window.removeEventListener('pointerup', release);
+      window.removeEventListener('pointercancel', release);
+      window.removeEventListener('blur', release);
+    };
+  }, []);
+  const model = useMemo(() => {
+    const panel = scene.clone(true);
+    const displays: { name: string; canvas: HTMLCanvasElement; texture: THREE.CanvasTexture }[] = [];
+    const knobs: THREE.Object3D[] = [];
+    const buttons: ButtonRef[] = [];
+    const lamps: THREE.Mesh[] = [];
+    let gearLever: THREE.Object3D | undefined;
+    panel.traverse((object) => {
+      if (object.userData.controlId === 'gearLever') gearLever = object;
+      if (object.userData.controlType === 'rotary') knobs.push(object);
+      if (object.userData.controlType === 'button') {
+        buttons.push({
+          object,
+          id: object.userData.controlId,
+          subType: object.userData.controlSubType || 'latching',
+          pressed: false,
+        });
+      }
+      if (!(object instanceof THREE.Mesh)) return;
+      object.material = Array.isArray(object.material) ? object.material.map(m => m.clone()) : object.material.clone();
+      if (object.userData.status) lamps.push(object);
+      if (!object.userData.display) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 768; canvas.height = object.userData.display.startsWith('mcp_') ? 128 : 768;
+      const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.flipY = false;
+      const previous = object.material as THREE.Material;
+      object.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }); previous.dispose();
+      displays.push({ name: object.userData.display, canvas, texture });
+    });
+    return { panel, displays, knobs, buttons, lamps, gearLever,
+      gearBaseY: gearLever?.position.y ?? 0 };
+  }, [scene]);
+  useEffect(() => () => {
+    model.displays.forEach(({ texture }) => texture.dispose());
+    model.panel.traverse(o => {
+      if (o instanceof THREE.Mesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose());
+    });
+  }, [model]);
+  useEffect(() => {
+    const data = frontPanelData(aircraft);
+    for (const display of model.displays) {
+      const ctx = display.canvas.getContext('2d');
+      if (ctx) drawFrontDisplay(ctx, display.name, data);
+      // Three.js GPU resources are imperative objects, not React state.
+      // eslint-disable-next-line react-hooks/immutability
+      display.texture.needsUpdate = true;
+    }
+    for (const lamp of model.lamps) {
+      const id = lamp.userData.status;
+      // The red glareshield lamp is FIRE WARN: lit by a detected fire (or OVHT/FIRE test) until BELL CUTOUT.
+      const on = id === 'masterCaution' ? data.masterCaution : id === 'fireTest' ? data.fireWarn
+        : Boolean(data.outputs[id as keyof typeof data.outputs]);
+      const mat = lamp.material as THREE.MeshStandardMaterial;
+      const color = id === 'fireTest' ? '#f32716' : id === 'masterCaution' ? '#ffb329' : '#54ec81';
+      mat.color.set(on ? color : '#101614'); mat.emissive.set(on ? color : '#000000'); mat.emissiveIntensity = on ? .6 : 0;
+    }
+  }, [aircraft, model]);
+
+  // Button press animation: latching follows state, momentary follows pointer
+  useFrame((_, delta) => {
+    for (const btn of model.buttons) {
+      const value = controlValue(aircraft, btn.id);
+      const isOn = value > 0.5;
+      let targetPressed = false;
+      if (btn.subType === 'latching') {
+        targetPressed = isOn;
+      } else {
+        targetPressed = activeMomentary === btn.id;
+      }
+      // Animate rotation.x: 0 = released, -0.33 = pressed (matching toggle animation)
+      // eslint-disable-next-line react-hooks/immutability
+      btn.object.rotation.x = THREE.MathUtils.damp(btn.object.rotation.x, targetPressed ? -0.33 : 0, 25, delta);
+    }
+    for (const knob of model.knobs) {
+      const value = controlValue(aircraft, knob.userData.controlId);
+      // glTF converts the authored face-normal Y axis into the runtime Z axis.
+      knob.rotation.z = THREE.MathUtils.damp(knob.rotation.z,
+        knob.userData.controlId === 'autobrakeSelector' ? (value - 1) * .28 : value * .025, 18, delta);
+    }
+    if (model.gearLever) {
+      // Only the handle moves; gear-status lights remain unlit without gear feedback.
+      model.gearLever.position.y = THREE.MathUtils.damp(model.gearLever.position.y,
+        model.gearBaseY + [-.008, .030, .063][aircraft.flightControls.gearPosition], 18, delta);
+    }
+  });
+
+  const click = (event: ThreeEvent<MouseEvent>) => {
+    const node = control(event.object); if (!node) return;
+    event.stopPropagation();
+    const id = String(node.userData.controlId);
+    operateControl(aircraft, id, nextControlValue(aircraft, id, controlValue(aircraft, id), 1, event.shiftKey));
+    void playControlSound(node.userData.controlType === 'rotary' ? 'rotary' : 'toggle');
+  };
+
+  const onPointerDown = (event: ThreeEvent<PointerEvent>) => {
+    const node = control(event.object); if (!node) return;
+    if (node.userData.controlType === 'button' && node.userData.controlSubType === 'momentary') {
+      event.stopPropagation();
+      setActiveMomentary(node.userData.controlId);
+    }
+  };
+
+  const onPointerUp = (event: ThreeEvent<PointerEvent>) => {
+    const node = control(event.object);
+    if (node && node.userData.controlType === 'button' && node.userData.controlSubType === 'momentary') {
+      event.stopPropagation();
+      setActiveMomentary(null);
+    }
+  };
+
+  return <primitive object={model.panel} onClick={click} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerLeave={onPointerUp}
+    onPointerOver={(event: ThreeEvent<PointerEvent>) => { if (control(event.object)) document.body.style.cursor = 'pointer'; }}
+    onPointerOut={() => { document.body.style.cursor = 'default'; }} />;
+}
+useGLTF.preload(PATH);

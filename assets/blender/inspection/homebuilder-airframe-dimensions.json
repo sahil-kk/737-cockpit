@@ -1,0 +1,94 @@
+{
+  "units": "metres",
+  "source": "assets/references/centre-console/737-homebuilder-measurements.pdf",
+  "decisions": [
+    "1325mm bulkhead setback from repeated drawings/pages 9,12,14,47, not conflicting 1320mm prose",
+    "70mm rudder floor from dimensioned page19, not alternative 75/80mm prose",
+    "Overhead lengths and labelled endpoint heights control; slopes derived rather than forcing approximate 25/17.5 degrees",
+    "Window station glass/post spans from page7; longitudinal stations and undimensioned liner contours inferred",
+    "Retain six NG window panes; classic eyebrow-window sketches do not establish NG eyebrow hardware",
+    "Seat screenshot proportions are uncalibrated; physical seat dimensions remain estimates"
+  ],
+  "installationOverride": {
+    "forwardOverheadForwardShift": 0.18,
+    "reason": "User-requested forward relocation for pilot-seat control access; PDF dimensions and tilt retained"
+  },
+  "dimensions": {
+    "DIMENSION_bulkhead_setback": {
+      "measured": 1.3250000485834077,
+      "sourcePage": 9
+    },
+    "DIMENSION_fuselage_width": {
+      "measured": 2.450000011677645,
+      "sourcePage": 44
+    },
+    "DIMENSION_door_width": {
+      "measured": 0.5600000033208302,
+      "sourcePage": 45
+    },
+    "DIMENSION_door_height": {
+      "measured": 1.8899999799173344,
+      "sourcePage": 45
+    },
+    "DIMENSION_door_setback": {
+      "measured": 0.6299999985619197,
+      "sourcePage": 45
+    },
+    "DIMENSION_window1_topGlassSpan": {
+      "measured": 1.5099999565478186,
+      "sourcePage": 7
+    },
+    "DIMENSION_window1_bottomGlassSpan": {
+      "measured": 1.6599999926463667,
+      "sourcePage": 7
+    },
+    "DIMENSION_window1_topPostSpan": {
+      "measured": 1.3699999845462993,
+      "sourcePage": 7
+    },
+    "DIMENSION_window1_bottomPostSpan": {
+      "measured": 1.5200000030116032,
+      "sourcePage": 7
+    },
+    "DIMENSION_window2_topGlassSpan": {
+      "measured": 1.779999946851408,
+      "sourcePage": 7
+    },
+    "DIMENSION_window2_bottomGlassSpan": {
+      "measured": 2.0,
+      "sourcePage": 7
+    },
+    "DIMENSION_window2_topPostSpan": {
+      "measured": 1.6000000566244115,
+      "sourcePage": 7
+    },
+    "DIMENSION_window2_bottomPostSpan": {
+      "measured": 1.8200000281910318,
+      "sourcePage": 7
+    },
+    "DIMENSION_window3_topGlassSpan": {
+      "measured": 2.06999993034031,
+      "sourcePage": 7
+    },
+    "DIMENSION_window3_bottomGlassSpan": {
+      "measured": 2.29999999170718,
+      "sourcePage": 7
+    },
+    "DIMENSION_window3_topPostSpan": {
+      "measured": 1.9299999401112284,
+      "sourcePage": 7
+    },
+    "DIMENSION_window3_bottomPostSpan": {
+      "measured": 2.1400000780765125,
+      "sourcePage": 7
+    },
+    "DIMENSION_forward_overhead_length": {
+      "measured": 0.6750000258286789,
+      "sourcePage": 32
+    },
+    "DIMENSION_aft_overhead_length": {
+      "measured": 0.3700000695904299,
+      "sourcePage": 37
+    }
+  }
+}

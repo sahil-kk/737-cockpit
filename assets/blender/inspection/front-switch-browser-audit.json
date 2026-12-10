@@ -1,0 +1,212 @@
+[
+  {
+    "id": "altHld",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999999999999996
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -2.2922139034784235e-8
+      }
+    ]
+  },
+  {
+    "id": "autopilot",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999806613978
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.3093333078517352e-8
+      }
+    ]
+  },
+  {
+    "id": "autothrottle",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999998036913225
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.8767059415054496e-8
+      }
+    ]
+  },
+  {
+    "id": "cmdB",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999798721745
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -3.2207143623707535e-9
+      }
+    ]
+  },
+  {
+    "id": "cwsA",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999809968793
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.0120906180419637e-8
+      }
+    ]
+  },
+  {
+    "id": "cwsB",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999999626740684
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.9290316084771674e-8
+      }
+    ]
+  },
+  {
+    "id": "flightDirector",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999998094931215
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.9581850759442456e-8
+      }
+    ]
+  },
+  {
+    "id": "flightDirectorFo",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999998031999367
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -2.0330113027737907e-8
+      }
+    ]
+  },
+  {
+    "id": "hdgSel",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999817420024
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -8.286297014543934e-9
+      }
+    ]
+  },
+  {
+    "id": "levelChange",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999876073543
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.8908342015522576e-8
+      }
+    ]
+  },
+  {
+    "id": "lnav",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999996811061
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.9003120674669568e-8
+      }
+    ]
+  },
+  {
+    "id": "n1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.3299999871338065
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.9098373921817287e-8
+      }
+    ]
+  },
+  {
+    "id": "speed",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999999156741633
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -4.4246372530042113e-10
+      }
+    ]
+  },
+  {
+    "id": "vnav",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.32999997936263614
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -1.886112922134556e-8
+      }
+    ]
+  }
+]

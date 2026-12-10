@@ -1,0 +1,20 @@
+import dimensions from './homebuilder-dimensions.json';
+
+// Existing instrument assets were authored in mixed legacy units. These
+// explicit adapters place them against the new metre-based airframe datums.
+// They do not certify the legacy control geometry itself.
+export const FRONT_SCALE = dimensions.mipWidth / (1950 * .00046);
+export const FRONT_POSITION: [number, number, number] = [
+  0, dimensions.pfdLowerEdgeHeight - (1.32 - 577.5 * .00046) * FRONT_SCALE,
+  -.902 * FRONT_SCALE,
+];
+export const FLIGHT_CONTROL_SCALE: [number, number, number] = [dimensions.controlColumnSpacing / .36, 2.2, 2.2];
+export const FLIGHT_CONTROL_POSITION: [number, number, number] = [0, .81 - 1.048 * 2.2, -.22 - .673 * 2.2];
+export const PEDESTAL_PLACEMENTS: Record<string, { position: number[]; size: number[] }> = {
+  fire: { position: [0, .386, -.555], size: [.265, .075] },
+  'vhf-radio': { position: [.15, .408, -.705], size: [.147, .065] },
+  'nav-radio': { position: [-.15, .408, -.705], size: [.147, .065] },
+  audio: { position: [.15, .419, -.86], size: [.147, .065] },
+  transponder: { position: [-.15, .419, -.86], size: [.147, .065] },
+  trim: { position: [0, .430, -1.015], size: [.441, .07] },
+};

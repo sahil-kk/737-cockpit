@@ -1,0 +1,894 @@
+[
+  {
+    "id": "radioTransmit",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27052603281873083
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705230838655187
+      }
+    ]
+  },
+  {
+    "id": "speaker",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.270522106293194
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052394593174733
+      }
+    ]
+  },
+  {
+    "id": "fire1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.024999975620956218
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.008000035195686303
+      }
+    ]
+  },
+  {
+    "id": "fire2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.024999906634312955
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.008000049636279599
+      }
+    ]
+  },
+  {
+    "id": "fireApu",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.024999981119608397
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.008000039564152895
+      }
+    ]
+  },
+  {
+    "id": "parkingBrake",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705242867607662
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705230085803836
+      }
+    ]
+  },
+  {
+    "id": "xpdr1",
+    "states": [
+      {
+        "selection": 2,
+        "position": -0.8571449167078042
+      },
+      {
+        "selection": 3,
+        "position": -0.2857179166728942
+      },
+      {
+        "selection": 4,
+        "position": 0.2857115535442505
+      },
+      {
+        "selection": 5,
+        "position": 0.8571395327179341
+      },
+      {
+        "selection": 6,
+        "position": 1.4285690840121932
+      },
+      {
+        "selection": 7,
+        "position": 1.999997157464001
+      },
+      {
+        "selection": 0,
+        "position": -1.9999734134732525
+      },
+      {
+        "selection": 1,
+        "position": -1.4285742003101065
+      },
+      {
+        "selection": 0,
+        "position": -1.9999969997604927
+      },
+      {
+        "selection": 7,
+        "position": 1.9999736990634946
+      },
+      {
+        "selection": 6,
+        "position": 1.428574450436071
+      },
+      {
+        "selection": 5,
+        "position": 0.85714600681193
+      },
+      {
+        "selection": 4,
+        "position": 0.2857175449648178
+      },
+      {
+        "selection": 3,
+        "position": -0.2857111698783572
+      },
+      {
+        "selection": 2,
+        "position": -0.8571399889073036
+      },
+      {
+        "selection": 1,
+        "position": -1.4285682216952735
+      }
+    ]
+  },
+  {
+    "id": "xpdr2",
+    "states": [
+      {
+        "selection": 3,
+        "position": -0.2857174810583503
+      },
+      {
+        "selection": 4,
+        "position": 0.2857111530082662
+      },
+      {
+        "selection": 5,
+        "position": 0.8571411150326292
+      },
+      {
+        "selection": 6,
+        "position": 1.4285677049520873
+      },
+      {
+        "selection": 7,
+        "position": 1.9999965412822411
+      },
+      {
+        "selection": 0,
+        "position": -1.999980066443847
+      },
+      {
+        "selection": 1,
+        "position": -1.4285746995154156
+      },
+      {
+        "selection": 2,
+        "position": -0.8571461577209647
+      },
+      {
+        "selection": 1,
+        "position": -1.4285683015145194
+      },
+      {
+        "selection": 0,
+        "position": -1.9999971523407418
+      },
+      {
+        "selection": 7,
+        "position": 1.9999792985338798
+      },
+      {
+        "selection": 6,
+        "position": 1.4285751521114678
+      },
+      {
+        "selection": 5,
+        "position": 0.8571457202224757
+      },
+      {
+        "selection": 4,
+        "position": 0.28571781995488826
+      },
+      {
+        "selection": 3,
+        "position": -0.28571032707890254
+      },
+      {
+        "selection": 2,
+        "position": -0.8571407182297461
+      }
+    ]
+  },
+  {
+    "id": "xpdr3",
+    "states": [
+      {
+        "selection": 1,
+        "position": -1.4285748194693826
+      },
+      {
+        "selection": 2,
+        "position": -0.8571466347806656
+      },
+      {
+        "selection": 3,
+        "position": -0.28571775691784435
+      },
+      {
+        "selection": 4,
+        "position": 0.2857107387247457
+      },
+      {
+        "selection": 5,
+        "position": 0.857139258706823
+      },
+      {
+        "selection": 6,
+        "position": 1.428568186866675
+      },
+      {
+        "selection": 7,
+        "position": 1.9999966394743836
+      },
+      {
+        "selection": 0,
+        "position": -1.9999740750850301
+      },
+      {
+        "selection": 7,
+        "position": 1.9999716337413331
+      },
+      {
+        "selection": 6,
+        "position": 1.4285738987028993
+      },
+      {
+        "selection": 5,
+        "position": 0.8571462480476201
+      },
+      {
+        "selection": 4,
+        "position": 0.2857180975049237
+      },
+      {
+        "selection": 3,
+        "position": -0.2857113389791346
+      },
+      {
+        "selection": 2,
+        "position": -0.8571390590516929
+      },
+      {
+        "selection": 1,
+        "position": -1.428568323929522
+      },
+      {
+        "selection": 0,
+        "position": -1.9999959257061917
+      }
+    ]
+  },
+  {
+    "id": "xpdr4",
+    "states": [
+      {
+        "selection": 1,
+        "position": -1.4285714285714288
+      },
+      {
+        "selection": 2,
+        "position": -0.8571453676750782
+      },
+      {
+        "selection": 3,
+        "position": -0.2857152597535811
+      },
+      {
+        "selection": 4,
+        "position": 0.2857119705173091
+      },
+      {
+        "selection": 5,
+        "position": 0.8571394355792827
+      },
+      {
+        "selection": 6,
+        "position": 1.4285713100075348
+      },
+      {
+        "selection": 7,
+        "position": 1.9999970159099045
+      },
+      {
+        "selection": 0,
+        "position": -1.9999829558902673
+      },
+      {
+        "selection": 7,
+        "position": 1.99997258740467
+      },
+      {
+        "selection": 6,
+        "position": 1.4285744558814448
+      },
+      {
+        "selection": 5,
+        "position": 0.8571464815785848
+      },
+      {
+        "selection": 4,
+        "position": 0.2857177134483914
+      },
+      {
+        "selection": 3,
+        "position": -0.2857113336703465
+      },
+      {
+        "selection": 2,
+        "position": -0.8571392845288046
+      },
+      {
+        "selection": 1,
+        "position": -1.4285680619847851
+      },
+      {
+        "selection": 0,
+        "position": -1.9999969562276436
+      }
+    ]
+  },
+  {
+    "id": "xpdrMode",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.000010866207438210888
+      },
+      {
+        "selection": 2,
+        "position": 1.9999884479645078
+      },
+      {
+        "selection": 2,
+        "position": 1.9999999999642062
+      },
+      {
+        "selection": 1,
+        "position": 0.000010538737337452438
+      },
+      {
+        "selection": 0,
+        "position": -1.9999881744714396
+      },
+      {
+        "selection": 0,
+        "position": -1.9999999999517415
+      }
+    ]
+  },
+  {
+    "id": "fuel1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "IDLE",
+        "position": -0.26996216916849775
+      },
+      {
+        "selection": 0,
+        "label": "CUTOFF",
+        "position": 0.26994823728025524
+      }
+    ]
+  },
+  {
+    "id": "fuel2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "IDLE",
+        "position": -0.269965556358157
+      },
+      {
+        "selection": 0,
+        "label": "CUTOFF",
+        "position": 0.26995287103507193
+      }
+    ]
+  },
+  {
+    "id": "throttle1",
+    "states": [
+      {
+        "selection": 5,
+        "position": 0.3780031779136517
+      },
+      {
+        "selection": 10,
+        "position": 0.33600380715920514
+      },
+      {
+        "selection": 15,
+        "position": 0.2940033470540926
+      },
+      {
+        "selection": 20,
+        "position": 0.25200293841268867
+      },
+      {
+        "selection": 25,
+        "position": 0.21000307303957244
+      },
+      {
+        "selection": 30,
+        "position": 0.16800407179042148
+      },
+      {
+        "selection": 35,
+        "position": 0.12600369165822273
+      },
+      {
+        "selection": 40,
+        "position": 0.08400262338369668
+      },
+      {
+        "selection": 45,
+        "position": 0.04200287326221916
+      },
+      {
+        "selection": 50,
+        "position": 0.0000030687218153654003
+      },
+      {
+        "selection": 55,
+        "position": -0.041996870537926556
+      },
+      {
+        "selection": 60,
+        "position": -0.08399721386154256
+      },
+      {
+        "selection": 65,
+        "position": -0.12599667635048659
+      },
+      {
+        "selection": 70,
+        "position": -0.16799675904296726
+      },
+      {
+        "selection": 75,
+        "position": -0.20999750555623314
+      },
+      {
+        "selection": 80,
+        "position": -0.2519963699011381
+      },
+      {
+        "selection": 85,
+        "position": -0.2939966294928752
+      },
+      {
+        "selection": 90,
+        "position": -0.3359971387268277
+      },
+      {
+        "selection": 95,
+        "position": -0.37799729835627066
+      },
+      {
+        "selection": 100,
+        "position": -0.4199979060317983
+      },
+      {
+        "selection": 100,
+        "position": -0.4199999998983463
+      },
+      {
+        "selection": 95,
+        "position": -0.37800288125192444
+      },
+      {
+        "selection": 90,
+        "position": -0.3360033705006008
+      },
+      {
+        "selection": 85,
+        "position": -0.29400310329403245
+      },
+      {
+        "selection": 80,
+        "position": -0.2520038499742401
+      },
+      {
+        "selection": 75,
+        "position": -0.21000306445513295
+      },
+      {
+        "selection": 70,
+        "position": -0.16800240189525825
+      },
+      {
+        "selection": 65,
+        "position": -0.12600312069789654
+      },
+      {
+        "selection": 60,
+        "position": -0.08400108443488885
+      },
+      {
+        "selection": 55,
+        "position": -0.04200214433788216
+      },
+      {
+        "selection": 50,
+        "position": -0.000003495406538136628
+      },
+      {
+        "selection": 45,
+        "position": 0.04199630318205629
+      },
+      {
+        "selection": 40,
+        "position": 0.08399701180404207
+      },
+      {
+        "selection": 35,
+        "position": 0.12599628243258906
+      },
+      {
+        "selection": 30,
+        "position": 0.16799648972606981
+      },
+      {
+        "selection": 25,
+        "position": 0.20999596240707344
+      },
+      {
+        "selection": 20,
+        "position": 0.2519966809904893
+      },
+      {
+        "selection": 15,
+        "position": 0.2939965240821092
+      },
+      {
+        "selection": 10,
+        "position": 0.33599655309889515
+      },
+      {
+        "selection": 5,
+        "position": 0.3779964700982569
+      },
+      {
+        "selection": 0,
+        "position": 0.41999663417567384
+      },
+      {
+        "selection": 0,
+        "position": 0.4199999998411146
+      }
+    ]
+  },
+  {
+    "id": "throttle2",
+    "states": [
+      {
+        "selection": 5,
+        "position": 0.3780038606088213
+      },
+      {
+        "selection": 10,
+        "position": 0.3360034955011068
+      },
+      {
+        "selection": 15,
+        "position": 0.29400344207760726
+      },
+      {
+        "selection": 20,
+        "position": 0.25200350528712673
+      },
+      {
+        "selection": 25,
+        "position": 0.21000259416356423
+      },
+      {
+        "selection": 30,
+        "position": 0.16800351015863152
+      },
+      {
+        "selection": 35,
+        "position": 0.12600285328656996
+      },
+      {
+        "selection": 40,
+        "position": 0.08400420492585771
+      },
+      {
+        "selection": 45,
+        "position": 0.04200236190983394
+      },
+      {
+        "selection": 50,
+        "position": 0.0000033004487486375892
+      },
+      {
+        "selection": 55,
+        "position": -0.041996251018186964
+      },
+      {
+        "selection": 60,
+        "position": -0.08399675901560134
+      },
+      {
+        "selection": 65,
+        "position": -0.12599612296078083
+      },
+      {
+        "selection": 70,
+        "position": -0.16799593385909378
+      },
+      {
+        "selection": 75,
+        "position": -0.20999674537147553
+      },
+      {
+        "selection": 80,
+        "position": -0.2519959792483966
+      },
+      {
+        "selection": 85,
+        "position": -0.2939961120392612
+      },
+      {
+        "selection": 90,
+        "position": -0.3359966716309598
+      },
+      {
+        "selection": 95,
+        "position": -0.3779971586794889
+      },
+      {
+        "selection": 100,
+        "position": -0.4199961714854145
+      },
+      {
+        "selection": 100,
+        "position": -0.4199999997431769
+      },
+      {
+        "selection": 95,
+        "position": -0.3780032002370784
+      },
+      {
+        "selection": 90,
+        "position": -0.33600172368678727
+      },
+      {
+        "selection": 85,
+        "position": -0.29400261965797975
+      },
+      {
+        "selection": 80,
+        "position": -0.2520029260504221
+      },
+      {
+        "selection": 75,
+        "position": -0.21000262703740782
+      },
+      {
+        "selection": 70,
+        "position": -0.16800384994742865
+      },
+      {
+        "selection": 65,
+        "position": -0.12600323191048635
+      },
+      {
+        "selection": 60,
+        "position": -0.08400231927079262
+      },
+      {
+        "selection": 55,
+        "position": -0.04200232251625596
+      },
+      {
+        "selection": 50,
+        "position": -0.0000033516553164007103
+      },
+      {
+        "selection": 45,
+        "position": 0.04199581263368981
+      },
+      {
+        "selection": 40,
+        "position": 0.08399709836246816
+      },
+      {
+        "selection": 35,
+        "position": 0.1259966247593271
+      },
+      {
+        "selection": 30,
+        "position": 0.16799649472017794
+      },
+      {
+        "selection": 25,
+        "position": 0.20999642032934557
+      },
+      {
+        "selection": 20,
+        "position": 0.2519970533237316
+      },
+      {
+        "selection": 15,
+        "position": 0.2939962563211063
+      },
+      {
+        "selection": 10,
+        "position": 0.3359964946366736
+      },
+      {
+        "selection": 5,
+        "position": 0.3779964651460852
+      },
+      {
+        "selection": 0,
+        "position": 0.4199962352135491
+      },
+      {
+        "selection": 0,
+        "position": 0.4199999997111228
+      }
+    ]
+  },
+  {
+    "id": "flaps",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.31500613196730404
+      },
+      {
+        "selection": 2,
+        "position": 0.21000813639255736
+      },
+      {
+        "selection": 5,
+        "position": 0.10500859307716867
+      },
+      {
+        "selection": 10,
+        "position": 0.000007522901578449871
+      },
+      {
+        "selection": 15,
+        "position": -0.104993969986379
+      },
+      {
+        "selection": 25,
+        "position": -0.20999147885633102
+      },
+      {
+        "selection": 30,
+        "position": -0.31499029364644915
+      },
+      {
+        "selection": 40,
+        "position": -0.4199932173917472
+      },
+      {
+        "selection": 40,
+        "position": -0.41999999967757445
+      },
+      {
+        "selection": 30,
+        "position": -0.31500844957063495
+      },
+      {
+        "selection": 25,
+        "position": -0.21000855708593427
+      },
+      {
+        "selection": 15,
+        "position": -0.10500736662304083
+      },
+      {
+        "selection": 10,
+        "position": -0.000007791004334090162
+      },
+      {
+        "selection": 5,
+        "position": 0.10498880400402916
+      },
+      {
+        "selection": 2,
+        "position": 0.2099942341241201
+      },
+      {
+        "selection": 1,
+        "position": 0.31499237116606416
+      },
+      {
+        "selection": 0,
+        "position": 0.4199915145418399
+      },
+      {
+        "selection": 0,
+        "position": 0.4199999996164521
+      }
+    ]
+  },
+  {
+    "id": "speedBrake",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.000021383294594609573
+      },
+      {
+        "selection": 2,
+        "position": -0.4199706574939976
+      },
+      {
+        "selection": 2,
+        "position": -0.4199999986811074
+      },
+      {
+        "selection": 1,
+        "position": -0.00002428867005998272
+      },
+      {
+        "selection": 0,
+        "position": 0.419977289282402
+      },
+      {
+        "selection": 0,
+        "position": 0.41999999916323144
+      }
+    ]
+  },
+  {
+    "id": "fireTest",
+    "states": [
+      {
+        "selection": 1,
+        "label": "HELD",
+        "position": 0
+      },
+      {
+        "selection": 0,
+        "label": "RELEASED",
+        "position": 0
+      }
+    ]
+  }
+]

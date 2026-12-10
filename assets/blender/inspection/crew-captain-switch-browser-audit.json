@@ -1,0 +1,2285 @@
+[
+  {
+    "id": "APU_GENERATOR",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27052602584523555,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 20,
+          "score": 0.0033544571602581326,
+          "mouseX": 1450,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051342934604594,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 20,
+          "score": 0.006144387443545309,
+          "mouseX": 1400,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "apuBleed",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051360955331505,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.002973370782606664,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051336869798187,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.0027889289865613443,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BATTERY",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705135697312175,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 35,
+          "score": 0.045875506543442135,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705133686979818,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 35,
+          "score": 0.056960732690949825,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beacon",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705130817925528,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0009515358514985065,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051356973121743,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0003045926633973455,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bleed1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051346961665795,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.0016416767624769177,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051356973121743,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.0011558183918886794,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bleed2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705131644223565,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.006643790473065743,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705138653138955,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.006853857100461621,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BUS_TRANSFER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.003299818113983624,
+        "crewAim": {
+          "yaw": -70,
+          "pitch": 20,
+          "score": 0.001018764025677013,
+          "mouseX": 1500,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": 0.0032999148018085372,
+        "crewAim": {
+          "yaw": -70,
+          "pitch": 20,
+          "score": 0.002291002799510868,
+          "mouseX": 1500,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emerExitLights",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705108100946265,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.00124362131003681,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "ARMED",
+        "position": 0.000006302356537569409,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.0001528227889483864,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.270519206797788,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.0005339747479498171,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engineIce1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705130402789158,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.061329038852197565,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705129568520463,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.05647101622574685,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engineIce2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705131438144631,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.06308571044010852,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051419184284964,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.05554099703015424,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "equipExhaust",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALTERNATE",
+        "position": 0.2705111948818328,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.020812223631377046,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "NORMAL",
+        "position": -0.2705130194722217,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.017839231815852938,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "equipSupply",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALTERNATE",
+        "position": 0.2705135097586221,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.01927040602977198,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "NORMAL",
+        "position": -0.27051131312166116,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.014615638407510154,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fastenBelts",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051285181478835,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 20,
+          "score": 0.004954380214614592,
+          "mouseX": 1550,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.000004886731213492868,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 15,
+          "score": 0.004914925689455031,
+          "mouseX": 1550,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051953716901844,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 20,
+          "score": 0.005887872097567213,
+          "mouseX": 1550,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flightControlA",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.0000063124483757384405,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 65,
+          "score": 0.4224510801347442,
+          "mouseX": 1599,
+          "mouseY": 107.41176470588238
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705177351538019,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 65,
+          "score": 0.4293076423514541,
+          "mouseX": 1599,
+          "mouseY": 107.41176470588238
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flightControlB",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.000008193356284433728,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 60,
+          "score": 0.40942180586403076,
+          "mouseX": 1599,
+          "mouseY": 134.26470588235293
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051772186492196,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 60,
+          "score": 0.41792145209007675,
+          "mouseX": 1599,
+          "mouseY": 134.26470588235293
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fmcSource",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.27051982180621215,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 40,
+          "score": 0.013347673006167547,
+          "mouseX": 1599,
+          "mouseY": 241.6764705882353
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.27051630739690524,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 40,
+          "score": 0.01488849473338906,
+          "mouseX": 1599,
+          "mouseY": 241.6764705882353
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.000005743814960610327,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 40,
+          "score": 0.012057944508306892,
+          "mouseX": 1599,
+          "mouseY": 241.6764705882353
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GROUND_POWER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705119129497402,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 25,
+          "score": 0.003714298288979405,
+          "mouseX": 1550,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705113836128356,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 25,
+          "score": 0.0012885857432994908,
+          "mouseX": 1550,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hydElec1",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705131438144631,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.013451152615840845,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705119355254418,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.01744656399852861,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hydElec2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051342934604594,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.017481443829064483,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705139622755053,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.01450489456404744,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hydEng1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051346961667005,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.019118016939756195,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705132669687183,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.01431552435902855,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hydEng2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051338894636145,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.018892752116367546,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051342934604594,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 20,
+          "score": 0.016516647296148594,
+          "mouseX": 1599,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ignitionSelector",
+    "states": [
+      {
+        "selection": 2,
+        "position": 0.0032999231209792923,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.003210919031776123,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.0032998467331978865,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.003010757195633864,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "position": -7.724892701205244e-8,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.003455802399616881,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irsSource",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.2705197417782937,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 40,
+          "score": 0.04843497427733507,
+          "mouseX": 1599,
+          "mouseY": 241.6764705882353
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.27051207022378393,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 40,
+          "score": 0.04619586291863361,
+          "mouseX": 1599,
+          "mouseY": 241.6764705882353
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.0000063225563797952755,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 45,
+          "score": 0.04867847518163623,
+          "mouseX": 1599,
+          "mouseY": 214.8235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "isolation",
+    "states": [
+      {
+        "selection": 2,
+        "label": "OPEN",
+        "position": 0.27052038141389695,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.013335102093993653,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "CLOSE",
+        "position": -0.27051289393055905,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.011842245560631695,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.000006332680569608712,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.014913707630601316,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logoLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705133686979818,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0008959627519942135,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.2705256645312834,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0006818051001064231,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noSmoking",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.270510785716795,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 20,
+          "score": 0.001132711066706838,
+          "mouseX": 1550,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.000006373339693243467,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 20,
+          "score": 0.0024570668423381857,
+          "mouseX": 1550,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705194744985339,
+        "crewAim": {
+          "yaw": -75,
+          "pitch": 20,
+          "score": 0.0017522743576930504,
+          "mouseX": 1550,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pack1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.000006342820965047871,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.022368691765307074,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "HIGH",
+        "position": 0.27051941122352197,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.020003352458395143,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051370855283546,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.017863899904360228,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pack2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.0000060166078318366986,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.01847098640308777,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "HIGH",
+        "position": 0.2705197317025835,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.01699256572892966,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705118676898021,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 15,
+          "score": 0.015525935560015523,
+          "mouseX": 1599,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "positionLightMode",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705197518378895,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0002640238549294274,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "position": -0.27051386531390703,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.00013159677640862385,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.000007419588644148809,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0005595265837368942,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probeHeat",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.270510736843933,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.160173795626556,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705111234825578,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.15052212555016678,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "runwayTurnoffLeft",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705131438144631,
+        "crewAim": {
+          "yaw": -45,
+          "pitch": 10,
+          "score": 0.0012896823115345745,
+          "mouseX": 1250,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051342934605793,
+        "crewAim": {
+          "yaw": -45,
+          "pitch": 10,
+          "score": 0.001738761389933518,
+          "mouseX": 1250,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "runwayTurnoffRight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.27051340916235755,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.0011438112663559197,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051340916235755,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.003208058219116701,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "STANDBY_POWER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "BAT",
+        "position": -0.2705134091623576,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.007666191726640435,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "OFF",
+        "position": -0.000006302356537568805,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.005828499996345324,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.27051972161074533,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.006822547860540849,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "start1",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.6499848329146638,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 10,
+          "score": 0.006004018400772742,
+          "mouseX": 1350,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "position": 0.6499697143252052,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 5,
+          "score": 0.005928851711801912,
+          "mouseX": 1350,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 3,
+        "position": 1.0499906813308235,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 10,
+          "score": 0.005967460126525364,
+          "mouseX": 1350,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": 0.000024461506588315752,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 5,
+          "score": 0.00573538112855757,
+          "mouseX": 1350,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "start2",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.649981739730358,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.0027056903606607783,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "position": 0.6499654684008431,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.0026342071828443065,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 3,
+        "position": 1.049988923565578,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.002546359969387143,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": 0.000025541401457307717,
+        "crewAim": {
+          "yaw": -60,
+          "pitch": 5,
+          "score": 0.0023646337897161506,
+          "mouseX": 1400,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "taxiMode",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.000006445122328980312,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.00205853379484065,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "position": 0.27051972161074533,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.0027849340957852658,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051328737973457,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.003504898174725156,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trimAir",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051342934604594,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.12456208371310575,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705133484171789,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.11834547662927879,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vhfNav",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.27051780128018627,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 50,
+          "score": 0.04232734734904732,
+          "mouseX": 1599,
+          "mouseY": 187.97058823529412
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.2705095421352654,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 50,
+          "score": 0.04209987748158134,
+          "mouseX": 1599,
+          "mouseY": 187.97058823529412
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.0000063124483757373995,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 50,
+          "score": 0.043414295266786515,
+          "mouseX": 1599,
+          "mouseY": 187.97058823529412
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wheelWellLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.27051330775811944,
+        "crewAim": {
+          "yaw": -70,
+          "pitch": 5,
+          "score": 0.0012519536868060188,
+          "mouseX": 1500,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051342934604594,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0017270200904743538,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windowHeat1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051635397300444,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.21058032326275244,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705134091623696,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.1976447574545486,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "windowHeat2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051346961667,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.19379526461706637,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051342934604594,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 30,
+          "score": 0.18375068168311148,
+          "mouseX": 1599,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wingIce",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051342934605793,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.06073181846634934,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051334841717883,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 25,
+          "score": 0.054050642845843176,
+          "mouseX": 1599,
+          "mouseY": 322.235294117647
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wingLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705135097586101,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0016635942131658441,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "position": -0.27051324652503034,
+        "crewAim": {
+          "yaw": -65,
+          "pitch": 5,
+          "score": 0.0008759397927220547,
+          "mouseX": 1450,
+          "mouseY": 429.6470588235294
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yawDamper",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705134091623696,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 55,
+          "score": 0.10535961672400387,
+          "mouseX": 1599,
+          "mouseY": 161.1176470588235
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705097518866214,
+        "crewAim": {
+          "yaw": -80,
+          "pitch": 55,
+          "score": 0.09265996809094079,
+          "mouseX": 1599,
+          "mouseY": 161.1176470588235
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CENTER_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051340916236966,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 20,
+          "score": 0.0010813604510845674,
+          "mouseX": 1300,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051342934604594,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 20,
+          "score": 0.0011829723156832237,
+          "mouseX": 1300,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CENTER_FWD",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051342934604594,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 20,
+          "score": 0.0008309300083394592,
+          "mouseX": 1300,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705133686979818,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 20,
+          "score": 0.0007759916549222399,
+          "mouseX": 1300,
+          "mouseY": 349.0882352941176
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "LEFT_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.270513348417191,
+        "crewAim": {
+          "yaw": -40,
+          "pitch": 15,
+          "score": 0.002159519096960403,
+          "mouseX": 1200,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705135097586221,
+        "crewAim": {
+          "yaw": -40,
+          "pitch": 15,
+          "score": 0.0008279624938267437,
+          "mouseX": 1200,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "LEFT_FWD",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705133077581073,
+        "crewAim": {
+          "yaw": -40,
+          "pitch": 15,
+          "score": 0.0010261339807503204,
+          "mouseX": 1200,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051308179255285,
+        "crewAim": {
+          "yaw": -40,
+          "pitch": 15,
+          "score": 0.002050660643642994,
+          "mouseX": 1200,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RIGHT_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705135297814732,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 15,
+          "score": 0.0013014542281364933,
+          "mouseX": 1300,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051306105233364,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 15,
+          "score": 0.003284048990521157,
+          "mouseX": 1300,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RIGHT_FWD",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051342934605793,
+        "crewAim": {
+          "yaw": -45,
+          "pitch": 15,
+          "score": 0.0016780177598865618,
+          "mouseX": 1250,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705132260485941,
+        "crewAim": {
+          "yaw": -45,
+          "pitch": 15,
+          "score": 0.0019084205333449499,
+          "mouseX": 1250,
+          "mouseY": 375.94117647058823
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "APU_START",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705197317025895,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 10,
+          "score": 0.005460602289313699,
+          "mouseX": 1350,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.000006414259869732634,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 10,
+          "score": 0.003897316907910257,
+          "mouseX": 1350,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "START",
+        "position": 0.2705197719088656,
+        "crewAim": {
+          "yaw": -55,
+          "pitch": 10,
+          "score": 0.005460573445652957,
+          "mouseX": 1350,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705133077581072,
+        "crewAim": {
+          "yaw": -50,
+          "pitch": 10,
+          "score": 0.005972759413721336,
+          "mouseX": 1300,
+          "mouseY": 402.7941176470588
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  }
+]

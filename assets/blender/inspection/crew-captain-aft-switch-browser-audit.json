@@ -1,0 +1,148 @@
+[
+  {
+    "id": "irsLeft",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALIGN",
+        "position": -0.7853981633968776,
+        "crewAim": {
+          "yaw": -150,
+          "pitch": 35,
+          "score": 0.0032505160661225932,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "NAV",
+        "position": -1.570789563257193,
+        "crewAim": {
+          "yaw": -150,
+          "pitch": 35,
+          "score": 0.0026059133423568,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 3,
+        "label": "ATT",
+        "position": -2.3561820870967938,
+        "crewAim": {
+          "yaw": -150,
+          "pitch": 35,
+          "score": 0.0020213381787530273,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.00007181966840390499,
+        "crewAim": {
+          "yaw": -150,
+          "pitch": 35,
+          "score": 0.0017546777494658282,
+          "mouseX": 1599,
+          "mouseY": 268.5294117647059
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "irsRight",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALIGN",
+        "position": -0.7853797781957946,
+        "crewAim": {
+          "yaw": -145,
+          "pitch": 30,
+          "score": 0.0021067367880063734,
+          "mouseX": 1573.3333333333335,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 2,
+        "label": "NAV",
+        "position": -1.5707780296307552,
+        "crewAim": {
+          "yaw": -145,
+          "pitch": 30,
+          "score": 0.0022678540858171855,
+          "mouseX": 1573.3333333333335,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 3,
+        "label": "ATT",
+        "position": -2.356175293344652,
+        "crewAim": {
+          "yaw": -145,
+          "pitch": 30,
+          "score": 0.00273312020682608,
+          "mouseX": 1573.3333333333335,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.00005506742653370956,
+        "crewAim": {
+          "yaw": -140,
+          "pitch": 30,
+          "score": 0.0030667350330652807,
+          "mouseX": 1546.6666666666667,
+          "mouseY": 295.3823529411764
+        },
+        "cameraPosition": [
+          0.51,
+          1.2,
+          -0.6
+        ]
+      }
+    ]
+  }
+]

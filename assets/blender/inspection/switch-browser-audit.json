@@ -1,0 +1,833 @@
+[
+  {
+    "id": "APU_GENERATOR",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705260318543447
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705237332271287
+      }
+    ]
+  },
+  {
+    "id": "apuBleed",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705145831308594
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705135898355846
+      }
+    ]
+  },
+  {
+    "id": "BATTERY",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051490821392987
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705152759800597
+      }
+    ]
+  },
+  {
+    "id": "beacon",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.27051229186727305
+      },
+      {
+        "selection": 0,
+        "position": -0.27051394309347265
+      }
+    ]
+  },
+  {
+    "id": "bleed1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705104402996968
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051163946284895
+      }
+    ]
+  },
+  {
+    "id": "bleed2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705102141250101
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705153788315378
+      }
+    ]
+  },
+  {
+    "id": "BUS_TRANSFER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.003299849165952856
+      },
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": 0.0032998051641608545
+      }
+    ]
+  },
+  {
+    "id": "emerExitLights",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051226986216803
+      },
+      {
+        "selection": 2,
+        "label": "ARMED",
+        "position": 0.000007174067128574862
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052020678030775
+      }
+    ]
+  },
+  {
+    "id": "engineIce1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051537861659297
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705131645827483
+      }
+    ]
+  },
+  {
+    "id": "engineIce2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705136690480378
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051297805722424
+      }
+    ]
+  },
+  {
+    "id": "equipExhaust",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALTERNATE",
+        "position": 0.2705177587953418
+      },
+      {
+        "selection": 0,
+        "label": "NORMAL",
+        "position": -0.2705147830065062
+      }
+    ]
+  },
+  {
+    "id": "equipSupply",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ALTERNATE",
+        "position": 0.27051608706111807
+      },
+      {
+        "selection": 0,
+        "label": "NORMAL",
+        "position": -0.2705184559898467
+      }
+    ]
+  },
+  {
+    "id": "fastenBelts",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705161978459454
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.000006870926032161866
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052076558965865
+      }
+    ]
+  },
+  {
+    "id": "flightControlA",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 2.429070587798208e-7
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705255011885664
+      }
+    ]
+  },
+  {
+    "id": "flightControlB",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": 0.0000044822431168616715
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705246153991073
+      }
+    ]
+  },
+  {
+    "id": "fmcSource",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.2705260330184363
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.2705156811164363
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.000002340826575070906
+      }
+    ]
+  },
+  {
+    "id": "GROUND_POWER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.270513348417191
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27052603405604403
+      }
+    ]
+  },
+  {
+    "id": "hydElec1",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052365460572136
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051504973623447
+      }
+    ]
+  },
+  {
+    "id": "hydElec2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705152240681361
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705219672233985
+      }
+    ]
+  },
+  {
+    "id": "hydEng1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705184921843258
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705175578744347
+      }
+    ]
+  },
+  {
+    "id": "hydEng2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705153273475195
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705153275593912
+      }
+    ]
+  },
+  {
+    "id": "ignitionSelector",
+    "states": [
+      {
+        "selection": 2,
+        "position": 0.0032999189526925835
+      },
+      {
+        "selection": 0,
+        "position": -0.0032998481985423087
+      },
+      {
+        "selection": 1,
+        "position": -4.644250385654747e-8
+      }
+    ]
+  },
+  {
+    "id": "irsSource",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.2705249497710488
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.2705162449504453
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.00000515156433905224
+      }
+    ]
+  },
+  {
+    "id": "isolation",
+    "states": [
+      {
+        "selection": 2,
+        "label": "OPEN",
+        "position": 0.27052268953767755
+      },
+      {
+        "selection": 0,
+        "label": "CLOSE",
+        "position": -0.27052507971565265
+      },
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.000005184742038839491
+      }
+    ]
+  },
+  {
+    "id": "logoLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705129777588402
+      },
+      {
+        "selection": 0,
+        "position": -0.2705164773191108
+      }
+    ]
+  },
+  {
+    "id": "noSmoking",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051449115602455
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.000005234686669381811
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052146483704437
+      }
+    ]
+  },
+  {
+    "id": "pack1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.000004150893520178819
+      },
+      {
+        "selection": 2,
+        "label": "HIGH",
+        "position": 0.2705174378094574
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705121593600259
+      }
+    ]
+  },
+  {
+    "id": "pack2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "AUTO",
+        "position": -0.000004397004954721465
+      },
+      {
+        "selection": 2,
+        "label": "HIGH",
+        "position": 0.27052282576339354
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705256692319798
+      }
+    ]
+  },
+  {
+    "id": "positionLightMode",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705258264039452
+      },
+      {
+        "selection": 2,
+        "position": -0.27052053998106096
+      },
+      {
+        "selection": 0,
+        "position": -0.000005939965398290073
+      }
+    ]
+  },
+  {
+    "id": "probeHeat",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705156976678913
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052232173705354
+      }
+    ]
+  },
+  {
+    "id": "runwayTurnoffLeft",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705258948153597
+      },
+      {
+        "selection": 0,
+        "position": -0.2705101125542412
+      }
+    ]
+  },
+  {
+    "id": "runwayTurnoffRight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.2705173796337163
+      },
+      {
+        "selection": 0,
+        "position": -0.27051664392957786
+      }
+    ]
+  },
+  {
+    "id": "STANDBY_POWER",
+    "states": [
+      {
+        "selection": 0,
+        "label": "BAT",
+        "position": -0.270516353973009
+      },
+      {
+        "selection": 1,
+        "label": "OFF",
+        "position": -0.0000067081525920856075
+      },
+      {
+        "selection": 2,
+        "label": "AUTO",
+        "position": 0.27051993994194373
+      }
+    ]
+  },
+  {
+    "id": "start1",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.6499760318074275
+      },
+      {
+        "selection": 2,
+        "position": 0.6499878920132023
+      },
+      {
+        "selection": 3,
+        "position": 1.0499999940714253
+      },
+      {
+        "selection": 0,
+        "position": 0.000011150682674219716
+      }
+    ]
+  },
+  {
+    "id": "start2",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.6499879540603833
+      },
+      {
+        "selection": 2,
+        "position": 0.6499867145598575
+      },
+      {
+        "selection": 3,
+        "position": 1.0499968555058357
+      },
+      {
+        "selection": 0,
+        "position": 0.000022616928887684383
+      }
+    ]
+  },
+  {
+    "id": "taxiMode",
+    "states": [
+      {
+        "selection": 1,
+        "position": -0.0000038563595520601
+      },
+      {
+        "selection": 2,
+        "position": 0.27051936860643305
+      },
+      {
+        "selection": 0,
+        "position": -0.2705204603626225
+      }
+    ]
+  },
+  {
+    "id": "trimAir",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051496149002396
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051525867506665
+      }
+    ]
+  },
+  {
+    "id": "vhfNav",
+    "states": [
+      {
+        "selection": 2,
+        "label": "BOTH ON 2",
+        "position": 0.2705181996644246
+      },
+      {
+        "selection": 0,
+        "label": "BOTH ON 1",
+        "position": -0.2705106632423101
+      },
+      {
+        "selection": 1,
+        "label": "NORMAL",
+        "position": -0.0000069819117231458585
+      }
+    ]
+  },
+  {
+    "id": "wheelWellLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.27051607113318327
+      },
+      {
+        "selection": 0,
+        "position": -0.2705142863542827
+      }
+    ]
+  },
+  {
+    "id": "windowHeat1",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051578002914173
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051487268509006
+      }
+    ]
+  },
+  {
+    "id": "windowHeat2",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051688115885897
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705112661890426
+      }
+    ]
+  },
+  {
+    "id": "wingIce",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705117995277755
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051815932094103
+      }
+    ]
+  },
+  {
+    "id": "wingLight",
+    "states": [
+      {
+        "selection": 1,
+        "position": 0.27051422967736627
+      },
+      {
+        "selection": 0,
+        "position": -0.2705146926197295
+      }
+    ]
+  },
+  {
+    "id": "yawDamper",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705150672780859
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705138850145832
+      }
+    ]
+  },
+  {
+    "id": "CENTER_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.270515861734121
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705120031891196
+      }
+    ]
+  },
+  {
+    "id": "CENTER_FWD",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051812134540354
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705151024225221
+      }
+    ]
+  },
+  {
+    "id": "LEFT_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705150848109097
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052022365247075
+      }
+    ]
+  },
+  {
+    "id": "LEFT_FWD",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705120254679357
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051591054024504
+      }
+    ]
+  },
+  {
+    "id": "RIGHT_AFT",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.27051430498417184
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.2705194723630372
+      }
+    ]
+  },
+  {
+    "id": "RIGHT_FWD",
+    "states": [
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": 0.2705120478637655
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051786416865176
+      }
+    ]
+  },
+  {
+    "id": "APU_START",
+    "states": [
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27052343246698707
+      },
+      {
+        "selection": 1,
+        "label": "ON",
+        "position": -0.00001065171684185385
+      },
+      {
+        "selection": 2,
+        "label": "START",
+        "position": 0.2705198811506148
+      },
+      {
+        "selection": 0,
+        "label": "OFF",
+        "position": -0.27051659870368405
+      }
+    ]
+  }
+]

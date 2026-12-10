@@ -10,6 +10,65 @@ import { playControlSound } from './controlSound';
 import { FLAP_DETENTS } from '@/simulation/AircraftState';
 
 const PATH = '/models/throttle-quadrant.glb';
+
+/** Authored deck profile (build_throttle_quadrant.py): height above the
+ * quadrant datum at Blender Y (forward positive). */
+const deckHeight = (y: number) => .018 - .040 * (y / .18) ** 2;
+
+type QuadrantLegend = { text: string; x: number; y: number; size: number; align?: CanvasTextAlign; color?: string };
+/** Printed legends in authored Blender coordinates (X = F/O side, Y = forward).
+ * Real NG quadrants carry bold white engraving; these are drawn to canvas so
+ * they read cleanly from the seats instead of thin 3D text. */
+export const QUADRANT_LEGENDS: QuadrantLegend[] = [
+  { text: 'SPEED BRAKE', x: -.112, y: .168, size: .0062 },
+  ...([['DOWN', .095], ['ARMED', .068], ['FLIGHT\nDETENT', .004], ['UP', -.092]] as const)
+    .map(([text, y]) => ({ text, x: -.128, y, size: .0052, align: 'right' as const })),
+  { text: 'FLAP', x: .112, y: .168, size: .0068 },
+  ...['UP', '1', '2', '5', '10', '15', '25', '30', '40']
+    .map((text, i) => ({ text, x: .128, y: .10 - i * .024, size: .0068, align: 'left' as const })),
+  ...[0, 5, 10, 15].map(v => ({ text: String(v), x: -.081, y: -.075 + v * .01, size: .005, align: 'right' as const })),
+  { text: 'STAB\nTRIM', x: -.075, y: .095, size: .0045 },
+  { text: 'IDLE', x: 0, y: -.112, size: .0068 },
+  { text: 'CUTOFF', x: 0, y: -.157, size: .0064 },
+  { text: 'ENG START LEVERS', x: 0, y: -.093, size: .0042 },
+  { text: 'STAB TRIM', x: .106, y: -.122, size: .0048 },
+  { text: 'MAIN\nELECT', x: .090, y: -.134, size: .0034 },
+  { text: 'AUTO\nPILOT', x: .122, y: -.134, size: .0034 },
+  { text: 'NORMAL', x: .106, y: -.143, size: .0030 },
+  { text: 'CUTOUT', x: .106, y: -.172, size: .0030 },
+  { text: 'HORN\nCUTOUT', x: -.128, y: .174, size: .0038 },
+];
+
+/** One legend as a flat decal lying on the curved deck. The model space here
+ * is glTF (x, z_up, -y) of the Blender authoring frame. */
+function deckLegend({ text, x, y, size, align = 'center', color = '#f2f2ec' }: QuadrantLegend) {
+  const lines = text.split('\n');
+  const px = 64, canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d')!;
+  ctx.font = `bold ${px}px Arial, Helvetica, sans-serif`;
+  const width = Math.max(...lines.map(l => ctx.measureText(l).width)) + 12;
+  canvas.width = Math.ceil(width); canvas.height = Math.ceil(px * 1.15 * lines.length + 8);
+  ctx.font = `bold ${px}px Arial, Helvetica, sans-serif`;
+  ctx.fillStyle = color; ctx.textBaseline = 'middle';
+  ctx.textAlign = align;
+  const ax = align === 'left' ? 6 : align === 'right' ? canvas.width - 6 : canvas.width / 2;
+  lines.forEach((line, i) => ctx.fillText(line, ax, 4 + px * 1.15 * (i + .5)));
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8;
+  const h = size * 1.15 * lines.length, w = h * canvas.width / canvas.height;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+    new THREE.MeshStandardMaterial({ map: texture, transparent: true, depthWrite: false, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 }));
+  mesh.name = `QUADRANT_LEGEND_${text.replace(/\W+/g, '_')}`;
+  // Anchor the decal edge for left/right aligned text.
+  const shift = align === 'left' ? w / 2 : align === 'right' ? -w / 2 : 0;
+  const slope = -.08 * y / .0324; // d(deckHeight)/dy
+  const up = new THREE.Vector3(0, slope, -1).normalize();      // text top points forward
+  const normal = new THREE.Vector3(0, 1, slope).normalize();
+  mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), up, normal));
+  mesh.position.set(x + shift, deckHeight(y) + .0036, -y);
+  mesh.raycast = () => {};
+  return mesh;
+}
 function control(object: THREE.Object3D): THREE.Object3D | undefined {
   for (let o: THREE.Object3D | null = object; o; o = o.parent) {
     if (typeof o.userData.controlId === 'string') return o;
@@ -19,13 +78,9 @@ function control(object: THREE.Object3D): THREE.Object3D | undefined {
 export function ThrottleQuadrant() {
   const { scene } = useGLTF(PATH);
   const model = useMemo(() => {
+    // Body colour is authored (Boeing blue-grey, matched to the ATA 737-800 photo).
     const clone = scene.clone(true);
-    // Real NG quadrants are dark grey; the black trim wheels keep their white stripes.
-    clone.traverse(o => {
-      if (!(o instanceof THREE.Mesh) || (o.material as THREE.Material).name !== 'Quadrant neutral grey paint') return;
-      o.material = (o.material as THREE.MeshStandardMaterial).clone();
-      (o.material as THREE.MeshStandardMaterial).color.set('#34383b');
-    });
+    for (const legend of QUADRANT_LEGENDS) clone.add(deckLegend(legend));
     return clone;
   }, [scene]);
   const controls = useMemo(() => {

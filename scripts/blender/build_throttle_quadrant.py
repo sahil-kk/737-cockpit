@@ -17,9 +17,10 @@ def mat(name, rgb, metal=0, rough=.65):
     p.inputs['Metallic'].default_value = metal; p.inputs['Roughness'].default_value = rough
     return m
 
-GREY = mat('Quadrant neutral grey paint', (.20,.21,.20))
+GREY = mat('Quadrant neutral grey paint', (.115,.135,.15))
 BLACK = mat('Quadrant black rubber', (.012,.014,.016))
-WHITE = mat('Quadrant ivory grips', (.78,.76,.68))
+WHITE = mat('Quadrant light grey grips', (.50,.52,.51), 0, .45)
+INK = mat('Quadrant black numerals', (.01,.01,.012))
 STEEL = mat('Quadrant satin metal', (.42,.44,.45), .85, .28)
 RED = mat('Quadrant red guard', (.45,.02,.02), 0, .5)
 
@@ -45,8 +46,8 @@ def cylinder(name, radius, depth, loc, material, parent=None, rotation=(0,0,0)):
 
 def thrust_grip(name, height, parent):
     # Reference grip has flared ends and a shallow waist, not a straight tube.
-    profile=[(-.025,.014),(-.023,.015),(-.018,.015),(-.013,.012),
-             (.013,.012),(.018,.015),(.023,.015),(.025,.014)]
+    profile=[(-.034,.014),(-.032,.0155),(-.025,.0155),(-.018,.0115),
+             (.018,.0115),(.025,.0155),(.032,.0155),(.034,.014)]
     vertices=[(x,math.cos(i*math.tau/48)*r,height+math.sin(i*math.tau/48)*r)
               for x,r in profile for i in range(48)]
     faces=[]
@@ -61,21 +62,23 @@ def thrust_grip(name, height, parent):
     for poly in mesh.polygons: poly.use_smooth=len(poly.vertices)==4
     return o
 
-def label(name, caption, loc, size=.009, parent=None):
+def label(name, caption, loc, size=.009, parent=None, material=None):
+    """3D text, used only for numerals on lever knobs. Deck legends are
+    printed at runtime (ThrottleQuadrant.tsx) so they stay crisp and flat."""
     c=bpy.data.curves.new(name,'FONT'); c.body=caption; c.size=size; c.align_x='CENTER'
     o=bpy.data.objects.new(name,c); bpy.context.collection.objects.link(o)
     o.location=loc if parent else (loc[0],loc[1],deck_height(loc[1])+.0015)
-    o.parent=parent; c.materials.append(WHITE); return o
+    o.parent=parent; c.materials.append(material or WHITE); return o
 
 assembly=root('NG_throttle_quadrant')
 assembly['dimensionStatus']='Photo-derived estimates; not Boeing production dimensions'
 box('Quadrant curved housing base',(.28,.36,.10),(0,0,-.06),GREY,.018)
 def deck_height(y):
     return .018 - .040*(y/.18)**2
-def deck_strip(name,left,right,material,offset=0):
+def deck_strip(name,left,right,material,offset=0,span=(-.18,.18)):
     vertices=[]
     for i in range(25):
-        y=-.18+i*.36/24
+        y=span[0]+i*(span[1]-span[0])/24
         vertices += [(left,y,deck_height(y)+offset),(right,y,deck_height(y)+offset)]
     faces=[(i*2,i*2+1,i*2+3,i*2+2) for i in range(24)]
     mesh=bpy.data.meshes.new(name); mesh.from_pydata(vertices,[],faces); mesh.update()
@@ -84,7 +87,8 @@ def deck_strip(name,left,right,material,offset=0):
     return o
 deck_strip('Quadrant arched top deck',-.14,.14,GREY)
 for x in (-.112,-.04,.04,.112):
-    deck_strip('Lever travel slot',x-.006,x+.006,BLACK,.001)
+    deck_strip('Lever travel slot',x-.006,x+.006,BLACK,.001,
+               (-.115 if abs(x)>.1 else -.10, .16))
 for id,x,grip in [('speedBrake',-.112,WHITE),('throttle1',-.04,WHITE),('throttle2',.04,WHITE),('flaps',.112,WHITE)]:
     p=root('CTRL_'+id,(x,0,-.045)); p['controlId']=id; p['controlType']='lever'
     p['minimum']=0; p['maximum']=100 if id.startswith('throttle') else 8 if id=='flaps' else 2
@@ -96,19 +100,19 @@ for id,x,grip in [('speedBrake',-.112,WHITE),('throttle1',-.04,WHITE),('throttle
         thrust_grip('GRIP_'+id,height,p)
         # TO/GA switch on the pilot-facing side just below the knob, and the
         # A/T disengage switch on the outboard end of the knob.
-        box('TOGA_'+id,(.016,.006,.010),(0,-.0125,height-.021),BLACK,.0015,p)
+        box('TOGA_'+id,(.011,.004,.007),(0,-.0115,height-.020),BLACK,.0012,p)
         outboard=-1 if id=='throttle1' else 1
         at=root('CTRL_atDisengage'+id[-1],(outboard*.0262,0,height)); at.parent=p
         at['controlId']='atDisengage'; at['controlType']='push'
         cylinder('AT_DISENGAGE_'+id,.0062,.004,(0,0,0),BLACK,at,(0,math.pi/2,0))
-        label('Thrust number '+id,id[-1],(0,-.008,height+.0155),.016,p)
-        reverse=root('CTRL_reverse'+id[-1],(0,-.018,.141)); reverse.parent=p
+        label('Thrust number '+id,id[-1],(0,-.008,height+.0157),.014,p,INK)
+        reverse=root('CTRL_reverse'+id[-1],(0,.012,height-.058)); reverse.parent=p
         reverse['controlId']='reverse'+id[-1]; reverse['controlType']='reverser'
         reverse['minimum']=0; reverse['maximum']=1
-        cylinder('Reverse paddle '+id,.0125,.023,(0,-.009,.039),WHITE,reverse,(0,math.pi/2,0))
-        box('Reverse support '+id,(.008,.012,.038),(0,0,.019),STEEL,.002,reverse)
+        box('Reverse support '+id,(.007,.010,.036),(0,.002,.018),STEEL,.002,reverse)
+        cylinder('Reverse paddle '+id,.0085,.030,(0,.009,.036),WHITE,reverse,(0,math.pi/2,0))
     else:
-        box('GRIP_'+id,(.025,.015,.045) if id=='speedBrake' else (.040,.030,.030),(0,0,height),grip,.005,p)
+        box('GRIP_'+id,(.024,.016,.040) if id=='speedBrake' else (.042,.016,.026),(0,0,height),grip,.006,p)
 for sign in (-1,1):
     x=sign*.159
     wheel=root('CTRL_trimWheel'+('Left' if sign<0 else 'Right'),(x,.016,-.025))
@@ -121,39 +125,33 @@ for sign in (-1,1):
         mark=box('Trim wheel white index',(.003,.032,.008),(sign*.016,math.sin(a)*.106,math.cos(a)*.106),WHITE,.001,wheel)
         mark.rotation_euler.x=-a
     cylinder('Trim crank '+str(sign),.009,.028,(sign*.019,-.068,.052),STEEL,wheel,rotation=(0,math.pi/2,0))
-for id,x in [('trimMainCutout',-.035),('trimAutopilotCutout',.035)]:
-    p=root('CTRL_'+id,(x,.145,.006)); p['controlId']=id; p['controlType']='toggle'
+TRIM_PANEL=(.106,-.152)
+box('Stab trim cutout panel',(.064,.050,.004),(TRIM_PANEL[0],TRIM_PANEL[1],deck_height(TRIM_PANEL[1])+.002),BLACK,.001)
+for id,x in [('trimMainCutout',TRIM_PANEL[0]-.016),('trimAutopilotCutout',TRIM_PANEL[0]+.016)]:
+    y=TRIM_PANEL[1]
+    p=root('CTRL_'+id,(x,y,deck_height(y)+.004)); p['controlId']=id; p['controlType']='toggle'
     p['minimum']=0; p['maximum']=1
-    cylinder('Trim cutout socket '+id,.009,.004,(x,.145,deck_height(.145)+.004),STEEL)
-    box('Trim cutout handle '+id,(.008,.008,.025),(0,0,.017),BLACK,.002,p)
-    label('Trim cutout label '+id,'MAIN ELECT' if x<0 else 'AUTO PILOT',(x,.172,0),.0055)
+    cylinder('Trim cutout socket '+id,.005,.003,(x,y,deck_height(y)+.005),STEEL)
+    box('Trim cutout handle '+id,(.005,.005,.018),(0,0,.010),STEEL,.0015,p)
     # Red guards either side hold each switch at NORMAL.
-    for dx in (-.0105,.0105):
-        box('Trim cutout guard '+id,(.003,.026,.020),(x+dx,.145,deck_height(.145)+.012),RED,.001)
-label('Trim cutout legend','STAB TRIM CUTOUT',(0,.115,0),.006)
+    for dx in (-.0075,.0075):
+        box('Trim cutout guard '+id,(.002,.020,.014),(x+dx,y,deck_height(y)+.010),RED,.0008)
 for value in range(16):
     y=-.075+value*.01
     box('Stabilizer trim scale tick '+str(value),(.006 if value%5==0 else .003,.001,.0008),
         (-.075,y,deck_height(y)+.002),WHITE,0)
-    if value%5==0: label('Stabilizer trim units '+str(value),str(value),(-.085,y,0),.006)
+
 indicator=box('STAB_TRIM_INDEX',(.006,.005,.003),(-.067,-.025,deck_height(-.025)+.005),WHITE,.001)
 indicator['trimIndicator']=True
-label('Speedbrake legend','SPEED BRAKE',(-.112,.135,.006),.009)
-for caption,y in [('DOWN',.095),('ARMED',.066),('FLIGHT\nDETENT',.002),('UP',-.095)]:
-    label('Speedbrake detent '+caption.replace('\n',' '),caption,(-.142,y,.008),.0065)
 cylinder('HORN_CUTOUT_BUTTON',.007,.006,(-.128,.158,deck_height(.158)+.004),BLACK)
-label('Horn cutout legend','HORN\nCUTOUT',(-.128,.176,.006),.0055)
-label('Flap legend','FLAP',(.112,.135,.006),.010)
-for i,caption in enumerate(['UP','1','2','5','10','15','25','30','40']):
-    label('Flap detent '+caption,caption,(.137,.10-i*.024,.008),.008)
+
 for id,x in [('fuel1',-.044),('fuel2',.044)]:
     p=root('CTRL_'+id,(x,-.14,.018)); p['controlId']=id; p['controlType']='toggle'
-    cylinder('Fuel switch socket '+id,.014,.008,(x,-.14,.005),STEEL)
-    box('Fuel switch stem '+id,(.008,.008,.041),(0,0,.020),STEEL,.001,p)
-    box('Fuel switch cap '+id,(.027,.012,.014),(0,0,.043),BLACK,.004,p)
-    label('Fuel ID '+id,id[-1],(x,-.17,.008),.009)
-label('Fuel idle legend','IDLE', (0,-.118,.008),.009)
-label('Fuel cutoff legend','CUTOFF',(0,-.173,.008),.009)
+    box('Fuel switch slot '+id,(.012,.040,.004),(x,-.14,deck_height(-.14)+.001),BLACK,.001)
+    box('Fuel switch stem '+id,(.008,.008,.041),(0,0,.020),WHITE,.001,p)
+    box('Fuel switch cap '+id,(.024,.014,.016),(0,0,.043),BLACK,.004,p)
+
+
 for x in (-.127,.127):
     for y in (-.166,.166):
         cylinder('Deck fastener',.003,.002,(x,y,deck_height(y)+.002),STEEL)

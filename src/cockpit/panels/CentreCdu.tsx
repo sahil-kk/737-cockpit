@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
+import { parseIrsPosition } from '@/simulation/systems/fmc';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { playControlSound } from './controlSound';
 import layout from './centre-console-layout.json';
@@ -34,7 +35,7 @@ function Cdu({ placement, source }: { placement: typeof layout.cdus[number]; sou
     canvas.height = 600;
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.flipY = true;
+    texture.flipY = false; // glTF UVs: canvas top maps to v=0
     const panel = source.clone(true);
     panel.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
@@ -123,6 +124,9 @@ function Cdu({ placement, source }: { placement: typeof layout.cdus[number]; sou
     if (key === 'DEL') { setScratchpad('DELETE'); return; }
     if (key === 'RTE' || (page === 'MENU' && key === 'L1')) { setPage('RTE'); return; }
     if (key === 'MENU') { setPage('MENU'); return; }
+    // INIT REF with a lat/lon in the scratchpad (e.g. N4727W12218) enters it as
+    // the IRS present position, as on the POS INIT page's SET IRS POS line.
+    if (key === 'INIT_REF' && parseIrsPosition(scratchpad)) { pressFmcKey('POS', scratchpad, side); setScratchpad(''); return; }
     if (key === 'INIT_REF' || key === 'CRZ') { setPage('PERF'); return; }
     if (key === 'L6') { setPage(page === 'RTE' ? 'PERF' : 'RTE'); return; }
     const action = key === 'EXEC' || (page === 'RTE' && key === 'R6') ? 'EXEC'

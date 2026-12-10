@@ -1037,7 +1037,7 @@ def strip_switch(identifier, u, v=.950, angles=(-TOGGLE_DETENT_ANGLE, TOGGLE_DET
     pivot['detentAngles'] = list(angles)
     pivot.rotation_euler.x = angles[0]
     if horizontal:
-        box('STRIP_SLOT_'+identifier, (.0062, .002, .022), (x, -.014, z), RIM, .003)
+        box('STRIP_SLOT_'+identifier, (.0062, .002, .016), (x, -.014, z), RIM, .003)
         grip = box('STRIP_GRIP_'+identifier, (.020, .007, .006), (0, -.012, 0), IVORY, .0026)
         grip.parent = pivot
     else:
@@ -1080,13 +1080,15 @@ for idx, u in enumerate((.361, .429)):
     box('STRIP_DIVIDER_'+str(idx), (.0005, .0004, .037),
         (xcoord(u), -.012, zcoord(.950)), WHITE, 0)
 
-strip_text('ENGINE_TITLE', 'ENGINE START', .562, .913, .0031)
+strip_text('ENGINE_TITLE', 'ENGINE START', .562, .907, .0031)
 for idx, u in enumerate((.465, .650), start=1):
     identifier = 'start'+str(idx)
     root = empty('CTRL_'+identifier, (xcoord(u), -.016, zcoord(.953)))
     root['controlId'], root['controlType'] = identifier, 'stripRotary'
     root['minimum'], root['maximum'], root['step'] = 0, 3, 1
-    root['detentAngles'] = [0, -.65, .65, 1.05]
+    # AUTO (0) straight up; GRD (1) to its legend at upper left; CONT (2) and
+    # FLT (3) to the right. Positive runtime rotation.z turns the pointer left.
+    root['detentAngles'] = [0, 1.08, -1.08, -1.6]
     cylinder('STRIP_START_BEZEL_'+identifier, .009, .002,
              (xcoord(u), -.014, zcoord(.953)), STEEL)
     dial = panel_prism('STRIP_START_DIAL_'+identifier, selector_outline(0, 0, .0084),
@@ -1098,7 +1100,7 @@ for idx, u in enumerate((.465, .650), start=1):
     index = box('STRIP_START_INDEX_'+identifier, (.00065, .0005, .008),
                 (0, -.0123, .004), RIM, .00015)
     index.parent = root
-    for label, du, v in [('GRD', -.030, .937), ('AUTO', 0, .925),
+    for label, du, v in [('GRD', -.027, .937), ('AUTO', 0, .925),
                          ('CONT', .030, .937), ('FLT', .036, .954)]:
         strip_text(identifier+'_'+label, label, u+du, v, .0021)
     strip_text(identifier+'_NUMBER', str(idx), u, .984, .0026)
@@ -1107,7 +1109,7 @@ ignition = strip_switch('ignitionSelector', .563, .943, (-.55, 0, .55), horizont
 ignition['controlType'] = 'stripHorizontal'
 ignition.rotation_euler.x = 0
 # The ignition selector uses a broad lateral grip instead of an upright toggle.
-strip_text('IGN_BOTH', 'BOTH', .563, .927)
+strip_text('IGN_BOTH', 'BOTH', .563, .921, .0024)
 strip_text('IGN_LEFT', 'IGN\nL', .546, .958, .0021)
 strip_text('IGN_RIGHT', 'IGN\nR', .581, .958, .0021)
 

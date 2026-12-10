@@ -10,9 +10,11 @@ Hundreds of working switches, lights and displays, backed by real aircraft-syste
 ![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-9-61dafb?logo=react&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-0.185-049ef4?logo=threedotjs)
 ![Blender](https://img.shields.io/badge/Models-Blender-e87d0d?logo=blender&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-372_passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-401_passing-2ea44f)
 
-<img src="assets/blender/inspection/front-captain-powered.png" alt="Captain's view of the powered main panel" width="900">
+### [▶ Try it live — 737-cockpit.vercel.app](https://737-cockpit.vercel.app)
+
+<img src="docs/images/cockpit-centre.jpg" alt="The flight deck at the gate: overhead panel, glareshield, main panel, yokes and pedestal" width="900">
 
 </div>
 
@@ -32,7 +34,10 @@ and every switch you click drives a simulated system.
 | 🚪 **Cabin** | Door sensors, flight-deck door lock with emergency access, cabin/ground calls, oxygen, recorders |
 | 🎓 **Instructor station** | Inject fires, faults, open doors and incoming calls, or set the aircraft's position |
 
-<img src="assets/blender/inspection/captain-overhead-after.png" alt="Overhead panel" width="900">
+<p align="center">
+  <img src="assets/blender/inspection/front-captain-powered.png" alt="Captain's view of the powered main panel" width="49%">
+  <img src="assets/blender/inspection/captain-overhead-after.png" alt="Overhead panel" width="49%">
+</p>
 
 ## Quick start
 

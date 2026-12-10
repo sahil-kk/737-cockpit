@@ -24,6 +24,8 @@ const replacedOverhead = new Set([
   'hydraulics', 'bleed', 'air-conditioning', 'pressurization', 'anti-ice',
   'window-heat', 'flight-controls', 'exterior-lights', 'engine-start',
   'oxygen', 'irs', 'panel-lighting',
+  // The aft pedestal modules are rebuilt in PedestalCabinPanels.
+  'vhf-radio', 'nav-radio', 'audio', 'transponder', 'trim',
 ]);
 
 interface PanelDefinition {

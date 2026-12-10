@@ -154,7 +154,7 @@ try {
   await run('battery-only CDU rejects input','aircraft.toggleBattery();aircraft.pressFmcKey("ORIGIN","KJFK");',s=>s.electrical.batteryOn&&s.fmc.origin==='');
   await run('ground power + canonical audio/transponder indications',`
     aircraft.toggleGroundPower();aircraft.setRadioTransmit(true);aircraft.setSpeaker(true);aircraft.setXpdrMode(2);
-    aircraft.pressFmcKey('ORIGIN','KJFK');`,s=>s.fmc.origin==='KJFK'&&s.lamps.radioTransmit>0&&s.lamps.speaker>0&&s.lamps.transponder>0&&s.text.includes('CODE 1200 MODE ALT'));
+    aircraft.pressFmcKey('ORIGIN','KJFK');`,s=>s.fmc.origin==='KJFK'&&s.lamps.radioTransmit>0&&s.lamps.speaker>0&&s.lamps.transponder>0&&s.text.includes('1200')&&s.transponder.mode===2);
   for (const side of ['Left', 'Right']) {
     const id = `irs${side}`;
     for (const expected of [1, 2, 3, 0]) {
@@ -312,7 +312,7 @@ try {
   await run('APU fire stops generation and inhibits restart',`aircraft.setOverhead('fireOverride',1);aircraft.setOverhead('fireApu',1);aircraft.setApuSwitch(true);advance(61);aircraft.toggleApuGenerator();`,s=>s.electrical.apuPhase==='off'&&!s.electrical.apuGeneratorOn);
   await soundCheck('stopped engines and APU decay to silence',s=>s.rms<1e-6,5500);
   await run('full power loss extinguishes audio/transponder indications',`aircraft.toggleBattery();advance(1);`,s=>!s.electrical.busPowered&&s.lamps.radioTransmit===0&&s.lamps.speaker===0&&s.lamps.transponder===0);
-  await run('ground restoration relights retained selections',`aircraft.toggleGroundPower();`,s=>s.lamps.radioTransmit>0&&s.lamps.speaker>0&&s.lamps.transponder>0&&s.text.includes('CODE 1200 MODE ALT'));
+  await run('ground restoration relights retained selections',`aircraft.toggleGroundPower();`,s=>s.lamps.radioTransmit>0&&s.lamps.speaker>0&&s.lamps.transponder>0&&s.text.includes('1200')&&s.transponder.mode===2);
   await run('fire reset does not auto-restart APU',`aircraft.setOverhead('fireApu',0);aircraft.setOverhead('fireOverride',0);advance(61);`,s=>s.electrical.apuPhase==='off');
   await run('deliberate restart after fire reset',`aircraft.toggleBattery();aircraft.setApuSwitch(true);advance(61);`,s=>s.electrical.apuPhase==='running');
   const emergencyPointer = async (name, wheel) => {
@@ -411,6 +411,14 @@ try {
   await evaluate(`${access}aircraft.incomingCall('cabin');`);
   await clickAt(`o=>o.name==='CTRL_call_cabin'`);
   await physical('cabin CALL light acknowledged by click',s=>!s.communications.cabinCallPending);
+  // Rebuilt aft-pedestal modules: COMM 1 frequency knob and quadrant parking brake.
+  const standby0=(await snapshot()).overhead.controls.comStandby;
+  await clickAt(`o=>o.name==='CTRL_comStandby_INNER'`);
+  await physical('VHF COMM 1 inner knob steps the standby frequency 25 kHz',s=>s.overhead.controls.comStandby===standby0+25);
+  const brake0=(await snapshot()).overhead.controls.parkingBrake;
+  await clickAt(`o=>o.name==='CTRL_parkingBrake'`);
+  await physical('parking brake lever toggles',s=>s.overhead.controls.parkingBrake===(brake0?0:1));
+  await clickAt(`o=>o.name==='CTRL_parkingBrake'`);
   // Captain's split trim switches: hold both = nose up; release returns to neutral.
   await evaluate(`${access}for(const id of ['trimMainCutout','trimAutopilotCutout'])aircraft.setOverhead(id,0);`);
   const trim0=(await snapshot()).overhead.controls.stabilizerTrim;

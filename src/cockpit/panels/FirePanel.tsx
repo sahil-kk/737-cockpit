@@ -108,7 +108,7 @@ export function FirePanel() {
     return () => {window.removeEventListener('pointerup', release);window.removeEventListener('pointercancel', release);window.removeEventListener('blur', release);};
   }, []);
   return <group name="FIRE_PANEL" position={place.position as [number,number,number]} rotation={[-Math.PI/2,0,Math.PI]}>
-    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#454c52" roughness={.75} metalness={.08} /></mesh>
+    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#7c8286" roughness={.75} metalness={.08} /></mesh>
     <Handle target="engine1" x={-.078}/><Handle target="apu" x={0}/><Handle target="engine2" x={.078}/>
     <Legend text="ENG 1 OVERHEAT" position={[-.078,.029,.005]} width={.05} warning="OVHT_1" lit={detection.engineOverheat[0]}/>
     <Legend text="APU" position={[0,.029,.005]} width={.035}/>
@@ -122,10 +122,10 @@ export function FirePanel() {
           <meshStandardMaterial color={detection.squibTest[i] ? '#3ddc5c' : '#0d1f12'} emissive={detection.squibTest[i] ? '#3ddc5c' : '#000000'} emissiveIntensity={1}/></mesh>
       </group>;
     })}
-    <DetectorSelector id="ovhtDet1" x={-.118}/>
-    <DetectorSelector id="ovhtDet2" x={.118}/>
-    <Legend text="FAULT" position={[-.119,-.026,.006]} width={.020} warning="FIRE_FAULT" lit={detection.fault}/>
-    <Legend text="APU DET INOP" position={[.119,-.026,.006]} width={.020} warning="APU_DET" lit={detection.apuDetInop}/>
+    <DetectorSelector id="ovhtDet1" x={-.175}/>
+    <DetectorSelector id="ovhtDet2" x={.175}/>
+    <Legend text="FAULT" position={[-.175,-.026,.006]} width={.026} warning="FIRE_FAULT" lit={detection.fault}/>
+    <Legend text="APU DET INOP" position={[.175,-.026,.006]} width={.03} warning="APU_DET" lit={detection.apuDetInop}/>
     <Momentary id="fireTest" value={1} position={[-.039,.013,0]} label="OVHT/FIRE"/>
     <Momentary id="fireTest" value={2} position={[-.039,-.008,0]} label="FAULT/INOP"/>
     <Momentary id="fireBellCutout" position={[.039,.013,0]} label="BELL CUTOUT" color="#4b1210"/>

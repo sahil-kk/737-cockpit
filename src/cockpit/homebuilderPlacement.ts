@@ -11,7 +11,8 @@ export const FRONT_POSITION: [number, number, number] = [
 export const FLIGHT_CONTROL_SCALE: [number, number, number] = [dimensions.controlColumnSpacing / .36, 2.2, 2.2];
 export const FLIGHT_CONTROL_POSITION: [number, number, number] = [0, .81 - 1.048 * 2.2, -.22 - .673 * 2.2];
 export const PEDESTAL_PLACEMENTS: Record<string, { position: number[]; size: number[] }> = {
-  fire: { position: [0, .386, -.555], size: [.265, .075] },
+  // Full-width engine/APU fire panel: first row of the aft pedestal.
+  fire: { position: [0, .388, -.556], size: [.446, .076] },
   'vhf-radio': { position: [.15, .408, -.705], size: [.147, .065] },
   'nav-radio': { position: [-.15, .408, -.705], size: [.147, .065] },
   audio: { position: [.15, .419, -.86], size: [.147, .065] },

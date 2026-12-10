@@ -17,10 +17,10 @@ export function Cockpit() {
   return (
     <group>
       <CockpitEnvironment />
-      <ambientLight intensity={0.4} />
-      <hemisphereLight args={["#b9c8d4", "#2a2622", 0.45]} />
-      {/* Daylight through the windshield: warm key from forward and above. */}
-      <directionalLight position={[0.6, 2.2, 1.8]} intensity={1.7} color="#fff4e2" />
+      {/* Sky fill is soft and cool; contrast comes from the sun and shadows. */}
+      <ambientLight intensity={0.28} />
+      <hemisphereLight args={["#bccbd8", "#3a352e", 0.5]} />
+      {/* The daylight key (sun) and its shadows live in CockpitGraphics. */}
       {/* Neutral bounced daylight on crew-facing instrument surfaces. The
           exterior-facing key alone left the MIP black despite grey paint. */}
       <directionalLight position={[0, 1.4, -1.2]} intensity={0.85} color="#fffaf2" />

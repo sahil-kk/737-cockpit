@@ -50,6 +50,7 @@ Open <http://localhost:3000>, press **Play** and pick a seat.
 | Wheel | Zoom |
 | W S · A D · Q E | Pitch · roll · rudder |
 | PgUp / PgDn | Stabilizer trim |
+| **GRAPHICS** button (top right) | HIGH: sun shadows, ambient occlusion, glow · LOW: faster, for slower machines |
 
 ### Cold-and-dark to engines running
 

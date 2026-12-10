@@ -44,6 +44,7 @@ export function ThrottleQuadrant() {
     }
     for (const o of controls) {
       const id = o.userData.controlId as string;
+      if (o.userData.controlType === 'push') continue;
       const selection = controlValue(state, id);
       if (o.userData.controlType === 'trimWheel') {
         // Both wheels are mechanically linked to the same stabilizer-trim state.
@@ -52,7 +53,12 @@ export function ThrottleQuadrant() {
         continue;
       }
       const value = id === 'flaps' ? FLAP_DETENTS.indexOf(selection as typeof FLAP_DETENTS[number]) : selection;
-      const target = o.userData.controlType === 'reverser' ? -value * .75
+      // +X rotation tips a lever aft (toward the crew). Thrust levers: idle aft,
+      // full thrust forward. Flap and speed-brake levers run the other way:
+      // flaps UP / speed brake DOWN forward; ARMED just aft of DOWN; UP full aft.
+      const target = id === 'speedBrake' ? [-.42, -.30, .42][value] ?? -.42
+        : id === 'flaps' ? -.42 + .84 * value / o.userData.maximum
+        : o.userData.controlType === 'reverser' ? -value * .75
         : id.startsWith('fuel') || id.startsWith('trim') ? (value ? -.27 : .27)
         : .42 - .84 * value / o.userData.maximum;
       // Three.js scene nodes are animated imperatively, not React state.

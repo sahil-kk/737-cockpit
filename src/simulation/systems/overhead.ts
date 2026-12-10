@@ -2,6 +2,7 @@ import type { AircraftState } from '../AircraftState';
 import { aircraftElectricalState, electricalPower } from './electrical';
 import { engineFeedTank } from './fuel';
 import { radioRanges } from './radios';
+import { transponderReplying } from './transponder';
 
 export const OVERHEAD_DEFAULTS = {
   hydEng1: 0, hydEng2: 0, hydElec1: 0, hydElec2: 0,
@@ -22,7 +23,7 @@ export const OVERHEAD_DEFAULTS = {
   baroLeft: 1013, baroRight: 1013, baroStandby: 1013, rangeLeft: 40, rangeRight: 40,
   comActive: 118000, comStandby: 121500, navActive: 11000, navStandby: 11390,
   radioTransmit: 0, speaker: 0,
-  xpdr1: 1, xpdr2: 2, xpdr3: 0, xpdr4: 0, xpdrMode: 0,
+  xpdr1: 1, xpdr2: 2, xpdr3: 0, xpdr4: 0, xpdrMode: 1,
   parkingBrake: 1, rudderTrim: 0, aileronTrim: 0, stabilizerTrim: 5,
   recircFanL: 0, recircFanR: 0, trimAirSwitch: 0,
   windowHeat3: 0, windowHeat4: 0,
@@ -32,7 +33,9 @@ export const OVERHEAD_DEFAULTS = {
   vhfNav: 1, irsSource: 1, fmcSource: 1, fmc: 0, ovhtTest: 0,
   landingLightL: 0, landingLightR: 0, apuLight: 0,
   equipSupply: 0, equipExhaust: 0,
-  hdgSel: 0, levelChange: 0, lnav: 0, vnav: 0, altHld: 0,
+  hdgSel: 0, levelChange: 0, lnav: 0, vnav: 0, altHld: 0, vorLoc: 0, app: 0, vs: 0,
+  // MCP bank-angle limit selector (outer ring of HDG knob): 10-30 degrees in 5s.
+  bankLimit: 25,
   n1: 0, speed: 0, cmdB: 0, cwsA: 0, cwsB: 0,
   reverse1: 0, reverse2: 0, trimMainCutout: 0, trimAutopilotCutout: 0, electricTrim: 0,
   passengerOxygenGuard: 0,
@@ -91,7 +94,7 @@ export function irsPositionValid(aircraft: AircraftState): boolean {
 /** Selection arbitration only. Route tracking/flight guidance and dual-channel
  * approach modes require aircraft feedback that this ground cockpit lacks. */
 export const MCP_MODE_GROUPS: readonly (readonly OverheadControl[])[] = [
-  ['hdgSel','lnav'], ['levelChange','vnav','altHld'], ['n1','speed'],
+  ['hdgSel','lnav','vorLoc','app'], ['levelChange','vnav','altHld','vs'], ['n1','speed'],
   ['autopilot','cmdB','cwsA','cwsB'],
 ];
 export interface OverheadState {
@@ -126,7 +129,7 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
   if (!Number.isFinite(value)) return state;
   const ranges: Partial<Record<OverheadControl, [number, number]>> = {
     start1: [0, 3], start2: [0, 3], taxiMode: [0, 2], positionLightMode: [0, 2],
-    irsLeft: [0, 3], irsRight: [0, 3],
+    irsLeft: [0, 3], irsRight: [0, 3], bankLimit: [10, 30],
     ignitionSelector: [0, 2], apuSelector: [0, 2],
     pack1: [0, 2], pack2: [0, 2], isolation: [0, 2],
     emerExitLights: [0, 2], noSmoking: [0, 2], fastenBelts: [0, 2],
@@ -139,7 +142,7 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
     ...radioRanges(),
     wxrMode: [0, 3], wxrTilt: [-15, 15], wxrGain: [0, 10], cargoDetFwd: [0, 2], cargoDetAft: [0, 2],
     pedFlood: [0, 10], pedPanel: [0, 10], aftElecLight: [0, 10],
-    xpdr1: [0, 7], xpdr2: [0, 7], xpdr3: [0, 7], xpdr4: [0, 7], xpdrMode: [0, 2],
+    xpdr1: [0, 7], xpdr2: [0, 7], xpdr3: [0, 7], xpdr4: [0, 7], xpdrMode: [0, 5],
     rudderTrim: [-10, 10], aileronTrim: [-10, 10], stabilizerTrim: [0, 15],
     electricTrim: [-1, 1],
     dcMeter: [0, 6], acMeter: [0, 6], ovhtDet1: [0, 2], ovhtDet2: [0, 2], fireTest: [0, 2], extTest: [0, 2],
@@ -241,6 +244,9 @@ export function overheadOutputs(aircraft: AircraftState) {
     lnav: anyFlightDirector && !!c.lnav,
     vnav: anyFlightDirector && !!c.vnav,
     altHld: anyFlightDirector && !!c.altHld,
+    vorLoc: anyFlightDirector && !!c.vorLoc,
+    app: anyFlightDirector && !!c.app,
+    vs: anyFlightDirector && !!c.vs,
     n1: ac && engine1 && engine2 && !!c.autothrottle && !!c.n1,
     speed: ac && engine1 && engine2 && !!c.autothrottle && !!c.speed,
     cmdB: ac && hydA && hydB && irsLeft && irsRight && !!c.cmdB,
@@ -248,7 +254,7 @@ export function overheadOutputs(aircraft: AircraftState) {
     cwsB: ac && hydB && !!c.cwsB,
     radioTransmit: dc && aircraft.audio.radioTransmitOn,
     speaker: dc && aircraft.audio.speakerOn,
-    transponder: dc && aircraft.transponder.mode > 0,
+    transponder: dc && transponderReplying(aircraft.transponder),
     parkingBrake: hydB && !!c.parkingBrake,
     reverse1: aircraft.overhead.reverserPosition[0] >= 1,
     reverse2: aircraft.overhead.reverserPosition[1] >= 1,

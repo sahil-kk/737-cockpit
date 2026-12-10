@@ -18,11 +18,11 @@ describe('sequence fixes stay fixed in the normal regression suite',()=>{
   it('uses canonical audio and transponder selections through power loss/restoration',()=>{
     for (const powered of [false,true,false,true]) {
       select('GROUND_POWER',Number(powered));
-      select('radioTransmit',1); select('speaker',1); select('xpdrMode',2);
+      select('radioTransmit',1); select('speaker',1); select('xpdrMode',3);
       expect(overheadOutputs(state())).toMatchObject({radioTransmit:powered,speaker:powered,transponder:powered});
-      expect(transponderReadout(state().transponder)).toBe('CODE 1200 MODE ALT');
+      expect(transponderReadout(state().transponder)).toBe('CODE 1200 MODE XPNDR');
     }
-    select('radioTransmit',0); select('speaker',0); select('xpdrMode',0);
+    select('radioTransmit',0); select('speaker',0); select('xpdrMode',1);
     expect(overheadOutputs(state())).toMatchObject({radioTransmit:false,speaker:false,transponder:false});
   });
   it('requires AC for CDU edits and retains the route through source transfers',()=>{
@@ -95,7 +95,7 @@ describe('sequence fixes stay fixed in the normal regression suite',()=>{
     }
     s.setFlapIndex(9); s.setOverhead('pack1',.5); s.setXpdrDigit(2,1.5);
     // Runtime callers can bypass TypeScript's union types.
-    s.setGearPosition(3 as 0); s.setSpeedBrakeIndex(4 as 0); s.setXpdrMode(3 as 0);
+    s.setGearPosition(3 as 0); s.setSpeedBrakeIndex(4 as 0); s.setXpdrMode(6 as 0);
     expect(state().flightControls).toEqual(initialAircraftState.flightControls);
     expect(state().transponder).toEqual(initialAircraftState.transponder);
     expect(state().overhead.controls.pack1).toBe(0);
@@ -151,7 +151,7 @@ function assertInvariants() {
   expect(s.electrical.busPowered).toBe(out.dc);
   expect(out.radioTransmit).toBe(out.dc && s.audio.radioTransmitOn);
   expect(out.speaker).toBe(out.dc && s.audio.speakerOn);
-  expect(out.transponder).toBe(out.dc && s.transponder.mode>0);
+  expect(out.transponder).toBe(out.dc && s.transponder.mode>=2);
   expect(s.electrical.apuGeneratorOn && s.electrical.apuPhase!=='running').toBe(false);
   if(s.overhead.controls.fireApu) expect(s.electrical.apuPhase).toBe('off');
   for(const n of s.overhead.n2) { expect(Number.isFinite(n)).toBe(true); expect(n).toBeGreaterThanOrEqual(0); expect(n).toBeLessThanOrEqual(100); }
@@ -203,7 +203,7 @@ describe('bounded recursive and deterministic sequence exploration',()=>{
       const id=ids[Math.floor(random()*ids.length)]; select(id,random()>.5?1:0);
       if(step%7===0) select('APU_START',Math.floor(random()*3));
       if(step%11===0) select('start1',Math.floor(random()*4));
-      if(step%13===0) select('xpdrMode',Math.floor(random()*3));
+      if(step%13===0) select('xpdrMode',Math.floor(random()*6));
       if(step%17===0) select('throttle1',random()*140-20);
       advance(1); assertInvariants();
     }

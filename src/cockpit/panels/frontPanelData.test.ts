@@ -46,11 +46,16 @@ describe('front-panel / overhead integration', () => {
     expect(snapshot().controls).toMatchObject({ courseLeft: 359, courseRight: 1,
       verticalSpeed: 100, baroLeft: 1013, baroStandby: 1014 });
     for (const [display, expected] of [['mcp_courseLeft', '359'], ['mcp_courseRight', '001'],
-      ['mcp_verticalSpeed', '100'], ['standby', '1014 HPA'], ['pfdLeft', '1013 HPA']]) {
+      ['standby', '1014 HPA'], ['pfdLeft', '1013 HPA']]) {
       strings.length = 0;
       drawFrontDisplay(ctx, display, snapshot());
       expect(strings, display).toContain(expected);
     }
+    // Like the real MCP, the V/S window stays blank until V/S mode is engaged.
+    strings.length = 0; drawFrontDisplay(ctx, 'mcp_verticalSpeed', snapshot()); expect(strings).toEqual([]);
+    s.setOverhead('flightDirector', 1); s.setOverhead('vs', 1);
+    drawFrontDisplay(ctx, 'mcp_verticalSpeed', snapshot()); expect(strings).toContain('100');
+    s.setOverhead('vs', 0); s.setOverhead('flightDirector', 0);
     strings.length = 0; s.toggleGroundPower();
     drawFrontDisplay(ctx, 'mcp_courseLeft', snapshot()); expect(strings).toEqual([]);
     drawFrontDisplay(ctx, 'standby', snapshot()); expect(strings).toContain('1014 HPA');

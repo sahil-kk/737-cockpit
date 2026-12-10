@@ -105,7 +105,8 @@ export interface RecorderState {
 
 export interface TransponderState {
   digits: [number, number, number, number];
-  mode: 0 | 1 | 2;
+  /** 0 TEST, 1 STBY, 2 ALT RPTG OFF, 3 XPNDR, 4 TA ONLY, 5 TA/RA */
+  mode: 0 | 1 | 2 | 3 | 4 | 5;
 }
 
 export type FireZone = 'engine1' | 'engine2' | 'apu';
@@ -235,7 +236,7 @@ export const initialAircraftState: AircraftState = {
     wheelWellLightOn: false,
   },
   audio: { radioTransmitOn: false, speakerOn: false },
-  transponder: { digits: [1, 2, 0, 0], mode: 0 },
+  transponder: { digits: [1, 2, 0, 0], mode: 1 },
   fireProtection: {engineBottleDestination: [null, null], apuBottleDischarged: false,
     fire: { engine1: false, engine2: false, apu: false },
     firePersistent: { engine1: false, engine2: false, apu: false },

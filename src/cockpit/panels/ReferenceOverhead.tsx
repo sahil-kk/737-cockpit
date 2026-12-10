@@ -194,6 +194,11 @@ export function ReferenceOverhead() {
       if (!id) return;
       const value = switchValue(id);
       if (node.userData.controlType === 'momentaryCommand') return;
+      if (node.userData.controlType === 'momentary' && node.userData.momentaryTilt !== undefined) {
+        node.rotation.x = THREE.MathUtils.damp(node.rotation.x,
+          Number(node.userData.baseRotation ?? 0) + (value ? Number(node.userData.momentaryTilt) : 0), 25, delta);
+        return;
+      }
       if (node.userData.controlType === 'momentary') {
         node.position.z = THREE.MathUtils.damp(node.position.z, Number(node.userData.baseZ) - (value ? .0012 : 0), 25, delta);
         return;

@@ -103,7 +103,28 @@ for sign in (-1,1):
              [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],mat=GREY,thickness=0)
     beam(side+' sliding window lower track',bottoms[1],bottoms[2],.019,METAL)
     beam(side+' window grab rail 0',(sign*.91,.27,1.10),(sign*.96,.37,1.10),.012,METAL)
-    box(side+' side-console ledge',(.15,.85,.025),(sign*1.09,.38,.68),DARK)
+    # Side console: a shelf at armrest height that grows out of the sloping
+    # lower sidewall, with a cream fascia down to the floor and a chart
+    # holder pocket, instead of a ledge buried inside the wall.
+    def wall_x(y,z):
+        # Lower sidewall under pane i: sill edge at z, flaring to the floor.
+        i=1 if y<bottoms[2][1] else 2
+        a,b=bottoms[i],bottoms[i+1]; t=max(0,min(1,(y-a[1])/(b[1]-a[1])))
+        sill=abs(a[0])+(abs(b[0])-abs(a[0]))*t; sill_z=a[2]+(b[2]-a[2])*t
+        k=(sill_z-z)/(sill_z-.04)
+        return sill+(floor_half(y)-sill)*k
+    shelf_z=.70; depth=.15; ys=[-.10,.15,.40,.62]
+    outer=[(sign*(wall_x(y,shelf_z)+.01),y) for y in ys]
+    inner=[(x-sign*depth,y) for x,y in outer]
+    skin(side+' side-console shelf',[(x,y,shelf_z) for x,y in outer]+[(x,y,shelf_z) for x,y in reversed(inner)],
+         mat=DARK,thickness=.025)
+    skin(side+' side-console fascia',[(x,y,shelf_z-.025) for x,y in inner]+[(x,y,.04) for x,y in reversed(inner)],
+         mat=GREY,thickness=.012)
+    for end in (0,-1):
+        skin(side+' side-console end '+str(end),[(inner[end][0],ys[end],shelf_z-.025),(outer[end][0],ys[end],shelf_z-.025),
+             (sign*wall_x(ys[end],.04),ys[end],.04),(inner[end][0],ys[end],.04)],mat=GREY,thickness=.012)
+    px=inner[1][0]-sign*.016
+    box(side+' chart holder pocket',(.012,.30,.20),(px,.30,shelf_z-.16),DARK,bevel=.003)
     skin(side+' lower aft sidewall',[(sign*1.15,1,.04),(sign*1.225,1.955,.04),
          (sign*1.225,1.955,1.18),(sign*1.15,1,1.10)])
     # Liner above panes; crown heights are inferred, not dimension claims.
@@ -126,7 +147,6 @@ for sign in (-1,1):
     box(side+' emergency rope access hatch',(.17,.21,.010),(sign*.59,.52,1.65),GREY)
     box(side+' roof speaker grille',(.105,.075,.009),(sign*.43,.82,1.80),DARK)
     for j in range(7): box(side+' speaker slot '+str(j),(.071,.004,.001),(sign*.43,.793+j*.008,1.794),METAL)
-    beam(side+' overhead cradle rail',(sign*.355,.41-OVERHEAD_SHIFT,1.33),(sign*.355,1.325,1.74),.025,METAL)
 beam('Windscreen centre structural pillar',(0,-.55,.98),(0,-.25,1.28),.045)
 beam('Forward ceiling centre rib',(0,-.25,1.48),(0,.115,1.54),.025,ROOF)
 box('Ceiling crown',(.10,1.60,.014),(0,.78,1.96),ROOF)
@@ -135,7 +155,11 @@ box('Ceiling crown',(.10,1.60,.014),(0,.78,1.96),ROOF)
 f=D['forwardOverhead']; a=D['aftOverhead']
 run=math.sqrt(f['length']**2-(f['aftHeight']-f['forwardHeight'])**2)
 aft_run=math.sqrt(a['length']**2-(a['aftHeight']-a['forwardHeight'])**2)
-aft_start=D['bulkheadSetback']-aft_run
+# The NG overhead is one continuous console: the aft panel starts where the
+# (pilot-access relocated) forward panel ends, instead of leaving a gap to a
+# separate tray at the bulkhead.
+aft_start=f['forwardSetback']+run-OVERHEAD_SHIFT
+aft_end=aft_start+aft_run
 skin('Overhead console upper carrier',[(x,y,z+.032) for x,y,z in [
      (-f['width']/2,f['forwardSetback']-OVERHEAD_SHIFT,f['forwardHeight']),
      (f['width']/2,f['forwardSetback']-OVERHEAD_SHIFT,f['forwardHeight']),
@@ -143,7 +167,16 @@ skin('Overhead console upper carrier',[(x,y,z+.032) for x,y,z in [
      (-f['width']/2,f['forwardSetback']+run-OVERHEAD_SHIFT,f['aftHeight'])]],mat=DARK)
 skin('Aft overhead structural tray',[(x,y,z) for x,y,z in [
      (-a['width']/2,aft_start,a['forwardHeight']),(a['width']/2,aft_start,a['forwardHeight']),
-     (a['width']/2,D['bulkheadSetback'],a['aftHeight']),(-a['width']/2,D['bulkheadSetback'],a['aftHeight'])]],mat=DARK)
+     (a['width']/2,aft_end,a['aftHeight']),(-a['width']/2,aft_end,a['aftHeight'])]],mat=DARK)
+# Cream housing cheeks and an aft end cap recess the overhead into the ceiling
+# lining (they run up into the roof liner, which hides their tops).
+overhead_profile=[(f['forwardSetback']-OVERHEAD_SHIFT,f['forwardHeight']),(aft_start,f['aftHeight']),(aft_end,a['aftHeight'])]
+for sign in (-1,1):
+    x=sign*(f['width']/2+.006)
+    skin(('Captain' if sign>0 else 'FirstOfficer')+' overhead housing cheek',
+         [(x,y,z) for y,z in overhead_profile]+[(x,y,z+.34) for y,z in reversed(overhead_profile)],mat=ROOF,thickness=.01)
+skin('Overhead housing aft cap',[(-f['width']/2-.006,aft_end,a['aftHeight']),(f['width']/2+.006,aft_end,a['aftHeight']),
+     (f['width']/2+.006,aft_end,a['aftHeight']+.34),(-f['width']/2-.006,aft_end,a['aftHeight']+.34)],mat=ROOF,thickness=.01)
 # Separate, dimensioned pedestal bays instead of a single inflated rectangular slab.
 box('Centre pedestal understructure',(.295,.315,.40),(0,(.20+.515)/2,.20),GREY)
 box('Fire panel support',(.295,.080,.386),(0,(.515+.595)/2,.193),DARK)
@@ -179,7 +212,7 @@ for i,s in enumerate(D['windowStations']):
                     ('topPostSpan',top_y[i],top_z[i]),('bottomPostSpan',bottom_y[i],bottom_z[i])]:
         datum('window'+str(i+1)+'_'+key,[(-s[key]/2,y,z),(s[key]/2,y,z)],7)
 datum('forward_overhead_length',[(0,.41-OVERHEAD_SHIFT,1.285),(0,.41+run-OVERHEAD_SHIFT,1.585)],32)
-datum('aft_overhead_length',[(0,aft_start,1.59),(0,rear,1.69)],37)
+datum('aft_overhead_length',[(0,aft_start,1.59),(0,aft_end,1.69)],37)
 report={'units':'metres','source':D['source'],'decisions':D['decisions'],'installationOverride':INSTALL,
         'dimensions':{o.name: {'measured':o['measuredMetres'],'sourcePage':o['sourcePage']} for o in bpy.context.scene.objects if o.name.startswith('DIMENSION_')}}
 (ROOT/'assets/blender/inspection/homebuilder-airframe-dimensions.json').write_text(json.dumps(report,indent=2))

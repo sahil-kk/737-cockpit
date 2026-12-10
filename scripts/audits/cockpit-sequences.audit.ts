@@ -224,9 +224,9 @@ describe('repaired sequence defects: shared selections drive consistent outcomes
     expect(outputs().transponder).toBe(true);
   });
   it('transponder readout mode agrees with the actual selector (current SystemPanels display source)',()=>{
-    select('GROUND_POWER',1); select('xpdrMode',2);
-    expect(transponderReadout(state().transponder)).toBe('CODE 1200 MODE ALT');
-    expect(controlValue(state(),'xpdrMode')).toBe(2);
+    select('GROUND_POWER',1); select('xpdrMode',3);
+    expect(transponderReadout(state().transponder)).toBe('CODE 1200 MODE XPNDR');
+    expect(controlValue(state(),'xpdrMode')).toBe(3);
   });
   it('CDU store rejects route edits when the actual CDU UI is unpowered',()=>{
     select('BATTERY',1);

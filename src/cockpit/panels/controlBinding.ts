@@ -162,8 +162,10 @@ export function operateControl(state: AircraftStore, id: string, value: number) 
     case 'xpdr2': state.setXpdrDigit(2, value); return;
     case 'xpdr3': state.setXpdrDigit(3, value); return;
     case 'xpdr4': state.setXpdrDigit(4, value); return;
-    case 'xpdrMode': state.setXpdrMode(value as 0 | 1 | 2); return;
+    case 'xpdrMode': state.setXpdrMode(value as 0 | 1 | 2 | 3 | 4 | 5); return;
     case 'vnav': state.setOverhead('vnav', value ? 1 : 0); return;
+    // Thrust-lever A/T disengage switch releases the A/T ARM switch to OFF.
+    case 'atDisengage': if (value) state.setOverhead('autothrottle', 0); return;
     case 'altHld': state.setOverhead('altHld', value ? 1 : 0); return;
     case 'brightness': state.setPanelBrightness(value); return;
     default:
@@ -184,6 +186,7 @@ export function nextControlValue(state: AircraftStore, id: string, current: numb
   if (['pack1', 'pack2', 'isolation', 'emerExitLights', 'noSmoking', 'fastenBelts', ...NAVIGATION_SELECTORS].includes(id)) {
     return (current + (shift ? -1 : 1) + 3) % 3;
   }
+  if (id === 'bankLimit') return THREE.MathUtils.clamp(current + direction * 5, 10, 30);
   if (id === 'selectedHeading' || id === 'courseLeft' || id === 'courseRight') return (current + direction + 360) % 360;
   if (id === 'throttle1' || id === 'throttle2') return THREE.MathUtils.clamp(current + direction, 0, 100);
   if (id === 'flaps') {
@@ -209,7 +212,7 @@ export function nextControlValue(state: AircraftStore, id: string, current: numb
   if (['wxrGain', 'pedFlood', 'pedPanel', 'aftElecLight'].includes(id)) return THREE.MathUtils.clamp(current + direction, 0, 10);
   if (id === 'cargoDetFwd' || id === 'cargoDetAft') return (current + (shift ? -1 : 1) + 3) % 3;
   if (id.startsWith('xpdr') && id !== 'xpdrMode') return (current + direction + 8) % 8;
-  if (id === 'xpdrMode') return THREE.MathUtils.clamp(current + direction, 0, 2);
+  if (id === 'xpdrMode') return THREE.MathUtils.clamp(current + direction, 0, 5);
   if (id === 'rudderTrim' || id === 'aileronTrim') return THREE.MathUtils.clamp(current + direction, -10, 10);
   if (['stabilizerTrim', 'trimWheelLeft', 'trimWheelRight'].includes(id)) return THREE.MathUtils.clamp(current + direction * .5, 0, 15);
   return current ? 0 : 1;

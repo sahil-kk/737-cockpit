@@ -21,6 +21,7 @@ GREY = mat('Quadrant neutral grey paint', (.20,.21,.20))
 BLACK = mat('Quadrant black rubber', (.012,.014,.016))
 WHITE = mat('Quadrant ivory grips', (.78,.76,.68))
 STEEL = mat('Quadrant satin metal', (.42,.44,.45), .85, .28)
+RED = mat('Quadrant red guard', (.45,.02,.02), 0, .5)
 
 def root(name, loc=(0,0,0)):
     o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location=loc
@@ -93,6 +94,13 @@ for id,x,grip in [('speedBrake',-.112,WHITE),('throttle1',-.04,WHITE),('throttle
     box('STEM_'+id,(.022,.018,height) if id=='flaps' else (.012,.018,height),(0,0,height/2),BLACK if id=='flaps' else STEEL,.002,p)
     if id.startswith('throttle'):
         thrust_grip('GRIP_'+id,height,p)
+        # TO/GA switch on the pilot-facing side just below the knob, and the
+        # A/T disengage switch on the outboard end of the knob.
+        box('TOGA_'+id,(.016,.006,.010),(0,-.0125,height-.021),BLACK,.0015,p)
+        outboard=-1 if id=='throttle1' else 1
+        at=root('CTRL_atDisengage'+id[-1],(outboard*.0262,0,height)); at.parent=p
+        at['controlId']='atDisengage'; at['controlType']='push'
+        cylinder('AT_DISENGAGE_'+id,.0062,.004,(0,0,0),BLACK,at,(0,math.pi/2,0))
         label('Thrust number '+id,id[-1],(0,-.008,height+.0155),.016,p)
         reverse=root('CTRL_reverse'+id[-1],(0,-.018,.141)); reverse.parent=p
         reverse['controlId']='reverse'+id[-1]; reverse['controlType']='reverser'
@@ -118,7 +126,10 @@ for id,x in [('trimMainCutout',-.035),('trimAutopilotCutout',.035)]:
     p['minimum']=0; p['maximum']=1
     cylinder('Trim cutout socket '+id,.009,.004,(x,.145,deck_height(.145)+.004),STEEL)
     box('Trim cutout handle '+id,(.008,.008,.025),(0,0,.017),BLACK,.002,p)
-    label('Trim cutout label '+id,'MAIN' if x<0 else 'AUTO',(x,.170,0),.006)
+    label('Trim cutout label '+id,'MAIN ELECT' if x<0 else 'AUTO PILOT',(x,.172,0),.0055)
+    # Red guards either side hold each switch at NORMAL.
+    for dx in (-.0105,.0105):
+        box('Trim cutout guard '+id,(.003,.026,.020),(x+dx,.145,deck_height(.145)+.012),RED,.001)
 label('Trim cutout legend','STAB TRIM CUTOUT',(0,.115,0),.006)
 for value in range(16):
     y=-.075+value*.01
@@ -128,6 +139,10 @@ for value in range(16):
 indicator=box('STAB_TRIM_INDEX',(.006,.005,.003),(-.067,-.025,deck_height(-.025)+.005),WHITE,.001)
 indicator['trimIndicator']=True
 label('Speedbrake legend','SPEED BRAKE',(-.112,.135,.006),.009)
+for caption,y in [('DOWN',.095),('ARMED',.066),('FLIGHT\nDETENT',.002),('UP',-.095)]:
+    label('Speedbrake detent '+caption.replace('\n',' '),caption,(-.142,y,.008),.0065)
+cylinder('HORN_CUTOUT_BUTTON',.007,.006,(-.128,.158,deck_height(.158)+.004),BLACK)
+label('Horn cutout legend','HORN\nCUTOUT',(-.128,.176,.006),.0055)
 label('Flap legend','FLAP',(.112,.135,.006),.010)
 for i,caption in enumerate(['UP','1','2','5','10','15','25','30','40']):
     label('Flap detent '+caption,caption,(.137,.10-i*.024,.008),.008)

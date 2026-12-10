@@ -111,7 +111,7 @@ export function FirePanel() {
     return () => {window.removeEventListener('pointerup', release);window.removeEventListener('pointercancel', release);window.removeEventListener('blur', release);};
   }, []);
   return <group name="FIRE_PANEL" position={place.position as [number,number,number]} rotation={[-Math.PI/2,0,Math.PI]}>
-    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#7c8286" roughness={.75} metalness={.08} /></mesh>
+    <mesh><boxGeometry args={[place.size[0],place.size[1],.007]} /><meshStandardMaterial color="#63686b" roughness={.75} metalness={.08} /></mesh>
     <Handle target="engine1" x={-.078}/><Handle target="apu" x={0}/><Handle target="engine2" x={.078}/>
     <Legend text="ENG 1 OVERHEAT" position={[-.078,.029,.005]} width={.05} warning="OVHT_1" lit={detection.engineOverheat[0]}/>
     <Legend text="APU" position={[0,.029,.005]} width={.035}/>

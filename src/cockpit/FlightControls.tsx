@@ -45,10 +45,46 @@ function buildYokeSwitches(model: THREE.Object3D) {
   return switches;
 }
 
+/** Printed checklist card for the yoke clipboards: an off-white card with
+ * section headings and dotted item lines, instead of a blank white slab.
+ * Generic wording only; not an airline's checklist. */
+function checklistMaterial() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256; canvas.height = 432;
+  const c = canvas.getContext('2d')!;
+  c.fillStyle = '#d9d5c6'; c.fillRect(0, 0, 256, 432);
+  c.fillStyle = '#1c1c1c'; c.textAlign = 'center';
+  c.font = 'bold 17px Arial'; c.fillText('NORMAL CHECKLIST', 128, 28);
+  c.fillRect(16, 36, 224, 2);
+  let y = 60;
+  for (const [title, items] of [['PREFLIGHT', 5], ['BEFORE START', 6], ['BEFORE TAXI', 5], ['BEFORE TAKEOFF', 3], ['AFTER TAKEOFF', 3]] as const) {
+    c.font = 'bold 13px Arial'; c.textAlign = 'left'; c.fillText(title, 16, y); y += 15;
+    c.font = '10px Arial';
+    for (let i = 0; i < items; i++) {
+      c.fillStyle = '#333'; c.fillRect(22, y - 4, 40 + (i * 23) % 50, 3);
+      for (let x = 120; x < 196; x += 5) c.fillRect(x, y - 2, 2, 1);
+      c.fillRect(200, y - 4, 34, 3); c.fillStyle = '#1c1c1c'; y += 11;
+    }
+    y += 8;
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  // The Blender card box's face UVs run across the card; turn the print upright.
+  texture.center.set(.5, .5); texture.rotation = Math.PI / 2;
+  return new THREE.MeshStandardMaterial({ map: texture, roughness: .85, name: 'Checklist card printed' });
+}
+
 /** Blender-authored controls animated from shared pilot input state. */
 export function FlightControls() {
   const { scene } = useGLTF(PATH);
-  const model = useMemo(() => scene.clone(true), [scene]);
+  const model = useMemo(() => {
+    const clone = scene.clone(true);
+    const card = checklistMaterial();
+    clone.traverse(o => {
+      if (o instanceof THREE.Mesh && (o.material as THREE.Material).name === 'Checklist card') o.material = card;
+    });
+    return clone;
+  }, [scene]);
   const controls = useMemo(() => {
     const wheels = ["Captain", "FirstOfficer"].map((seat) => model.getObjectByName(`${seat}_wheel_roll_pivot`));
     const pedals = ["Captain", "FirstOfficer"].flatMap((seat) => ["left", "right"].map((side) => ({

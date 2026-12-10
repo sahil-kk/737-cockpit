@@ -33,7 +33,9 @@ const COL = { capt: .152, centre: 0, fo: -.152 };
 const deckY = (z: number) => .382 + (FORWARD_Z - z) / (FORWARD_Z - AFT_Z) * (dimensions.avionicsAftHeight - dimensions.avionicsForwardHeight);
 
 // Faceplate palette (Boeing light gull grey under cockpit lighting) and lettering.
-const PLATE = '#7c8286', INK = '#f3f3ee', KNOB = '#1d2023';
+// Same 0.8 darkening as the MIP paint (FrontPanel): the upward-facing pedestal
+// otherwise reads lighter than the real Boeing grey under the overhead light.
+const PLATE = '#63686b', INK = '#f3f3ee', KNOB = '#1d2023';
 const PX = 8; // canvas pixels per millimetre
 
 type Ctx = CanvasRenderingContext2D;
@@ -108,7 +110,7 @@ function Module({ name, x, z, w = COLUMN * 1000, d, draw, signature, children }:
     face.texture.needsUpdate = true;
   }, [face, signature, w, d]);
   return <group name={name} position={[x, deckY(z) + .003, z]} rotation={FLAT}>
-    <mesh><boxGeometry args={[w / 1000 - .0015, d / 1000 - .0015, .004]} /><meshStandardMaterial color="#5f6569" roughness={.8} /></mesh>
+    <mesh><boxGeometry args={[w / 1000 - .0015, d / 1000 - .0015, .004]} /><meshStandardMaterial color="#4c5154" roughness={.8} /></mesh>
     <mesh position={[0, 0, .00205]}>
       <planeGeometry args={[w / 1000 - .0015, d / 1000 - .0015]} />
       <meshStandardMaterial map={face.texture} roughness={.72} metalness={.05} />
@@ -308,7 +310,7 @@ function AudioControlPanel({ x, z, seat, title }: { x: number; z: number; seat: 
   </Module>;
 }
 
-const XPDR_MODES = ['STBY', 'XPNDR', 'ALT ON'];
+const XPDR_MODES = ['TEST', 'STBY', 'ALT\nRPTG\nOFF', 'XPNDR', 'TA\nONLY', 'TA/RA'];
 function AtcPanel({ x, z }: { x: number; z: number }) {
   const s = useAircraftStore();
   const out = overheadOutputs(s);
@@ -323,13 +325,13 @@ function AtcPanel({ x, z }: { x: number; z: number }) {
     lcd(c, 51, 5, 44, 15, code, out.dc, '#ffcf6b');
     text(c, 'ATC FAIL', 24, 9, 1.9); rect(c, 15, 12, 18, 5, '#2b1a12', '#111');
     text(c, 'IDENT', 120, 7, 1.9); button(c, 112, 10, 16, 8, 'ID');
-    dial(c, 73, 39, 8, XPDR_MODES, 90, 1.9);
+    dial(c, 73, 39, 8, XPDR_MODES, 200, 1.5);
     text(c, 'ATC  1   2', 24, 52, 1.9); text(c, 'ATC', 73, 54, 2.6);
   }}>
     <Lamp at={[100, 12.5]} size={[3, 3]} id="transponder" on={out.transponder} color="#ffcf6b" />
     <Concentric at={[22, 34]} outer={digit(1)} inner={digit(2)} />
     <Concentric at={[124, 34]} outer={digit(3)} inner={digit(4)} />
-    <Knob at={[73, 39]} r={5.5} h={7} name="CTRL_xpdrMode" angle={THREE.MathUtils.degToRad(-45 + mode * 45)}
+    <Knob at={[73, 39]} r={5.5} h={7} name="CTRL_xpdrMode" angle={THREE.MathUtils.degToRad(-100 + mode * 40)}
       onStep={(dir, st) => operateControl(st, 'xpdrMode', nextControlValue(st, 'xpdrMode', st.transponder.mode, 1, dir < 0))} />
   </Module>;
 }

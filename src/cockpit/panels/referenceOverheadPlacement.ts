@@ -13,3 +13,12 @@ export const OVERHEAD_SCALE: [number, number, number] = [panel.width / .4, panel
 export function overheadVerticalEdges() {
   return { forward: panel.forwardHeight, aft: panel.aftHeight };
 }
+
+const aft = dimensions.aftOverhead;
+const aftRise = aft.aftHeight - aft.forwardHeight;
+const aftRun = Math.sqrt(aft.length ** 2 - aftRise ** 2);
+/** Aft overhead (IRS/oxygen) panels continue straight on from the forward
+ * overhead's aft edge, as one console (matches the shell's aft tray). */
+export const AFT_OVERHEAD_POSITION_Y = (aft.aftHeight + aft.forwardHeight) / 2 - .012;
+export const AFT_OVERHEAD_POSITION_Z = -(panel.forwardSetback + run - installation.forwardOverheadForwardShift + aftRun / 2);
+export const AFT_OVERHEAD_ROTATION_X = Math.PI / 2 + Math.atan2(aftRise, aftRun);

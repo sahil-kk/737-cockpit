@@ -120,9 +120,11 @@ export function CockpitFurnishings() {
       crank: surfacePose(scene, [.6 * s, .92, -.40], [s, 0, 0]),
       efb: surfacePose(scene, [.5 * s, .90, .05], [s, 0, 0]),
       vents: [surfacePose(scene, [.5 * s, 1.35, -.40], [0, 1, 0]), surfacePose(scene, [.62 * s, 1.45, -.75], [0, 1, 0])],
-      dome: surfacePose(scene, [.32 * s, 1.5, -.95], [0, 1, 0]),
+      // Outboard of the overhead housing cheeks (x ±0.34), on the roof liner.
+      dome: surfacePose(scene, [.48 * s, 1.5, -.95], [0, 1, 0]),
     });
-    return { tiller: surfacePose(scene, [.6, .74, -.28], [1, 0, 0]), captain: side(1), fo: side(-1) };
+    return { // Wheel (r 80 mm) clears the side-console shelf top at 0.725 m.
+    tiller: surfacePose(scene, [.6, .82, -.28], [1, 0, 0]), captain: side(1), fo: side(-1) };
   }, [scene]);
   return <group name="COCKPIT_FURNISHINGS">
     <group name="NOSEWHEEL_TILLER"><Mounted pose={poses.tiller}><Tiller /></Mounted></group>

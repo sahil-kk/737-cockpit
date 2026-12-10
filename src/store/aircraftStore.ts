@@ -85,7 +85,7 @@ interface AircraftActions {
   setRadioTransmit: (on: boolean) => void;
   setSpeaker: (on: boolean) => void;
   setXpdrDigit: (digit: 1 | 2 | 3 | 4, value: number) => void;
-  setXpdrMode: (mode: 0 | 1 | 2) => void;
+  setXpdrMode: (mode: 0 | 1 | 2 | 3 | 4 | 5) => void;
   setGearPosition: (position: 0 | 1 | 2) => void;
   setAutobrakeSelection: (index: number) => void;
   setPanelBrightness: (value: number) => void;

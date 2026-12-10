@@ -6,6 +6,7 @@ import { PilotKeyboard } from "@/cockpit/PilotKeyboard";
 import { AircraftSound } from '@/cockpit/audio/AircraftSound';
 import { InstructorStation } from '@/components/game/InstructorStation';
 import { LoadingOverlay } from '@/components/game/LoadingOverlay';
+import { CockpitGraphics, type GraphicsQuality } from '@/cockpit/CockpitGraphics';
 
 /** Mounts only once every model in its Suspense boundary has loaded; reports
  * after the first rendered frame so the overlay never reveals a blank canvas. */
@@ -20,12 +21,20 @@ export function CockpitScene({ seat, onSelectView }: {
   onSelectView: (seat: CrewSeat) => void;
 }) {
   const [ready, setReady] = useState(false);
+  // Remembered per browser so a slow machine stays on LOW.
+  const [quality, setQualityState] = useState<GraphicsQuality>(() =>
+    typeof window !== 'undefined' && window.localStorage.getItem('graphicsQuality') === 'low' ? 'low' : 'high');
+  const setQuality = (next: GraphicsQuality) => {
+    setQualityState(next);
+    window.localStorage.setItem('graphicsQuality', next);
+  };
   return (
     <div className="relative h-screen w-screen bg-black">
       <PilotKeyboard />
-      <Canvas camera={{ fov: 60, near: 0.01, far: 100 }}>
+      <Canvas shadows camera={{ fov: 60, near: 0.01, far: 3000 }} dpr={[1, 1.5]}>
         <color attach="background" args={["#829aa6"]} />
         <CockpitCamera seat={seat} />
+        <CockpitGraphics quality={quality} />
         <Suspense fallback={null}>
           <Cockpit />
           <Ready onReady={() => setReady(true)} />
@@ -48,6 +57,11 @@ export function CockpitScene({ seat, onSelectView }: {
             {label}
           </button>
         ))}
+        <button type="button" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')}
+          aria-pressed={quality === 'high'} title="Shadows, ambient occlusion and glow (turn off if slow)"
+          className="ml-2 rounded px-3 py-2 font-mono hover:bg-slate-700">
+          GRAPHICS {quality === 'high' ? 'HIGH' : 'LOW'}
+        </button>
       </nav>
     </div>
   );

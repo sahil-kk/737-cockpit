@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { IRS_MODES, irsAlignmentSeconds, overheadOutputs } from '@/simulation/systems/overhead';
 import { recorderStatus } from '@/simulation/systems/cabinSystems';
-import dimensions from '@/cockpit/homebuilder-dimensions.json';
+import { AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z, AFT_OVERHEAD_ROTATION_X } from './referenceOverheadPlacement';
 import { operateControl, nextControlValue } from './controlBinding';
 import { playControlSound } from './controlSound';
 
@@ -125,11 +125,8 @@ export function AftOverhead() {
   const seconds = irsAlignmentSeconds(aircraft);
   const note = aircraft.environment.irsFastAlign ? 'INSTRUCTOR FAST ALIGN 60s'
     : Number.isFinite(seconds) ? `ALIGN ~${(seconds / 60).toFixed(1)} MIN · ENTER POS ON CDU` : 'LATITUDE TOO HIGH TO ALIGN';
-  const a = dimensions.aftOverhead;
-  const rise = a.aftHeight - a.forwardHeight;
-  const run = Math.sqrt(a.length ** 2 - rise ** 2);
-  return <group name="AFT_IRS_PANEL" position={[.16, (a.aftHeight + a.forwardHeight) / 2 - .012,
-    -(dimensions.bulkheadSetback - run / 2)]} rotation={[Math.PI / 2 + Math.atan2(rise, run), 0, Math.PI]}>
+  return <group name="AFT_IRS_PANEL" position={[.16, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
+    rotation={[AFT_OVERHEAD_ROTATION_X, 0, Math.PI]}>
     <mesh><boxGeometry args={[.29, .18, .008]} /><meshStandardMaterial color="#515b61" roughness={.8} /></mesh>
     <Legend text="INERTIAL REFERENCE SYSTEM" position={[0, .078, .006]} width={.24} />
     <IrsSelector side="Left" x={-.087} /><IrsSelector side="Right" x={.037} />

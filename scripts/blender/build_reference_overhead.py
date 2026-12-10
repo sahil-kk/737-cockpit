@@ -491,8 +491,13 @@ def static_toggle(name, caption, u, v, detent_legends=True, spring_neutral=False
         legend('STATIC_TOGGLE_OFF_' + name, 'OFF', x+.010, z+.011, .0021, mat=lettering)
         legend('STATIC_TOGGLE_ON_' + name, 'ON', x+.010, z-.006, .0021, mat=lettering)
     small = name in ('CAB_UTIL', 'IFE_PASS')
+    if small:
+        # Round black guard ring around the galley/IFE load-shed toggles.
+        lathe('STATIC_TOGGLE_GUARD_RING_' + name, [(0, .0092), (.0075, .0092), (.0078, .0098),
+              (.0075, .0104), (0, .0104), (0, .0092)], mount, RIM, 1)
     legend('STATIC_TOGGLE_LABEL_' + name, caption, x,
-           z-(.009 if v >= .90 else .015 if small else .019), .0025 if small else .003, mat=lettering)
+           z-(.009 if v >= .90 or name == 'WINDOW_FWD_TEST' else .015 if small else .019),
+           .0025 if small or name == 'WINDOW_FWD_TEST' else .003, mat=lettering)
 
 
 def static_horizontal(name, caption, u, v):
@@ -869,7 +874,9 @@ legend('ENG_ANTI_ICE_TITLE', 'ENG\nANTI-ICE', xcoord(.713), zcoord(.306), .003)
 for idx, u in enumerate((.583, .741), start=2):
     static_toggle('WINDOW_HEAT_'+str(idx), '', u, .089, detent_legends=False)
 legend('WINDOW_HEAT_TITLE', 'L      WINDOW HEAT      R', xcoord(.663), zcoord(.060), .003)
-static_push('WINDOW_FWD_TEST', 'PWR TEST', .663, .089)
+# Window-heat test is a spring-loaded toggle (OVHT up / PWR TEST down) resting
+# at centre, not a push button.
+static_toggle('WINDOW_FWD_TEST', 'PWR TEST', .663, .089, detent_legends=False, spring_neutral=True)
 static_push('PROBE_TAT_TEST', 'TAT TEST', .663, .207)
 legend('PROBE_HEAT_TITLE', 'PROBE', xcoord(.663), zcoord(.126), .003)
 legend('PROBE_HEAT_LABEL', 'HEAT', xcoord(.663), zcoord(.183), .003)
@@ -1122,7 +1129,8 @@ for identifier, u, title in [('logoLight', .750, 'LOGO'),
                             ('wheelWellLight', .931, 'WHEEL\nWELL')]:
     strip_switch(identifier, u, angles=(0, TOGGLE_DETENT_ANGLE, -TOGGLE_DETENT_ANGLE) if identifier == 'positionLightMode' else (-TOGGLE_DETENT_ANGLE, TOGGLE_DETENT_ANGLE))
     strip_text(identifier+'_TITLE', title, u, .914 if '\n' in title else .912 if identifier == 'positionLightMode' else .919, .0030)
-    strip_text(identifier+'_OFF', 'OFF', u-.014, .950 if identifier == 'positionLightMode' else .932, .0019)
+    strip_text(identifier+'_OFF', 'OFF', u+.015 if identifier == 'positionLightMode' else u-.014,
+               .950 if identifier == 'positionLightMode' else .932, .0019)
     if identifier == 'positionLightMode':
         strip_text(identifier+'_STROBE', 'STROBE &\nSTEADY', u, .932, .0017)
     strip_text(identifier+'_ON', 'STEADY' if identifier == 'positionLightMode' else 'ON',

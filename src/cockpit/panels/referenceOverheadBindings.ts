@@ -29,7 +29,7 @@ const ROCKERS: Record<string, { id: string; detents: number[] }> = {
 /** The guarded IDG disconnect switch sits in the recess beneath each red guard. */
 const RECESSES: Record<string, string> = { GEN_DISCONNECT_1: 'DRIVE_DISCONNECT_1', GEN_DISCONNECT_2: 'DRIVE_DISCONNECT_2' };
 const PUSHES: Record<string, string> = {
-  ATTEND_CALL: 'attendCall', GROUND_CALL: 'groundCall', WINDOW_FWD_TEST: 'windowOverheatTest', PROBE_TAT_TEST: 'tatTest',
+  ATTEND_CALL: 'attendCall', GROUND_CALL: 'groundCall', PROBE_TAT_TEST: 'tatTest',
 };
 /** Electrical meter selector detents follow the authored label ring (-130° + n·43.3°). */
 const METER_DETENTS = Array.from({ length: 7 }, (_, i) => deg(130 - i * 43.333));
@@ -88,6 +88,10 @@ export function bindReferenceHardware(root: THREE.Object3D) {
     const cap = find('STATIC_PUSH_CAP_' + name);
     if (cap) Object.assign(cap.userData, { controlId: id, controlType: 'momentary', baseZ: cap.position.z });
   }
+  // Window-heat PWR TEST: spring-loaded toggle held toward the lower legend.
+  const windowTest = find('STATIC_TOGGLE_WINDOW_FWD_TEST');
+  if (windowTest) Object.assign(windowTest.userData, { controlId: 'windowOverheatTest', controlType: 'momentary',
+    momentaryTilt: TOGGLE, baseRotation: windowTest.rotation.x });
   for (const [name, id] of [['RECORDER_TEST_LENS', 'cvrTest'], ['RECORDER_ERASE_LENS', 'cvrErase']] as const) {
     const lens = find(name);
     if (lens) Object.assign(lens.userData, { controlId: id, controlType: 'momentary', baseZ: lens.position.z });

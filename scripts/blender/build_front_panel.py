@@ -133,6 +133,45 @@ def lamp(name,u,v,label,w=29,h=17,material=AMBER,status=None):
     if status: o['status']=status
     text(name+' legend',label,u,v,5,y=FACE+.0042)
 
+def toggle(name,u,v,control=None,up='',down='',middle=''):
+    """Bat-handle toggle switch: boss on the face, lever toward the crew. The
+    runtime tilts the control root about X (up = ON)."""
+    disc(name+' boss',u,v,7,METAL,FACE+.004,.003)
+    root=control_root(control,u,v,'toggle') if control else None
+    lever=box(name+' lever',u,v,4,4,METAL,FACE+.013,.018,.0008)
+    tip=disc(name+' tip',u,v,3.2,METAL,FACE+.022,.003,12)
+    if root:
+        for o in (lever,tip): parent_keep(o,root)
+    for label,dv in ((up,-13),(down,13)):
+        if label: text(name+' '+label,label,u,v+dv,4.6)
+    if middle: text(name+' '+middle,middle,u+13,v,4.2)
+
+def thumbwheel(name,u,v,control):
+    """Vertical-speed thumbwheel: a ribbed wheel turning about the panel's
+    horizontal axis, only its rim proud of a slot."""
+    box(name+' slot',u,v,14,46,DARK,FACE+.002,.003)
+    root=control_root(control,u,v,'thumbwheel')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28,radius=21*S,depth=10*S,
+        location=pos(u,v,FACE-.0055),rotation=(0,math.pi/2,0))
+    wheel=bpy.context.object; wheel.name=name+' wheel'; wheel.data.materials.append(BLACK)
+    for i in range(14):
+        a=i*math.pi/7
+        rib=box(name+' rib',u,v,10.5,1.6,EDGE,FACE-.0055,.0012,0)
+        rib.location=pos(u,v-math.cos(a)*21,FACE-.0055+math.sin(a)*21*S)
+        rib.rotation_euler=(a,0,0)
+        parent_keep(rib,root)
+    parent_keep(wheel,root)
+    text(name+' UP','UP',u,v-29,4.5); text(name+' DN','DN',u,v+29,4.5)
+
+def ring_legends(prefix,u,v,radius,labels,start,end,size=3.8):
+    for i,label in enumerate(labels):
+        a=math.radians(start+(end-start)*i/max(1,len(labels)-1))
+        text(prefix+' '+label,label,u+math.sin(a)*radius,v-math.cos(a)*radius,size)
+
+def centre_button(name,u,v,label):
+    disc(name,u,v,4.2,DARK,FACE+.0145,.0015,16)
+    text(name+' legend',label,u,v,2.6,y=FACE+.0154)
+
 def screen(name,u,v,w,h,framed=True):
     if framed:
         plate('DISPLAY_'+name,u,v,w+26,h+25)
@@ -185,36 +224,66 @@ for u,label,name in [(695,'COURSE','courseLeft'),(825,'IAS / MACH','selectedSpee
                      (1180,'VERT SPEED','verticalSpeed'),(1306,'COURSE','courseRight')]:
     text(name+' heading',label,u,57,6)
     screen('mcp_'+name,u,75,68 if name not in ('courseLeft','courseRight') else 40,18,False)
-    # V/S is operated by the dedicated wheel below; don't add a duplicate inert knob.
+    # V/S is operated by the dedicated thumbwheel below; no inert knob.
     if name != 'verticalSpeed': knob(name,u,111,'',11,name)
-for u,v,label,id in [(790,142,'N1','n1'),(832,142,'SPEED','speed'),(875,142,'LVL CHG','levelChange'),
-    (948,142,'HDG SEL','hdgSel'),(1000,91,'LNAV','lnav'),(1000,122,'VNAV','vnav'),
-    (1060,142,'ALT HLD','altHld'),(1230,86,'CMD A','autopilot'),
-    (1270,86,'CMD B','cmdB'),(1230,123,'CWS A','cwsA'),(1270,123,'CWS B','cwsB')]:
-    button('MCP '+label,u,v,label,id,latching=True)
+# Bank-angle limit: outer ring of the heading selector, 10-30 degrees.
+bank=control_root('bankLimit',947,111,'rotary')
+ring=disc('Bank angle ring',947,111,18,EDGE,FACE+.006,.004,32)
+pointer=box('Bank angle pointer',947,95,2.2,5,WHITE,FACE+.0085,.0005,0)
+for o in (ring,pointer): parent_keep(o,bank)
+ring_legends('Bank angle',947,111,25,['10','15','20','25','30'],-60,60)
+text('Bank angle title','BANK LIMIT',903,66,3.6)
+# NG MCP selector buttons (FCOM layout): N1/SPEED under the IAS window, VNAV
+# over LVL CHG at the right of the speed section, HDG SEL under the heading
+# selector, LNAV/VOR LOC/APP stacked right of it, ALT HLD under the altitude
+# selector, V/S under its thumbwheel, then the A/P engage block.
+for u,v,label,id,w,h in [(790,142,'N1','n1',27,25),(832,142,'SPEED','speed',27,25),
+    (893,91,'VNAV','vnav',27,25),(893,142,'LVL CHG','levelChange',27,25),
+    (947,146,'HDG SEL','hdgSel',27,22),(1000,88,'LNAV','lnav',30,20),
+    (1000,114,'VOR LOC','vorLoc',30,20),(1000,140,'APP','app',30,20),
+    (1060,142,'ALT HLD','altHld',27,25),(1185,142,'V/S','vs',27,25),
+    (1230,86,'CMD A','autopilot',27,25),(1270,86,'CMD B','cmdB',27,25),
+    (1230,123,'CWS A','cwsA',27,25),(1270,123,'CWS B','cwsB',27,25)]:
+    button('MCP '+label,u,v,label,id,w,h,latching=True)
+text('AP engage title','A/P ENGAGE',1250,66,4.2)
 # Momentary button housings must not cover the latching N1/LVL CHG/ALT HLD buttons.
 button('MCP C/O',733,111,'C/O','changeover',latching=False)
-button('MCP SPD INTV',880,105,'SPD INTV','spdIntv',latching=False)
+button('MCP SPD INTV',858,105,'SPD INTV','spdIntv',22,18,latching=False)
 button('MCP ALT INTV',1105,105,'ALT INTV','altIntv',latching=False)
-button('AT arm',760,87,'A/T','autothrottle',18,23,latching=True)
-button('FD captain',731,139,'F/D','flightDirector',17,23,latching=True)
-button('FD FO',1328,139,'F/D','flightDirectorFo',17,23,latching=True)
-button('APU fire',800,87,'APU FIRE',None,18,23,latching=False)
+# F/D and A/T ARM are lever toggle switches, not push buttons.
+toggle('AT arm',760,92,'autothrottle','ARM','OFF')
+lamp('AT arm light',778,92,'ARM',14,9,DARK,'autothrottle')
+toggle('FD captain',728,140,'flightDirector','ON','OFF')
+toggle('FD FO',1330,140,'flightDirectorFo','ON','OFF')
+text('FD captain title','F/D',716,130,4.2); text('FD FO title','F/D',1342,130,4.2)
 box('AP disconnect bar',1250,151,71,12,IVORY,FACE+.009)
-knob('Vertical speed wheel',1169,122,'',10,'verticalSpeed')
-for side,u,baro,rng in [('Captain',549,'baroLeft','rangeLeft'),('FO',1455,'baroRight','rangeRight')]:
+thumbwheel('Vertical speed wheel',1150,118,'verticalSpeed')
+for side,u,baro,rng,n in [('Captain',549,'baroLeft','rangeLeft','1'),('FO',1455,'baroRight','rangeRight','2')]:
     plate(side+' EFIS',u,108,181,101)
     for dx,label,id in [(-55,'MINS',None),(55,'BARO',baro),(-28,'MODE',None),(28,'RANGE',rng)]:
         knob(side+label,u+dx,91 if abs(dx)==55 else 123,label,8,id)
+    # Outer selector legends and the centre push buttons of each EFIS knob.
+    ring_legends(side+' MINS',u-55,91,15,['RADIO','BARO'],-70,70,3.4)
+    ring_legends(side+' BARO',u+55,91,15,['IN','HPA'],-70,70,3.4)
+    ring_legends(side+' MODE',u-28,123,16,['APP','VOR','MAP','PLN'],-75,75,3.2)
+    ring_legends(side+' RANGE',u+28,123,16,['5','10','20','40','80','160','320','640'],-110,110,3.0)
+    for dx,dv,label in [(-55,91,'RST'),(55,91,'STD'),(-28,123,'CTR'),(28,123,'TFC')]:
+        centre_button(side+' '+label,u+dx,dv,label)
+    button(side+' FPV',u-16,84,'FPV',None,20,14,latching=False)
+    button(side+' MTRS',u+16,84,'MTRS',None,20,14,latching=False)
     for i,label in enumerate(['WXR','STA','WPT','ARPT','DATA','POS','TERR']):
         button(side+label,u-72+i*24,149,label,None,17,11,latching=False)
-    for dx in (-74,74): disc(side+' ADF VOR',u+dx,122,4,IVORY)
+    # VOR/ADF selectors are three-position toggles (VOR / OFF / ADF).
+    for dx,k in ((-74,n+' L'),(74,n+' R')):
+        toggle(side+' VOR ADF '+k,u+dx,122,None,'VOR','ADF')
 for side,u in [('Captain',351),('FO',1650)]:
     plate(side+' caution cluster',u,121,161,52)
     lamp(side+' fire',u-54,121,'FIRE\nWARN',25,30,RED,'fireTest')
     lamp(side+' master',u-17,121,'MASTER\nCAUTION',29,30,AMBER,'masterCaution')
     for row in range(2):
-        for col,caption in enumerate((['FLT CONT','IRS','FUEL'] if row==0 else ['ELEC','APU','OVHT'])):
+        captions=([['FLT CONT','IRS','FUEL'],['ELEC','APU','OVHT/DET']] if side=='Captain'
+                  else [['ANTI-ICE','HYD','DOORS'],['ENG','OVERHEAD','AIR COND']])[row]
+        for col,caption in enumerate(captions):
             lamp(side+caption,u+20+col*21,113+row*16,caption,18,11)
 
 # Five across: captain PFD/ND, upper engine DU, FO ND/PFD. Lower DU on centre stack.
@@ -227,8 +296,8 @@ for side,u in [('Captain',493),('FO',1510)]:
     knob(side+' lower DU',u+39,310,'',12)
     text(side+' main DU title','MAIN PANEL DUs',u-39,265,6)
     text(side+' lower DU title','LOWER DU',u+39,265,6)
-    for dx in (-39,39):
-        for j,label in enumerate(['OUTBD','NORM','INBD']): text(side+label+str(dx),label,u+dx+(j-1)*24,287,4.5)
+    ring_legends(side+' main DU',u-39,310,21,['OUTBD PFD','NORM','ENG PRI','PFD','MFD'],-80,80,3.2)
+    ring_legends(side+' lower DU',u+39,310,21,['ENG PRI','NORM','ND'],-60,60,3.2)
 for side,u in [('Captain',679),('FO',1340)]:
     plate(side+' AFDS alerts',u,287,152,47)
     for i,label in enumerate(['A/P','A/T','FMC']): lamp(side+label,u-46+i*23,282,label,17,18)

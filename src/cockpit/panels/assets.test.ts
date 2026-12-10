@@ -204,7 +204,8 @@ describe('Blender runtime asset contract', () => {
       expect(panes[1].extras!.apertureCorners![2]).toEqual(panes[2].extras!.apertureCorners![3]);
       for (const part of ['aft fixed window pane', 'windscreen lower cheek',
         'window sill transition', 'upper window shoulder 0', 'aft upper sidewall',
-        'sliding window lower track', 'emergency rope access hatch', 'overhead cradle rail',
+        'sliding window lower track', 'emergency rope access hatch', 'overhead housing cheek',
+        'side-console shelf', 'side-console fascia', 'chart holder pocket',
         'roof speaker grille', 'window grab rail 0']) {
         expect(names.has(`${side} ${part}`), part).toBe(true);
       }

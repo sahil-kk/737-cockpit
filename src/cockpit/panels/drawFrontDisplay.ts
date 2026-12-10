@@ -56,12 +56,13 @@ export function drawFrontDisplay(ctx: CanvasRenderingContext2D, name: string, d:
     const id=name.slice(4);
     const values: Record<string,string> = {
       selectedSpeed:String(d.controls.selectedSpeed), selectedHeading:String(d.controls.selectedHeading).padStart(3,'0'),
-      selectedAltitude:String(d.controls.selectedAltitude).padStart(5,'0'), verticalSpeed:String(d.controls.verticalSpeed),
+      selectedAltitude:String(d.controls.selectedAltitude).padStart(5,'0'), // The V/S window is blank until V/S mode is engaged.
+      verticalSpeed:d.outputs.vs?String(d.controls.verticalSpeed):'',
       courseLeft:String(d.controls.courseLeft).padStart(3,'0'),
       courseRight:String(d.controls.courseRight).padStart(3,'0'),
     };
     const value = values[id] ?? '---';
-    text(value,384,405,value.length > 3 ? 210 : 300,WHITE);
+    if (value) text(value,384,405,value.length > 3 ? 210 : 300,WHITE);
   } else if(name==='engine') {
     text('1',220,38,24); text('2',520,38,24);
     dial(200,155,'N1 %',d.n1[0],110); dial(500,155,'N1 %',d.n1[1],110);

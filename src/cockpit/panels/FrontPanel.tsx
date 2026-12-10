@@ -45,12 +45,16 @@ export function FrontPanel() {
     const panel = scene.clone(true);
     const displays: { name: string; canvas: HTMLCanvasElement; texture: THREE.CanvasTexture }[] = [];
     const knobs: THREE.Object3D[] = [];
+    const toggles: THREE.Object3D[] = [];
+    const thumbwheels: THREE.Object3D[] = [];
     const buttons: ButtonRef[] = [];
     const lamps: THREE.Mesh[] = [];
     let gearLever: THREE.Object3D | undefined;
     panel.traverse((object) => {
       if (object.userData.controlId === 'gearLever') gearLever = object;
       if (object.userData.controlType === 'rotary') knobs.push(object);
+      if (object.userData.controlType === 'toggle') toggles.push(object);
+      if (object.userData.controlType === 'thumbwheel') thumbwheels.push(object);
       if (object.userData.controlType === 'button') {
         buttons.push({
           object,
@@ -73,7 +77,7 @@ export function FrontPanel() {
       object.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }); previous.dispose();
       displays.push({ name: object.userData.display, canvas, texture });
     });
-    return { panel, displays, knobs, buttons, lamps, gearLever,
+    return { panel, displays, knobs, toggles, thumbwheels, buttons, lamps, gearLever,
       gearBaseY: gearLever?.position.y ?? 0 };
   }, [scene]);
   useEffect(() => () => {
@@ -120,8 +124,20 @@ export function FrontPanel() {
     for (const knob of model.knobs) {
       const value = controlValue(aircraft, knob.userData.controlId);
       // glTF converts the authored face-normal Y axis into the runtime Z axis.
+      const id = knob.userData.controlId;
+      // Bank ring: 20 degrees of ring travel per 5 degree bank-limit detent.
       knob.rotation.z = THREE.MathUtils.damp(knob.rotation.z,
-        knob.userData.controlId === 'autobrakeSelector' ? (value - 1) * .28 : value * .025, 18, delta);
+        id === 'autobrakeSelector' ? (value - 1) * .28 : id === 'bankLimit' ? -(value - 20) * .0698 : value * .025, 18, delta);
+    }
+    for (const toggle of model.toggles) {
+      // Lever up = ON (F/D ON, A/T ARM).
+      const on = controlValue(aircraft, toggle.userData.controlId) > .5;
+      toggle.rotation.x = THREE.MathUtils.damp(toggle.rotation.x, on ? .38 : -.38, 22, delta);
+    }
+    for (const wheel of model.thumbwheels) {
+      // Thumbwheel turns about the panel's horizontal axis: 100 fpm per rib step.
+      const value = controlValue(aircraft, wheel.userData.controlId);
+      wheel.rotation.x = THREE.MathUtils.damp(wheel.rotation.x, value * .0045, 18, delta);
     }
     if (model.gearLever) {
       // Only the handle moves; gear-status lights remain unlit without gear feedback.
@@ -135,7 +151,7 @@ export function FrontPanel() {
     event.stopPropagation();
     const id = String(node.userData.controlId);
     operateControl(aircraft, id, nextControlValue(aircraft, id, controlValue(aircraft, id), 1, event.shiftKey));
-    void playControlSound(node.userData.controlType === 'rotary' ? 'rotary' : 'toggle');
+    void playControlSound(['rotary', 'thumbwheel'].includes(node.userData.controlType) ? 'rotary' : 'toggle');
   };
 
   const onPointerDown = (event: ThreeEvent<PointerEvent>) => {

@@ -14,7 +14,7 @@ describe('reference-guided quadrant checkpoint', () => {
   it('exports independently bound primary, reverse, trim-wheel and cutout controls', () => {
     const n = nodes('public/models/throttle-quadrant.glb');
     expect(n.filter(o => o.extras?.controlId).map(o => o.extras!.controlId).sort())
-      .toEqual(['flaps','fuel1','fuel2','reverse1','reverse2','speedBrake','throttle1','throttle2',
+      .toEqual(['atDisengage','atDisengage','flaps','fuel1','fuel2','reverse1','reverse2','speedBrake','throttle1','throttle2',
         'trimAutopilotCutout','trimMainCutout','trimWheelLeft','trimWheelRight']);
     for (const name of ['Quadrant arched top deck','Stabilizer trim wheel -1','Stabilizer trim wheel 1',
       'Reverse paddle throttle1','Reverse paddle throttle2','GRIP_flaps','GRIP_speedBrake']) {
@@ -49,4 +49,11 @@ describe('reference-guided quadrant checkpoint', () => {
       expect(n.some(o => o.name === `${side} seat pedestal`)).toBe(false);
     }
   });
+});
+
+it('A/T disengage switch on the thrust lever releases A/T ARM', () => {
+  const s = useAircraftStore.getState();
+  s.setOverhead('autothrottle', 1);
+  operateControl(useAircraftStore.getState(), 'atDisengage', 1);
+  expect(useAircraftStore.getState().overhead.controls.autothrottle).toBe(0);
 });

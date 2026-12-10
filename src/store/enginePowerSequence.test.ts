@@ -13,7 +13,7 @@ const advance=(seconds:number)=>{for(let i=0;i<seconds*10;i++){state().tickApu(.
 const power=()=>electricalPower(state().electrical);
 beforeEach(()=>useAircraftStore.setState(structuredClone(initialAircraftState)));
 const start=()=>{
-  select('BATTERY',1);select('STANDBY_POWER',2);select('APU_START',2);advance(61);select('APU_GENERATOR',1);
+  select('BATTERY',1);select('STANDBY_POWER',2);select('APU_START',2);advance(61);select('APU_GENERATOR',1);select('APU_GENERATOR_2',1);
   select('apuBleed',1);select('isolation',2);select('start1',1);select('start2',1);advance(20);
   select('fuel1',1);select('fuel2',1);advance(35);
 };
@@ -62,7 +62,7 @@ it('common source selection replaces engine supply without parallel sources',()=
   start();select('GENERATOR_1',1);select('GENERATOR_2',1);
   select('GROUND_POWER',1);expect(power().transferSources).toEqual(['GROUND','GROUND']);
   expect(state().electrical.engineGeneratorOn).toEqual([false,false]);
-  select('APU_GENERATOR',1);expect(power().transferSources).toEqual(['APU','APU']);
+  select('APU_GENERATOR',1);select('APU_GENERATOR_2',1);expect(power().transferSources).toEqual(['APU','APU']);
   expect(state().electrical.groundPowerOn).toBe(false);
 });
 
@@ -89,4 +89,18 @@ it('repeats 25 full start/transfer/shutdown sequences in both engine-generator o
     expect(power()).toMatchObject({ac:false,dc:false});
     expect(state().electrical.engineGeneratorOn).toEqual([false,false]);
   }
+});
+
+it('each APU GEN switch connects the APU generator to its own transfer bus', () => {
+  select('BATTERY',1);select('APU_START',2);advance(61);
+  select('APU_GENERATOR_2',1);
+  expect(power().transferSources).toEqual([null,'APU']);
+  expect(state().electrical).toMatchObject({ apuGeneratorOn: false, apuGenerator2On: true });
+  select('APU_GENERATOR',1);
+  expect(power().transferSources).toEqual(['APU','APU']);
+  select('APU_GENERATOR_2',0);
+  expect(power().transferSources).toEqual(['APU',null]);
+  // Shutting the APU down drops both connections.
+  select('APU_GENERATOR_2',1);select('APU_START',0);
+  expect(state().electrical).toMatchObject({ apuGeneratorOn: false, apuGenerator2On: false });
 });

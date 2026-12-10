@@ -26,7 +26,7 @@ describe('electrical meter segments', () => {
   });
   it('AC amps follow switched loads and galley shedding', () => {
     const state = structuredClone(initialAircraftState);
-    Object.assign(state.electrical, { batteryOn: true, apuPhase: 'running', apuGeneratorOn: true });
+    Object.assign(state.electrical, { batteryOn: true, apuPhase: 'running', apuGeneratorOn: true, apuGenerator2On: true });
     const amps = () => Number(electricalMeterValues(state).AC_AMPS);
     const base = amps();
     state.overhead.controls.hydElec1 = 1;

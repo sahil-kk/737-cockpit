@@ -12,7 +12,7 @@ const base: ElectricalState = {
   apuSwitchOn: false,
   apuPhase: "off",
   apuStartElapsed: 0,
-  apuGeneratorOn: false,
+  apuGeneratorOn: false, apuGenerator2On: false,
   engineGeneratorOn: [false, false], engineGeneratorAvailable: [false, false], engineDriveDisconnected: [false, false],
   busPowered: false,
   batteryCharge: 1, trFailed: [false, false, false], apuFault: false,

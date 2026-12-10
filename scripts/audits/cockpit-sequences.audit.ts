@@ -26,7 +26,8 @@ const advance = (seconds: number) => {
 const apuPower = () => {
   select('BATTERY',1); select('STANDBY_POWER',2);
   select('APU_START',1); select('APU_START',2); advance(61);
-  select('APU_GENERATOR',1);
+  // Both APU GEN switches: one per transfer bus.
+  select('APU_GENERATOR',1); select('APU_GENERATOR_2',1);
 };
 const startEngine = (index: 1 | 2) => {
   select('apuBleed',1); select('isolation',2); select('pack1',0); select('pack2',0);

@@ -15,6 +15,7 @@ export function controlValue(state: AircraftStore, id: string): number {
   if (id === 'GROUND_POWER') return Number(state.electrical.groundPowerOn);
   if (id === 'BUS_TRANSFER') return Number(state.electrical.busTransferAuto);
   if (id === 'APU_GENERATOR') return Number(state.electrical.apuGeneratorOn);
+  if (id === 'APU_GENERATOR_2') return Number(state.electrical.apuGenerator2On);
   if (id === 'GENERATOR_1' || id === 'GENERATOR_2') return Number(state.electrical.engineGeneratorOn[id === 'GENERATOR_1' ? 0 : 1]);
   if (id === 'DRIVE_DISCONNECT_1' || id === 'DRIVE_DISCONNECT_2') return Number(state.electrical.engineDriveDisconnected[id === 'DRIVE_DISCONNECT_1' ? 0 : 1]);
   if (FUEL_PUMPS.includes(id as FuelPump)) return Number(state.fuel.pumps[id as FuelPump]);
@@ -66,8 +67,12 @@ export function operateControl(state: AircraftStore, id: string, value: number) 
   const electricalActions: Record<string, () => void> = {
     BATTERY: state.toggleBattery,
     GROUND_POWER: state.toggleGroundPower, BUS_TRANSFER: state.toggleBusTransfer,
-    APU_GENERATOR: state.toggleApuGenerator,
   };
+  // The two APU GEN switches each connect the APU generator to one transfer bus.
+  if (id === 'APU_GENERATOR' || id === 'APU_GENERATOR_2') {
+    state.setApuGenerator(id === 'APU_GENERATOR' ? 0 : 1, Boolean(value));
+    return;
+  }
   if (id in electricalActions) {
     if (controlValue(state, id) !== Number(Boolean(value))) electricalActions[id]();
     return;

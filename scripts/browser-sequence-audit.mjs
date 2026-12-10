@@ -387,6 +387,11 @@ try {
   await clickAt(`o=>o.userData.controlId==='dcMeter'`);
   const angle1=await meterAngle();
   await physical('reference DC meter selector advances a detent and rotates',s=>s.overhead.controls.dcMeter===meterBefore+1&&Math.abs(angle1-angle0)>.3);
+  // Second APU GEN switch connects the APU generator to transfer bus 2 only.
+  await evaluate(`${access}if(!aircraft.electrical.batteryOn)aircraft.toggleBattery();if(aircraft.electrical.groundPowerOn)aircraft.toggleGroundPower();
+    aircraft.setApuSwitch(true);advance(61);aircraft.setApuGenerator(0,false);aircraft.setApuGenerator(1,false);`);
+  await clickAt(`o=>o.userData.controlId==='APU_GENERATOR_2'`);
+  await physical('APU GEN 2 switch puts the APU generator on transfer bus 2',s=>s.electrical.apuGenerator2On&&!s.electrical.apuGeneratorOn);
   await clickAt(`o=>o.userData.controlId==='cabUtil'`);
   await physical('reference CAB/UTIL toggle switches off',s=>s.overhead.controls.cabUtil===0);
   await clickAt(`o=>o.userData.controlId==='cabUtil'`);

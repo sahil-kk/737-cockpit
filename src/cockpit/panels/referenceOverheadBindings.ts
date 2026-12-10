@@ -15,6 +15,8 @@ const spread = (count: number, half: number) =>
  * build_reference_overhead.py; the GLB itself is unchanged. */
 const TOGGLES: Record<string, { id: string; detents?: number[] }> = {
   CAB_UTIL: { id: 'cabUtil' }, IFE_PASS: { id: 'ifePass' },
+  // Second APU GEN switch: APU generator to transfer bus 2.
+  APU_2_BUS: { id: 'APU_GENERATOR_2' },
   WINDOW_HEAT_2: { id: 'windowHeat3' }, WINDOW_HEAT_3: { id: 'windowHeat4' },
   PROBE_HEAT_FO: { id: 'probeHeat2' }, RECIRC_0: { id: 'recircFanL' }, RECIRC_1: { id: 'recircFanR' },
   ALTERNATE_FLAPS_LEVER: { id: 'altFlapsPosition', detents: [-TOGGLE, 0, TOGGLE] },

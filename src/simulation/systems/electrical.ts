@@ -10,13 +10,18 @@ export type AcSource = 'GEN1' | 'GEN2' | 'APU' | 'GROUND' | null;
 export function electricalPower(state: ElectricalState) {
   const generators = state.engineGeneratorOn.map((on, i) =>
     on && state.engineGeneratorAvailable[i] && !state.engineDriveDisconnected[i]);
-  const common: AcSource = !state.busTransferAuto ? null
-    : state.groundPowerOn && state.groundPowerAvailable ? 'GROUND'
-    : state.apuGeneratorOn && state.apuPhase === 'running' ? 'APU' : null;
-  const transferSources: [AcSource, AcSource] = [
-    generators[0] ? 'GEN1' : common ?? (state.busTransferAuto && generators[1] ? 'GEN2' : null),
-    generators[1] ? 'GEN2' : common ?? (state.busTransferAuto && generators[0] ? 'GEN1' : null),
-  ];
+  // Each APU GEN switch connects the APU generator to its own transfer bus.
+  const apuRunning = state.apuPhase === 'running';
+  const apu = [state.apuGeneratorOn && apuRunning, (state.apuGenerator2On ?? false) && apuRunning];
+  const external = state.busTransferAuto && state.groundPowerOn && state.groundPowerAvailable;
+  const busSource = (i: 0 | 1): AcSource => {
+    if (generators[i]) return i === 0 ? 'GEN1' : 'GEN2';
+    if (!state.busTransferAuto) return null;
+    if (external) return 'GROUND';
+    if (apu[i]) return 'APU';
+    return generators[1 - i] ? (i === 0 ? 'GEN2' : 'GEN1') : null;
+  };
+  const transferSources: [AcSource, AcSource] = [busSource(0), busSource(1)];
   const ac1 = transferSources[0] !== null, ac2 = transferSources[1] !== null;
   const failed = state.trFailed ?? [false, false, false];
   const tr: [boolean, boolean, boolean] = [ac1 && !failed[0], ac2 && !failed[1], (ac2 || ac1) && !failed[2]];
@@ -56,10 +61,12 @@ export function setEngineGenerator(state: ElectricalState, index: 0 | 1, on: boo
   if (on && (!state.engineGeneratorAvailable[index] || state.engineDriveDisconnected[index])) return state;
   const engineGeneratorOn: [boolean, boolean] = [...state.engineGeneratorOn];
   engineGeneratorOn[index] = on;
-  // Once both engine sources take their buses, the common-source breaker opens.
+  // An engine generator taking its bus trips that bus's APU GEN connection;
+  // once both engines carry their buses, external power disconnects too.
   const both = engineGeneratorOn.every(Boolean);
   return deriveBus({ ...state, engineGeneratorOn,
-    ...(both ? { groundPowerOn: false, apuGeneratorOn: false } : {}) });
+    ...(on ? (index === 0 ? { apuGeneratorOn: false } : { apuGenerator2On: false }) : {}),
+    ...(both ? { groundPowerOn: false, apuGeneratorOn: false, apuGenerator2On: false } : {}) });
 }
 
 /** Raw latch. Cockpit use goes through the guarded switch in the store, which
@@ -115,16 +122,27 @@ export function toggleGroundPower(state: ElectricalState): ElectricalState {
   if (!state.groundPowerAvailable && !state.groundPowerOn) return state;
   const on = !state.groundPowerOn;
   return deriveBus({ ...state, groundPowerOn: on,
-    ...(on ? { apuGeneratorOn: false, engineGeneratorOn: [false, false] as [boolean, boolean] } : {}) });
+    ...(on ? { apuGeneratorOn: false, apuGenerator2On: false, engineGeneratorOn: [false, false] as [boolean, boolean] } : {}) });
 }
 
 export function toggleBusTransfer(state: ElectricalState): ElectricalState {
   return deriveBus({ ...state, busTransferAuto: !state.busTransferAuto });
 }
 
+/** One APU GEN switch: connects (or removes) the APU generator on one
+ * transfer bus. Connecting trips ground power and that bus's engine generator. */
+export function setApuGenerator(state: ElectricalState, bus: 0 | 1, on: boolean): ElectricalState {
+  if (![0, 1].includes(bus) || typeof on !== 'boolean') return state;
+  if (on && state.apuPhase !== "running") return state;
+  const engineGeneratorOn: [boolean, boolean] = [...state.engineGeneratorOn];
+  if (on) engineGeneratorOn[bus] = false;
+  return deriveBus({ ...state, ...(bus === 0 ? { apuGeneratorOn: on } : { apuGenerator2On: on }),
+    ...(on ? { groundPowerOn: false, engineGeneratorOn } : {}) });
+}
+
+/** Both APU GEN switches together (scripted sequences and the instructor). */
 export function toggleApuGenerator(state: ElectricalState): ElectricalState {
   if (state.apuPhase !== "running") return state;
-  const on = !state.apuGeneratorOn;
-  return deriveBus({ ...state, apuGeneratorOn: on,
-    ...(on ? { groundPowerOn: false, engineGeneratorOn: [false, false] as [boolean, boolean] } : {}) });
+  const on = !(state.apuGeneratorOn || state.apuGenerator2On);
+  return setApuGenerator(setApuGenerator(state, 0, on), 1, on);
 }

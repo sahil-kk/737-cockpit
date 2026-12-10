@@ -98,7 +98,7 @@ export function drawFrontDisplay(ctx: CanvasRenderingContext2D, name: string, d:
       text(pump.pressure?'PRESS':pump.selected?'LOW PRESS':'OFF',x,y+26,20,pump.pressure?GREEN:pump.selected?AMBER:WHITE);
     }
     text(`GEAR SEL ${d.gearSelection}  |  AUTO BRAKE SEL ${d.autobrakeSelection}`,384,691,21);
-    text(`APU ${d.apuPhase.toUpperCase()}  |  TOTAL ${Math.round(d.totalFuel)} KG`,384,733,23);
+    text(`TOTAL FUEL ${Math.round(d.totalFuel)} KG`,384,733,23);
   } else if(name.startsWith('pfd') || name==='standby') {
     const right=name.endsWith('Right');
     // Retain the PFD's instrument regions; no artificial horizon or flight values.

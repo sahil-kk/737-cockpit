@@ -16,6 +16,7 @@ export function setApuSwitch(state: ElectricalState, on: boolean): ElectricalSta
     apuPhase: "off",
     apuStartElapsed: 0,
     apuGeneratorOn: false,
+    apuGenerator2On: false,
   });
 }
 
@@ -37,6 +38,7 @@ export function tickApu(state: ElectricalState, delta: number): ElectricalState 
       apuPhase: "running",
       apuStartElapsed: APU_START_DURATION,
       apuGeneratorOn: false,
+      apuGenerator2On: false,
     });
   }
   return { ...state, apuStartElapsed: elapsed };

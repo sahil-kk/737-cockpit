@@ -17,7 +17,10 @@ export interface ElectricalState {
   apuSwitchOn: boolean;
   apuPhase: ApuPhase;
   apuStartElapsed: number;
+  /** APU GEN switch for transfer bus 1 (the left of the two APU GEN switches). */
   apuGeneratorOn: boolean;
+  /** APU GEN switch for transfer bus 2. */
+  apuGenerator2On: boolean;
   engineGeneratorOn: [boolean, boolean];
   engineGeneratorAvailable: [boolean, boolean];
   /** IDG disconnect is latched; only a cold/dark maintenance reset reconnects it. */
@@ -195,6 +198,7 @@ export const initialAircraftState: AircraftState = {
     apuPhase: "off",
     apuStartElapsed: 0,
     apuGeneratorOn: false,
+    apuGenerator2On: false,
     engineGeneratorOn: [false, false],
     engineGeneratorAvailable: [false, false],
     engineDriveDisconnected: [false, false],

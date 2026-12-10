@@ -5,7 +5,7 @@ import { tickFuel, toggleFuelPump as toggleFuelPumpSystem, type FuelPump } from 
 import { initialAircraftState, type AircraftState } from "@/simulation/AircraftState";
 import type { StandbyPowerMode } from '@/simulation/AircraftState';
 import {
-  toggleApuGenerator as toggleApuGeneratorSystem,
+  toggleApuGenerator as toggleApuGeneratorSystem, setApuGenerator as setApuGeneratorSystem,
   toggleBattery as toggleBatterySystem,
   toggleBusTransfer as toggleBusTransferSystem,
   toggleGroundPower as toggleGroundPowerSystem,
@@ -67,6 +67,7 @@ interface AircraftActions {
   toggleGroundPower: () => void;
   toggleBusTransfer: () => void;
   toggleApuGenerator: () => void;
+  setApuGenerator: (bus: 0 | 1, on: boolean) => void;
   setEngineGenerator: (index: 0 | 1, on: boolean) => void;
   disconnectEngineDrive: (index: 0 | 1) => void;
   setApuSwitch: (on: boolean) => void;
@@ -180,6 +181,8 @@ export const useAircraftStore = create<AircraftStore>((set) => ({
     set((state) => ({ electrical: toggleBusTransferSystem(state.electrical) })),
   toggleApuGenerator: () =>
     set((state) => ({ electrical: toggleApuGeneratorSystem(state.electrical) })),
+  setApuGenerator: (bus, on) =>
+    set((state) => ({ electrical: setApuGeneratorSystem(aircraftElectricalState(state), bus, on) })),
   setEngineGenerator: (index, on) => set((state) => ({
     electrical: setEngineGeneratorSystem(aircraftElectricalState(state), index, on),
   })),

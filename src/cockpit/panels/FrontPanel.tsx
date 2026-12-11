@@ -8,6 +8,7 @@ import { useAircraftStore } from '@/store/aircraftStore';
 import { controlValue, nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
 import { frontPanelData } from './frontPanelData';
+import { canvasSignature } from './displaySignature';
 import { drawFrontDisplay } from './drawFrontDisplay';
 
 const PATH = '/models/front-panel.glb';
@@ -24,6 +25,20 @@ interface ButtonRef {
   id: string;
   subType: 'latching' | 'momentary';
   pressed: boolean;
+}
+
+interface FrontDisplay { name: string; canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; signature: string }
+
+/** Redraws a display and re-uploads its texture only when what it shows has
+ * changed (the clocks change every second). */
+function redrawDisplay(display: FrontDisplay, data: ReturnType<typeof frontPanelData>) {
+  const { width, height } = display.canvas;
+  const signature = canvasSignature(width, height, ctx => drawFrontDisplay(ctx, display.name, data));
+  if (signature === display.signature) return;
+  display.signature = signature;
+  const ctx = display.canvas.getContext('2d');
+  if (ctx) drawFrontDisplay(ctx, display.name, data);
+  display.texture.needsUpdate = true;
 }
 
 export function FrontPanel() {
@@ -43,7 +58,7 @@ export function FrontPanel() {
   }, []);
   const model = useMemo(() => {
     const panel = scene.clone(true);
-    const displays: { name: string; canvas: HTMLCanvasElement; texture: THREE.CanvasTexture }[] = [];
+    const displays: FrontDisplay[] = [];
     const knobs: THREE.Object3D[] = [];
     const toggles: THREE.Object3D[] = [];
     const thumbwheels: THREE.Object3D[] = [];
@@ -75,7 +90,7 @@ export function FrontPanel() {
       const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.flipY = false;
       const previous = object.material as THREE.Material;
       object.material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }); previous.dispose();
-      displays.push({ name: object.userData.display, canvas, texture });
+      displays.push({ name: object.userData.display, canvas, texture, signature: '' });
     });
     return { panel, displays, knobs, toggles, thumbwheels, buttons, lamps, gearLever,
       gearBaseY: gearLever?.position.y ?? 0 };
@@ -88,13 +103,7 @@ export function FrontPanel() {
   }, [model]);
   useEffect(() => {
     const data = frontPanelData(aircraft);
-    for (const display of model.displays) {
-      const ctx = display.canvas.getContext('2d');
-      if (ctx) drawFrontDisplay(ctx, display.name, data);
-      // Three.js GPU resources are imperative objects, not React state.
-      // eslint-disable-next-line react-hooks/immutability
-      display.texture.needsUpdate = true;
-    }
+    for (const display of model.displays) redrawDisplay(display, data);
     for (const lamp of model.lamps) {
       const id = lamp.userData.status;
       // The red glareshield lamp is FIRE WARN: lit by a detected fire (or OVHT/FIRE test) until BELL CUTOUT.
@@ -102,6 +111,8 @@ export function FrontPanel() {
         : Boolean(data.outputs[id as keyof typeof data.outputs]);
       const mat = lamp.material as THREE.MeshStandardMaterial;
       const color = id === 'fireTest' ? '#f32716' : id === 'masterCaution' ? '#ffb329' : '#54ec81';
+      // Three.js materials are imperative objects, not React state.
+      // eslint-disable-next-line react-hooks/immutability
       mat.color.set(on ? color : '#101614'); mat.emissive.set(on ? color : '#000000'); mat.emissiveIntensity = on ? .6 : 0;
     }
   }, [aircraft, model]);

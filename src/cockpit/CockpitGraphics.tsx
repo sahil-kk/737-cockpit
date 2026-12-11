@@ -62,8 +62,21 @@ function ShadowFlags({ quality }: { quality: GraphicsQuality }) {
       if (material) (Array.isArray(material) ? material : [material]).forEach(m => { m.needsUpdate = true; });
     });
   }, [quality, gl, scene]);
+  // Re-render the shadow map only after something that casts shadows has
+  // moved (switches, levers, yokes), at most ~6 times a second, plus a short
+  // settle period for animations to finish. A full shadow pass every few
+  // frames caused regular frame-time spikes on HIGH.
+  const shadowsDirty = useRef(30);
+  const lighting = useTimeLighting();
+  useEffect(() => { shadowsDirty.current = 30; }, [lighting]);
+  useEffect(() => useAircraftStore.subscribe((state, previous) => {
+    if (state.overhead.controls !== previous.overhead.controls || state.flightControls !== previous.flightControls) shadowsDirty.current = 30;
+  }), []);
   useFrame(({ gl: renderer }) => {
-    if (quality === 'high' && frame.current % 20 === 0) renderer.shadowMap.needsUpdate = true;
+    if (quality === 'high' && shadowsDirty.current > 0 && frame.current % 10 === 0) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowsDirty.current -= 10;
+    }
     if (frame.current++ % 30) return;
     const world = new THREE.Vector3();
     scene.traverse(o => {
@@ -79,6 +92,7 @@ function ShadowFlags({ quality }: { quality: GraphicsQuality }) {
       let outside = false;
       for (let n: THREE.Object3D | null = o; n; n = n.parent) if (n.name === 'OUTSIDE_WORLD') { outside = true; break; }
       o.castShadow = quality === 'high' && !glass && !screen && !outside && radius > .01;
+      shadowsDirty.current = 30;
       o.receiveShadow = quality === 'high' && !glass;
     });
   });

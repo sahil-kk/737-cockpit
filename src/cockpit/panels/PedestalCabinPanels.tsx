@@ -174,17 +174,20 @@ function Toggle({ at, up = true, onClick }: { at: [number, number]; up?: boolean
 function LitLegend({ at, size, id, on, color, label, offColor = '#3b3f42' }: {
   at: [number, number]; size: [number, number]; id: string; on: boolean; color: string; label: string; offColor?: string;
 }) {
+  // size is a new array literal on every render: depend on its numbers, or
+  // every store update would rebuild and re-upload this texture.
+  const [width, height] = size;
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(size[0] * 16); canvas.height = Math.round(size[1] * 16);
+    canvas.width = Math.round(width * 16); canvas.height = Math.round(height * 16);
     const c = canvas.getContext('2d')!;
     c.setTransform(16, 0, 0, 16, 0, 0);
-    text(c, label, size[0] / 2, size[1] / 2, Math.min(2.4, size[1] * .32, size[0] / (Math.max(...label.split('\n').map(l => l.length)) * .75)), 'center', '#ffffff');
+    text(c, label, width / 2, height / 2, Math.min(2.4, height * .32, width / (Math.max(...label.split('\n').map(l => l.length)) * .75)), 'center', '#ffffff');
     const t = new THREE.CanvasTexture(canvas);
     // The module's child group mirrors y; keep the lettering upright.
     t.flipY = false;
     return t;
-  }, [label, size]);
+  }, [label, width, height]);
   useEffect(() => () => texture.dispose(), [texture]);
   return <group position={[at[0], at[1], .12]}>
     <mesh><planeGeometry args={size} /><meshBasicMaterial color="#0b0d0e" /></mesh>

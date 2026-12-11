@@ -120,7 +120,26 @@ interface AircraftActions {
 
 export type AircraftStore = AircraftState & AircraftActions;
 
-export const useAircraftStore = create<AircraftStore>((set) => ({
+type Partial_ = Partial<AircraftStore> | AircraftStore;
+
+/** Drops updates that change nothing. The systems tick (and the APU tick,
+ * every frame) often return the same sub-states; a blind set would still make
+ * a new store object, re-render every panel subscribed to the whole store and
+ * make the main panel redraw and re-upload all its display textures. */
+export function unchangedUpdate(state: AircraftStore, partial: Partial_): boolean {
+  if (partial === state) return true;
+  for (const key in partial) {
+    if (partial[key as keyof AircraftStore] !== state[key as keyof AircraftStore]) return false;
+  }
+  return true;
+}
+
+export const useAircraftStore = create<AircraftStore>((rawSet) => {
+  const set = (partial: Partial_ | ((state: AircraftStore) => Partial_)) => rawSet((state) => {
+    const next = typeof partial === 'function' ? partial(state) : partial;
+    return unchangedUpdate(state, next) ? state : next;
+  });
+  return {
   ...initialAircraftState,
   dischargeFireBottle: (target, bottle) => set(state => ({fireProtection: dischargeFireBottleSystem(state, target, bottle)})),
   pressFmcKey: (key, scratchpad, side = 'captain') => set((state) => {
@@ -301,4 +320,5 @@ export const useAircraftStore = create<AircraftStore>((set) => ({
     return { environment: { ...state.environment, latitude, longitude } };
   }),
   setIrsFastAlign: (fast) => set((state) => ({ environment: { ...state.environment, irsFastAlign: fast } })),
-}));
+};
+});

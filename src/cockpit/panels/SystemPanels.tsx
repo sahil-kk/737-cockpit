@@ -73,34 +73,42 @@ function SystemPanel({ definition, source }: { definition: PanelDefinition; sour
     return { canvas, texture };
   }, [definition.displayOnly, definition.keypad]);
   useEffect(() => () => display.texture.dispose(), [display]);
+  const numeric = definition.controls.filter((c) => c.length > 2)
+    .map((c) => `${c[1]} ${controlValue(aircraft, String(c[0]))}`);
+  const summaries: Record<string, string> = {
+    hydraulics: `A ${outputs.hydPressureA} PSI   B ${outputs.hydPressureB} PSI`,
+    bleed: `DUCT ${outputs.ductPressure} PSI`,
+    'air-conditioning': `CABIN ${outputs.cabinTemperatureC.toFixed(1)} C / SET ${aircraft.overhead.controls.cabinTemp} C`,
+    pressurization: `CAB ${Math.round(outputs.cabinAltitudeFt)} / LAND ${aircraft.overhead.controls.landingAltitude} FT`,
+    'engine-start': `N2  ${aircraft.overhead.n2.map((n) => n.toFixed(1)).join(' / ')} %`,
+    irs: `ALIGN L ${Math.round(aircraft.overhead.irsElapsed[0])}/60  R ${Math.round(aircraft.overhead.irsElapsed[1])}/60`,
+    'vhf-radio': `${(aircraft.overhead.controls.comActive / 1000).toFixed(3)}  STBY ${(aircraft.overhead.controls.comStandby / 1000).toFixed(3)}`,
+    'nav-radio': `${(aircraft.overhead.controls.navActive / 100).toFixed(2)}  STBY ${(aircraft.overhead.controls.navStandby / 100).toFixed(2)}`,
+    transponder: transponderReadout(aircraft.transponder),
+    'engine-display': `GROUND OPERATIONS\nN2 L ${aircraft.overhead.n2[0].toFixed(1)} %\nN2 R ${aircraft.overhead.n2[1].toFixed(1)} %\nAPU ${aircraft.electrical.apuPhase.toUpperCase()}\nAC ${outputs.ac ? 'POWERED' : 'OFF'}`,
+    'fuel-display': `FUEL KG\nLEFT ${aircraft.fuel.tankKg.LEFT}\nCENTER ${aircraft.fuel.tankKg.CENTER}\nRIGHT ${aircraft.fuel.tankKg.RIGHT}\nHYD A ${outputs.hydPressureA} PSI\nHYD B ${outputs.hydPressureB} PSI`,
+    'air-display': `DUCT ${outputs.ductPressure} PSI\nPACK L ${outputs.pack1 ? 'ON' : 'OFF'}\nPACK R ${outputs.pack2 ? 'ON' : 'OFF'}\nCABIN ${outputs.cabinTemperatureC.toFixed(1)} C\nCAB ALT ${Math.round(outputs.cabinAltitudeFt)} FT`,
+    cdu: `ORIGIN ${aircraft.fmc.origin || '----'}\nDEST ${aircraft.fmc.destination || '----'}\nCRZ ${aircraft.fmc.cruiseAltitude} FT\n${aircraft.fmc.activeRoute ? 'ACTIVE' : 'MOD'} ROUTE\n${aircraft.fmc.message}\n[${aircraft.fmc.scratchpad}]`,
+  };
+  const text = summaries[definition.id] ?? (numeric.join(' / ') || definition.lamps
+    .map(([key, label]) => `${label} ${outputs[key as keyof typeof outputs] ? 'ON' : 'OFF'}`).join('   '));
+  const powered = outputs.dc;
+  // Redraw and re-upload only when the shown text changes, not on every
+  // store update (the systems tick runs ten times a second).
   useEffect(() => {
     const context = display.canvas.getContext('2d');
     if (!context) return;
     context.fillStyle = '#071015'; context.fillRect(0, 0, 1024, display.canvas.height);
-    const numeric = definition.controls.filter((c) => c.length > 2)
-      .map((c) => `${c[1]} ${controlValue(aircraft, String(c[0]))}`);
-    const summaries: Record<string, string> = {
-      hydraulics: `A ${outputs.hydPressureA} PSI   B ${outputs.hydPressureB} PSI`,
-      bleed: `DUCT ${outputs.ductPressure} PSI`,
-      'air-conditioning': `CABIN ${outputs.cabinTemperatureC.toFixed(1)} C / SET ${aircraft.overhead.controls.cabinTemp} C`,
-      pressurization: `CAB ${Math.round(outputs.cabinAltitudeFt)} / LAND ${aircraft.overhead.controls.landingAltitude} FT`,
-      'engine-start': `N2  ${aircraft.overhead.n2.map((n) => n.toFixed(1)).join(' / ')} %`,
-      irs: `ALIGN L ${Math.round(aircraft.overhead.irsElapsed[0])}/60  R ${Math.round(aircraft.overhead.irsElapsed[1])}/60`,
-      'vhf-radio': `${(aircraft.overhead.controls.comActive / 1000).toFixed(3)}  STBY ${(aircraft.overhead.controls.comStandby / 1000).toFixed(3)}`,
-      'nav-radio': `${(aircraft.overhead.controls.navActive / 100).toFixed(2)}  STBY ${(aircraft.overhead.controls.navStandby / 100).toFixed(2)}`,
-      transponder: transponderReadout(aircraft.transponder),
-      'engine-display': `GROUND OPERATIONS\nN2 L ${aircraft.overhead.n2[0].toFixed(1)} %\nN2 R ${aircraft.overhead.n2[1].toFixed(1)} %\nAPU ${aircraft.electrical.apuPhase.toUpperCase()}\nAC ${outputs.ac ? 'POWERED' : 'OFF'}`,
-      'fuel-display': `FUEL KG\nLEFT ${aircraft.fuel.tankKg.LEFT}\nCENTER ${aircraft.fuel.tankKg.CENTER}\nRIGHT ${aircraft.fuel.tankKg.RIGHT}\nHYD A ${outputs.hydPressureA} PSI\nHYD B ${outputs.hydPressureB} PSI`,
-      'air-display': `DUCT ${outputs.ductPressure} PSI\nPACK L ${outputs.pack1 ? 'ON' : 'OFF'}\nPACK R ${outputs.pack2 ? 'ON' : 'OFF'}\nCABIN ${outputs.cabinTemperatureC.toFixed(1)} C\nCAB ALT ${Math.round(outputs.cabinAltitudeFt)} FT`,
-      cdu: `ORIGIN ${aircraft.fmc.origin || '----'}\nDEST ${aircraft.fmc.destination || '----'}\nCRZ ${aircraft.fmc.cruiseAltitude} FT\n${aircraft.fmc.activeRoute ? 'ACTIVE' : 'MOD'} ROUTE\n${aircraft.fmc.message}\n[${aircraft.fmc.scratchpad}]`,
-    };
-    const text = summaries[definition.id] ?? (numeric.join(' / ') || definition.lamps
-      .map(([key, label]) => `${label} ${outputs[key as keyof typeof outputs] ? 'ON' : 'OFF'}`).join('   '));
-    if (outputs.dc) {
+    if (powered) {
       context.fillStyle = '#85edbc'; context.font = definition.displayOnly || definition.keypad ? '48px monospace' : '36px monospace'; context.textAlign = 'center';
       text.split('\n').forEach((line, i) => context.fillText(line, 512, 63 + i * 85, 990));
     }
+    // Three.js requires this imperative upload flag after drawing into a canvas.
+     
     display.texture.needsUpdate = true;
+  }, [definition.displayOnly, definition.keypad, display, powered, text]);
+  // Attach the readout texture once (a material change forces a shader check).
+  useEffect(() => {
     panel.traverse((object) => {
       if (!(object instanceof THREE.Mesh) || !object.userData.readout) return;
       const mat = object.material as THREE.MeshStandardMaterial;
@@ -108,7 +116,7 @@ function SystemPanel({ definition, source }: { definition: PanelDefinition; sour
       mat.color.set('#ffffff'); mat.emissive.set('#ffffff'); mat.emissiveIntensity = .7;
       mat.needsUpdate = true;
     });
-  }, [aircraft, definition, display, outputs, panel]);
+  }, [display, panel]);
   // Add panel title label
   useEffect(() => {
     const labelCanvas = document.createElement('canvas');

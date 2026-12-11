@@ -23,6 +23,7 @@ WHITE = mat('Quadrant light grey grips', (.50,.52,.51), 0, .45)
 INK = mat('Quadrant black numerals', (.01,.01,.012))
 STEEL = mat('Quadrant satin metal', (.42,.44,.45), .85, .28)
 RED = mat('Quadrant red guard', (.45,.02,.02), 0, .5)
+GREEN = mat('Quadrant green takeoff band', (.02,.32,.07), 0, .5)
 
 def root(name, loc=(0,0,0)):
     o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location=loc
@@ -140,6 +141,12 @@ for value in range(16):
     y=-.075+value*.01
     box('Stabilizer trim scale tick '+str(value),(.006 if value%5==0 else .003,.001,.0008),
         (-.075,y,deck_height(y)+.002),WHITE,0)
+
+# Green takeoff band beside the trim scale. Its real limits depend on the
+# airframe and CG; 2.5-8.5 units is representative only.
+for i in range(12):
+    lo=-.075+(2.5+i*.5)*.01; y=lo+.0025
+    box('Stabilizer trim green band '+str(i),(.0035,.0052,.0008),(-.0705,y,deck_height(y)+.0021),GREEN,0)
 
 indicator=box('STAB_TRIM_INDEX',(.006,.005,.003),(-.067,-.025,deck_height(-.025)+.005),WHITE,.001)
 indicator['trimIndicator']=True

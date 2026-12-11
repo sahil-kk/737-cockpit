@@ -24,6 +24,8 @@ export const OVERHEAD_DEFAULTS = {
   comActive: 118000, comStandby: 121500, navActive: 11000, navStandby: 11390,
   radioTransmit: 0, speaker: 0,
   xpdr1: 1, xpdr2: 2, xpdr3: 0, xpdr4: 0, xpdrMode: 1,
+  // ATC 1/2 transponder select and ALT SOURCE 1/2 (air data source): 0 = 1, 1 = 2.
+  xpdrAtc: 0, xpdrAltSource: 0,
   parkingBrake: 1, rudderTrim: 0, aileronTrim: 0, stabilizerTrim: 5,
   recircFanL: 0, recircFanR: 0, trimAirSwitch: 0,
   windowHeat3: 0, windowHeat4: 0,
@@ -238,6 +240,10 @@ export function overheadOutputs(aircraft: AircraftState) {
     autopilot: ac && hydA && hydB && irsLeft && irsRight && !!c.autopilot,
     flightDirector: ac && !!c.flightDirector,
     flightDirectorFo: ac && !!c.flightDirectorFo,
+    /** F/D MA lights. Simplified: the captain's F/D is master whenever it is
+     * on; the F/O's only when it is on alone. */
+    fdMasterCaptain: ac && !!c.flightDirector,
+    fdMasterFo: ac && !!c.flightDirectorFo && !c.flightDirector,
     autothrottle: ac && engine1 && engine2 && !!c.autothrottle,
     hdgSel: anyFlightDirector && !!c.hdgSel,
     levelChange: anyFlightDirector && !!c.levelChange,

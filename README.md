@@ -56,6 +56,7 @@ Open <http://localhost:3000>, press **Play** and pick a seat.
 | W S · A D · Q E | Pitch · roll · rudder |
 | PgUp / PgDn | Stabilizer trim |
 | **GRAPHICS** button (top right) | HIGH: sun shadows, ambient occlusion, glow · LOW: faster, for slower machines |
+| **TIME** button (top right) | DAY · DUSK · NIGHT (panel backlighting follows the PANEL knob) |
 
 ### Cold-and-dark to engines running
 

@@ -67,6 +67,28 @@ for sign in (-1,1):
     skin(('Captain' if sign>0 else 'FirstOfficer')+' MIP support',
          [(sign*.73,-.03,.61),(sign*.73,.06,.54),(sign*.73,.06,.07),(sign*.73,-.10,.07)],mat=DARK)
 
+# The fuselage wall between the window sills and the floor is not flat: it
+# follows the frame curvature, bowing outward by up to SIDEWALL_BULGE half way
+# down (by eye from flight-deck photos; not a Boeing figure).
+SIDEWALL_BULGE=.055
+def bulge(k):
+    # k: 0 at the sill, 1 at the floor.
+    return SIDEWALL_BULGE*math.sin(math.pi*max(0,min(1,k)))
+def curved_wall(name,sill_a,sill_b,floor_a,floor_b,sign,rows=8,cols=4,mat=GREY):
+    # A smooth grid from a sill edge down to a floor edge, bowed outward.
+    vertices=[]
+    for r in range(rows+1):
+        k=r/rows
+        for c in range(cols+1):
+            t=c/cols
+            top=Vector(sill_a).lerp(Vector(sill_b),t); bottom=Vector(floor_a).lerp(Vector(floor_b),t)
+            p=top.lerp(bottom,k); p.x+=sign*bulge(k)
+            vertices.append(tuple(p))
+    faces=[(r*(cols+1)+c,r*(cols+1)+c+1,(r+1)*(cols+1)+c+1,(r+1)*(cols+1)+c) for r in range(rows) for c in range(cols)]
+    o=skin(name,vertices,faces,mat=mat)
+    for polygon in o.data.polygons: polygon.use_smooth=True
+    return o
+
 top_y=[.115,.59,1.07]; bottom_y=[-.185,.55,1.00]
 top_z=[1.28,1.50,1.60]; bottom_z=[.98,1.03,1.10]
 all_top=[]
@@ -86,9 +108,9 @@ for sign in (-1,1):
         for j in range(4):
             beam(title+' glazing gasket '+str(j),corners[j],corners[(j+1)%4],.015,DARK)
         # A connected wall below each pane, widening to the floor.
-        lower=[bottoms[i],bottoms[i+1],(sign*floor_half(bottoms[i+1][1]),bottoms[i+1][1],.04),
-               (sign*floor_half(bottoms[i][1]),bottoms[i][1],.04)]
-        skin(side+[' windscreen lower cheek',' window sill transition',' aft upper sidewall'][i],lower)
+        curved_wall(side+[' windscreen lower cheek',' window sill transition',' aft upper sidewall'][i],
+                    bottoms[i],bottoms[i+1],(sign*floor_half(bottoms[i][1]),bottoms[i][1],.04),
+                    (sign*floor_half(bottoms[i+1][1]),bottoms[i+1][1],.04),sign)
         beam(side+' window sill '+str(i),bottoms[i],bottoms[i+1],.035)
         beam(side+' upper window shoulder '+str(i),tops[i],tops[i+1],.028)
     for i,s in enumerate(D['windowStations']):
@@ -112,7 +134,7 @@ for sign in (-1,1):
         a,b=bottoms[i],bottoms[i+1]; t=max(0,min(1,(y-a[1])/(b[1]-a[1])))
         sill=abs(a[0])+(abs(b[0])-abs(a[0]))*t; sill_z=a[2]+(b[2]-a[2])*t
         k=(sill_z-z)/(sill_z-.04)
-        return sill+(floor_half(y)-sill)*k
+        return sill+(floor_half(y)-sill)*k+bulge(k)
     shelf_z=.70; depth=.15; ys=[-.10,.15,.40,.62]
     outer=[(sign*(wall_x(y,shelf_z)+.01),y) for y in ys]
     inner=[(x-sign*depth,y) for x,y in outer]
@@ -125,8 +147,9 @@ for sign in (-1,1):
              (sign*wall_x(ys[end],.04),ys[end],.04),(inner[end][0],ys[end],.04)],mat=GREY,thickness=.012)
     px=inner[1][0]-sign*.016
     box(side+' chart holder pocket',(.012,.30,.20),(px,.30,shelf_z-.16),DARK,bevel=.003)
-    skin(side+' lower aft sidewall',[(sign*1.15,1,.04),(sign*1.225,1.955,.04),
-         (sign*1.225,1.955,1.18),(sign*1.15,1,1.10)])
+    # Floor edge first, keeping the original face winding (the bow is symmetric).
+    curved_wall(side+' lower aft sidewall',(sign*1.15,1,.04),(sign*1.225,1.955,.04),
+                (sign*1.15,1,1.10),(sign*1.225,1.955,1.18),sign,rows=8,cols=3)
     # Liner above panes; crown heights are inferred, not dimension claims.
     roof_centres=[(-.25,1.48),(.115,1.54),(.59,1.78),(1.07,1.94),(1.955,1.98)]
     side_tops=tops+[(sign*1.225,1.955,1.23)]

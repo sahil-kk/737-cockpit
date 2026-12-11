@@ -1,5 +1,5 @@
-import { Suspense, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CockpitCamera, type CrewSeat } from "@/camera/CockpitCamera";
 import { Cockpit } from "@/cockpit/Cockpit";
 import { PilotKeyboard } from "@/cockpit/PilotKeyboard";
@@ -7,12 +7,31 @@ import { AircraftSound } from '@/cockpit/audio/AircraftSound';
 import { InstructorStation } from '@/components/game/InstructorStation';
 import { LoadingOverlay } from '@/components/game/LoadingOverlay';
 import { CockpitGraphics, type GraphicsQuality } from '@/cockpit/CockpitGraphics';
+import { SurfaceWear } from '@/cockpit/SurfaceWear';
+import { TIMES_OF_DAY, TimeContext, type TimeOfDay } from '@/cockpit/timeOfDay';
 
-/** Mounts only once every model in its Suspense boundary has loaded; reports
- * after the first rendered frame so the overlay never reveals a blank canvas. */
-function Ready({ onReady }: { onReady: () => void }) {
-  const done = useRef(false);
-  useFrame(() => { if (!done.current) { done.current = true; onReady(); } });
+export type LoadPhase = 'download' | 'compile' | 'warm' | 'ready';
+
+/** Mounts only once every model in the scene's Suspense boundary has loaded
+ * and been parsed. Then compiles every shader up front (otherwise the first
+ * frames stall while hundreds of materials compile) and renders a few frames
+ * so textures and the shadow map are uploaded before the overlay lifts. */
+function Ready({ onPhase }: { onPhase: (phase: LoadPhase) => void }) {
+  const { gl, scene, camera } = useThree();
+  const frames = useRef(-1);
+  useEffect(() => {
+    let cancelled = false;
+    onPhase('compile');
+    gl.compileAsync(scene, camera)
+      .catch(() => undefined)
+      .then(() => { if (!cancelled) { frames.current = 0; onPhase('warm'); } });
+    return () => { cancelled = true; };
+  }, [gl, scene, camera, onPhase]);
+  useFrame(() => {
+    if (frames.current < 0) return;
+    frames.current += 1;
+    if (frames.current === 4) onPhase('ready');
+  });
   return null;
 }
 
@@ -20,10 +39,20 @@ export function CockpitScene({ seat, onSelectView }: {
   seat: CrewSeat;
   onSelectView: (seat: CrewSeat) => void;
 }) {
-  const [ready, setReady] = useState(false);
+  const [phase, setPhase] = useState<LoadPhase>('download');
+  const onPhase = useCallback((next: LoadPhase) => setPhase(next), []);
   // Remembered per browser so a slow machine stays on LOW.
   const [quality, setQualityState] = useState<GraphicsQuality>(() =>
     typeof window !== 'undefined' && window.localStorage.getItem('graphicsQuality') === 'low' ? 'low' : 'high');
+  const [time, setTimeState] = useState<TimeOfDay>(() => {
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('timeOfDay') : null;
+    return TIMES_OF_DAY.includes(saved as TimeOfDay) ? saved as TimeOfDay : 'day';
+  });
+  const cycleTime = () => {
+    const next = TIMES_OF_DAY[(TIMES_OF_DAY.indexOf(time) + 1) % TIMES_OF_DAY.length];
+    setTimeState(next);
+    window.localStorage.setItem('timeOfDay', next);
+  };
   const setQuality = (next: GraphicsQuality) => {
     setQualityState(next);
     window.localStorage.setItem('graphicsQuality', next);
@@ -32,15 +61,17 @@ export function CockpitScene({ seat, onSelectView }: {
     <div className="relative h-screen w-screen bg-black">
       <PilotKeyboard />
       <Canvas shadows camera={{ fov: 60, near: 0.01, far: 3000 }} dpr={[1, 1.5]}>
-        <color attach="background" args={["#829aa6"]} />
-        <CockpitCamera seat={seat} />
-        <CockpitGraphics quality={quality} />
-        <Suspense fallback={null}>
-          <Cockpit />
-          <Ready onReady={() => setReady(true)} />
-        </Suspense>
+        <TimeContext.Provider value={time}>
+          <CockpitCamera seat={seat} />
+          <CockpitGraphics quality={quality} />
+          <Suspense fallback={null}>
+            <Cockpit />
+            <SurfaceWear />
+            <Ready onPhase={onPhase} />
+          </Suspense>
+        </TimeContext.Provider>
       </Canvas>
-      <LoadingOverlay ready={ready} />
+      <LoadingOverlay phase={phase} seat={seat} />
       <AircraftSound />
       <InstructorStation />
       <aside className="pointer-events-none absolute bottom-3 left-3 rounded bg-black/70 px-3 py-2 text-xs text-white">
@@ -57,9 +88,13 @@ export function CockpitScene({ seat, onSelectView }: {
             {label}
           </button>
         ))}
+        <button type="button" onClick={cycleTime} title="Time of day: day, dusk, night"
+          className="ml-2 rounded px-3 py-2 font-mono hover:bg-slate-700">
+          TIME {time.toUpperCase()}
+        </button>
         <button type="button" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')}
           aria-pressed={quality === 'high'} title="Shadows, ambient occlusion and glow (turn off if slow)"
-          className="ml-2 rounded px-3 py-2 font-mono hover:bg-slate-700">
+          className="rounded px-3 py-2 font-mono hover:bg-slate-700">
           GRAPHICS {quality === 'high' ? 'HIGH' : 'LOW'}
         </button>
       </nav>

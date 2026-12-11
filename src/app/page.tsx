@@ -7,9 +7,20 @@ const MENU_ITEMS = [
   { label: "ABOUT", href: "#", enabled: false },
 ] as const;
 
+/** Models the flight deck loads (see the useGLTF calls under src/cockpit).
+ * Prefetched while the visitor is on this page, so pressing PLAY finds most
+ * of the download already in the browser cache. */
+const COCKPIT_MODELS = [
+  'reference-overhead', 'fuel-pump-reference', 'front-panel', 'cockpit-shell',
+  'overhead-systems', 'flight-controls', 'throttle-quadrant', 'centre-cdu',
+] as const;
+
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-8 bg-slate-950 text-white">
+      {COCKPIT_MODELS.map((name) => (
+        <link key={name} rel="prefetch" href={`/models/${name}.glb`} as="fetch" crossOrigin="anonymous" />
+      ))}
       <h1 className="text-4xl font-semibold tracking-wide">737 COCKPIT</h1>
       <nav className="flex flex-col gap-3">
         {MENU_ITEMS.map((item) =>

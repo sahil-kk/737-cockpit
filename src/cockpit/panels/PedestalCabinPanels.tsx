@@ -326,8 +326,16 @@ function AtcPanel({ x, z }: { x: number; z: number }) {
     text(c, 'ATC FAIL', 24, 9, 1.9); rect(c, 15, 12, 18, 5, '#2b1a12', '#111');
     text(c, 'IDENT', 120, 7, 1.9); button(c, 112, 10, 16, 8, 'ID');
     dial(c, 73, 39, 8, XPDR_MODES, 200, 1.5);
-    text(c, 'ATC  1   2', 24, 52, 1.9); text(c, 'ATC', 73, 54, 2.6);
+    // Two-position selectors thrown sideways: transponder 1/2 and altitude source 1/2.
+    text(c, 'ATC', 24, 55, 1.9); text(c, '1', 17, 48, 1.9); text(c, '2', 31, 48, 1.9);
+    text(c, 'ALT SOURCE', 124, 55, 1.7); text(c, '1', 117, 48, 1.9); text(c, '2', 131, 48, 1.9);
+    text(c, 'ATC', 73, 54, 2.6);
   }}>
+    {([['xpdrAtc', 24], ['xpdrAltSource', 124]] as const).map(([id, u]) =>
+      <group key={id} position={[u, 48, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <Toggle at={[0, 0]} up={!s.overhead.controls[id]}
+          onClick={() => { const st = useAircraftStore.getState(); operateControl(st, id, st.overhead.controls[id] ? 0 : 1); }} />
+      </group>)}
     <Lamp at={[100, 12.5]} size={[3, 3]} id="transponder" on={out.transponder} color="#ffcf6b" />
     <Concentric at={[22, 34]} outer={digit(1)} inner={digit(2)} />
     <Concentric at={[124, 34]} outer={digit(3)} inner={digit(4)} />

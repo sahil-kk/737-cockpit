@@ -256,6 +256,10 @@ lamp('AT arm light',778,92,'ARM',14,9,DARK,'autothrottle')
 toggle('FD captain',728,140,'flightDirector','ON','OFF')
 toggle('FD FO',1330,140,'flightDirectorFo','ON','OFF')
 text('FD captain title','F/D',716,130,4.2); text('FD FO title','F/D',1342,130,4.2)
+# Green MA (master) light beside each F/D switch: lit on the side whose flight
+# director is master.
+lamp('FD captain MA',746,140,'MA',13,9,DARK,'fdMasterCaptain')
+lamp('FD FO MA',1312,140,'MA',13,9,DARK,'fdMasterFo')
 box('AP disconnect bar',1250,151,71,12,IVORY,FACE+.009)
 thumbwheel('Vertical speed wheel',1150,118,'verticalSpeed')
 for side,u,baro,rng,n in [('Captain',549,'baroLeft','rangeLeft','1'),('FO',1455,'baroRight','rangeRight','2')]:
@@ -289,7 +293,7 @@ for side,u in [('Captain',351),('FO',1650)]:
 # Five across: captain PFD/ND, upper engine DU, FO ND/PFD. Lower DU on centre stack.
 for name,u in [('pfdLeft',350),('ndLeft',625),('engine',1030),('ndRight',1375),('pfdRight',1650)]:
     screen(name,u,468,237,219)
-screen('systems',1030,744,237,177)
+screen('systems',1030,776,237,165)
 for side,u in [('Captain',493),('FO',1510)]:
     plate(side+' display selectors',u,295,179,82)
     knob(side+' main panel DU',u-39,310,'',12)
@@ -322,6 +326,9 @@ gauge('STANDBY RMI',833,526,40)
 plate('Autobrake controls',1000,271,198,110)
 knob('N1 set',945,260,'N1 SET',10)
 knob('Speed reference',1006,260,'SPD REF',10)
+# Outer selector positions (NG): N1 SET 2/1/AUTO/BOTH; SPD REF AUTO..SET.
+ring_legends('N1 set',945,260,17,['2','1','AUTO','BOTH'],-80,80,3.2)
+ring_legends('Speed reference',1006,260,17,['AUTO','V1','VR','WT','VREF','80','SET'],-120,120,2.8)
 knob('Autobrake',1063,284,'AUTO BRAKE',13,'autobrakeSelector')
 for i,label in enumerate(['RTO','OFF','1','2','3','MAX']): text('autobrake '+label,label,1029+i*13,256,4.5)
 lamp('Autobrake disarm',1062,235,'DISARM',33,16)
@@ -346,9 +353,13 @@ for side,u in [('Captain',490),('FO',1640)]:
 for u in (235,1840):
     plate('Air outlet plate',u,686,100,69)
     for dx in (-23,23): disc('Eyeball air outlet rim',u+dx,689,17,METAL); disc('Eyeball air outlet',u+dx,689,12,BLACK,FACE+.009,.008)
-plate('FO lower switches',1410,687,160,106)
-for i,label in enumerate(['FUEL FLOW','ENG','SYS']): button('Lower '+label,1368+i*48,688,label,None,32,49,latching=False)
-text('Lower DU title','LOWER DISPLAY UNIT',1030,641,7)
+# Centre panel strip between the upper and lower DUs (NG): FUEL FLOW
+# RESET/RATE/USED toggle on the left, MFD ENG / SYS / C/R buttons on the right.
+plate('MFD strip',1030,668,237,34)
+toggle('Fuel flow',960,668,None,'USED','RESET','RATE')
+text('Fuel flow title','FUEL\nFLOW',932,668,3.6)
+text('MFD title','MFD',1035,668,3.8)
+for i,label in enumerate(['ENG','SYS','C/R']): button('MFD '+label,1065+i*32,668,label,None,26,18,latching=False)
 
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'assets/blender/front-panel.blend'))
 bpy.ops.object.select_all(action='SELECT')

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
+import { useTimeLighting } from './timeOfDay';
 
 /** Gate scenery seen from the flight deck: terminal ahead of the nose, a jet
  * bridge at the forward left (L1) door, generic narrowbodies at the adjacent
@@ -45,6 +46,30 @@ function facadeTexture() {
   return texture;
 }
 
+/** The terminal's interior lights seen through the glazing after dark: warm
+ * panes on the same 32 px grid as the facade, most lit, some dark. */
+function windowLightTexture() {
+  const w = 1024, h = 256, canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const c = canvas.getContext('2d')!;
+  c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+  let seed = 23;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let x = 0; x < w; x += 32) {
+    for (let y = 0; y < h; y += 64) {
+      if (random() < .35) continue;
+      const level = 60 + random() * 150;
+      c.fillStyle = `rgb(${level},${level * .86},${level * .62})`;
+      c.fillRect(x + 2, y + 2, 28, 60);
+    }
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.repeat.set(8, 1);
+  return texture;
+}
+
 function signTexture(text: string, sub: string) {
   const canvas = document.createElement('canvas');
   canvas.width = 256; canvas.height = 128;
@@ -59,8 +84,10 @@ function signTexture(text: string, sub: string) {
 
 function Terminal({ ground }: { ground: number }) {
   const facade = useMemo(() => facadeTexture(), []);
+  const windows = useMemo(() => windowLightTexture(), []);
   const sign = useMemo(() => signTexture('12', 'GATE'), []);
-  useEffect(() => () => { facade.dispose(); sign.dispose(); }, [facade, sign]);
+  const { darkness } = useTimeLighting();
+  useEffect(() => () => { facade.dispose(); windows.dispose(); sign.dispose(); }, [facade, windows, sign]);
   const height = 13, depth = 30, length = 320;
   const concrete = <meshStandardMaterial color="#b9b6ad" roughness={.9} />;
   return <group name="TERMINAL" position={[0, ground, TERMINAL_FACADE_Z]}>
@@ -73,7 +100,8 @@ function Terminal({ ground }: { ground: number }) {
     <mesh position={[0, 5 + (height - 5) / 2, depth / 2 + 1]}>
       <boxGeometry args={[length, height - 5, depth - 2]} />
       {[0, 1, 2, 3, 4, 5].map(i => i === 5
-        ? <meshStandardMaterial key={i} attach={`material-${i}`} map={facade} roughness={.15} metalness={.3} />
+        ? <meshStandardMaterial key={i} attach={`material-${i}`} map={facade} roughness={.15} metalness={.3}
+          emissiveMap={windows} emissive="#ffffff" emissiveIntensity={darkness * .45} />
         : <meshStandardMaterial key={i} attach={`material-${i}`} color="#8d9399" roughness={.6} />)}
     </mesh>
     {/* Overhanging roof with a light fascia. */}
@@ -83,7 +111,8 @@ function Terminal({ ground }: { ground: number }) {
       <meshStandardMaterial color="#9aa0a5" metalness={.5} roughness={.4} /></mesh>
     {/* Gate number board on the facade, right of the nose. */}
     <mesh position={[-6, 9, -.05]} rotation={[0, Math.PI, 0]}>
-      <planeGeometry args={[3, 1.5]} /><meshStandardMaterial map={sign} roughness={.6} />
+      <planeGeometry args={[3, 1.5]} /><meshStandardMaterial map={sign} roughness={.6}
+        emissiveMap={sign} emissive="#ffffff" emissiveIntensity={darkness * .7} />
     </mesh>
     {/* Stand guidance display (docking system) above the lead-in line. */}
     <mesh position={[0, 7.5, -.4]}><boxGeometry args={[1.6, 2.2, .5]} />
@@ -222,12 +251,35 @@ function GroundEquipment({ ground }: { ground: number }) {
   </group>;
 }
 
-function FloodMast({ x, z, ground }: { x: number; z: number; ground: number }) {
+/** Soft round pool of flood light, drawn additively on the apron. A real
+ * light without shadows would shine through the fuselage into the flight
+ * deck, so the masts light the ground with this instead. */
+function lightPoolTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const c = canvas.getContext('2d')!;
+  const g = c.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255,226,176,1)'); g.addColorStop(.45, 'rgba(255,214,150,.45)'); g.addColorStop(1, 'rgba(255,200,130,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** Apron flood-light mast. After dark its lamp head glows and it throws a
+ * pool of light on the stand in front of it. */
+function FloodMast({ x, z, ground, pool }: { x: number; z: number; ground: number; pool: THREE.Texture }) {
+  const { darkness } = useTimeLighting();
   return <group position={[x, ground, z]}>
     <mesh position={[0, 12.5, 0]}><cylinderGeometry args={[.2, .35, 25, 10]} />
       <meshStandardMaterial color="#9ba0a4" metalness={.5} roughness={.5} /></mesh>
     <mesh position={[0, 25.4, 0]}><boxGeometry args={[3, .9, .6]} />
-      <meshStandardMaterial color="#d8dadb" roughness={.4} /></mesh>
+      <meshStandardMaterial color="#d8dadb" roughness={.4} emissive="#fff0d0" emissiveIntensity={darkness * 3} /></mesh>
+    {darkness > .3 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, .03, -24]}>
+      <circleGeometry args={[34, 40]} />
+      <meshBasicMaterial map={pool} transparent opacity={darkness * .55} blending={THREE.AdditiveBlending}
+        depthWrite={false} toneMapped={false} />
+    </mesh>}
   </group>;
 }
 
@@ -245,6 +297,8 @@ function ControlTower({ ground }: { ground: number }) {
 }
 
 export function AirportScenery({ ground }: { ground: number }) {
+  const pool = useMemo(() => lightPoolTexture(), []);
+  useEffect(() => () => pool.dispose(), [pool]);
   return <group name="AIRPORT_SCENERY">
     <Terminal ground={ground} />
     <JetBridge ground={ground} />
@@ -252,7 +306,7 @@ export function AirportScenery({ ground }: { ground: number }) {
     <Airliner x={-42} z={-6} ground={ground} tail="#8a3a2d" />
     <Airliner x={-84} z={-6} ground={ground} tail="#3d6b47" />
     <GroundEquipment ground={ground} />
-    {[-70, -20, 25, 72].map(x => <FloodMast key={x} x={x} z={TERMINAL_FACADE_Z - 8} ground={ground} />)}
+    {[-70, -20, 25, 72].map(x => <FloodMast key={x} x={x} z={TERMINAL_FACADE_Z - 8} ground={ground} pool={pool} />)}
     <ControlTower ground={ground} />
   </group>;
 }

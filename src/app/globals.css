@@ -1,29 +1,33 @@
 @import "tailwindcss" source("..");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Flight-deck palette (ui-ux-pro-max: dark/OLED base, one accent):
+ * near-black ink, warm "paper" text, amber annunciator accent, green "lit"
+ * for working systems. Contrast: paper/ink 15:1, muted/ink 7:1, amber/ink 10:1. */
+@theme {
+  --color-ink: #0b0c0d;
+  --color-panel: #141618;
+  --color-panel-2: #1b1e21;
+  --color-rule: #2a2e32;
+  --color-paper: #ece9e2;
+  --color-muted: #a8a49b;
+  --color-amber: #ffb020;
+  --color-amber-deep: #c98200;
+  --color-lit: #7dffa0;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-data), ui-monospace, monospace;
+  --font-display: var(--font-panel), ui-sans-serif, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* In-cockpit HUD: translucent dark panels with small mono labels. */
+.hud-panel { background: rgb(11 12 13 / .78); backdrop-filter: blur(8px); border: 1px solid rgb(255 255 255 / .08); border-radius: 10px; }
+.hud-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); }
+.hud-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; min-height: 32px; border-radius: 6px; color: var(--color-paper); transition: background-color .15s ease, color .15s ease; cursor: pointer; }
+.hud-btn:hover { background: rgb(255 255 255 / .08); }
+.hud-btn[aria-pressed="true"] { background: var(--color-amber); color: #141006; }
 
 /* Loading screen: slow drift of the backdrop photo and a fade for each tip. */
 @keyframes loading-drift { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.12) translateX(-1.5%); } }

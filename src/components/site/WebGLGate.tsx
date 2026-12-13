@@ -24,16 +24,16 @@ const noSubscribe = () => () => {};
 
 function Problem({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-5 bg-slate-950 px-6 text-center text-slate-100">
-      <h1 className="text-2xl font-semibold tracking-wide">{title}</h1>
-      <div className="max-w-xl space-y-3 text-slate-300">{children}</div>
+    <main className="flex flex-1 flex-col items-center justify-center gap-5 bg-ink px-6 text-center text-paper">
+      <h1 className="font-display text-3xl tracking-tight">{title}</h1>
+      <div className="max-w-xl space-y-3 text-muted">{children}</div>
       <div className="flex gap-3">
         <button type="button" onClick={() => window.location.reload()}
-          className="rounded-md bg-blue-600 px-6 py-2 font-mono tracking-widest hover:bg-blue-500">
-          RELOAD
+          className="rounded-lg bg-amber px-6 py-2.5 font-medium text-[#1a1204] hover:bg-[#ffc24d]">
+          Reload
         </button>
-        <Link href="/" className="rounded-md border border-slate-600 px-6 py-2 font-mono tracking-widest hover:border-slate-400">
-          HOME
+        <Link href="/" className="rounded-lg border border-rule px-6 py-2.5 text-muted hover:border-muted hover:text-paper">
+          Home
         </Link>
       </div>
     </main>
@@ -47,7 +47,7 @@ function NoWebGL() {
         This simulator needs WebGL 2, and your browser could not start it. Try the latest Chrome, Edge,
         Firefox or Safari on a desktop or laptop.
       </p>
-      <p className="text-sm text-slate-400">
+      <p className="text-sm text-muted">
         If you already use one: turn on &quot;Use graphics acceleration when available&quot; in the browser settings,
         update your graphics driver, then restart the browser. Chrome shows the details at chrome://gpu.
       </p>
@@ -72,10 +72,10 @@ class SceneErrorBoundary extends Component<{ children: ReactNode }, { error: Err
           Something went wrong while loading the 3D cockpit. This is usually a dropped connection
           during the download, or the graphics driver stopping WebGL. Reloading normally fixes it.
         </p>
-        <p className="font-mono text-xs text-slate-500">{this.state.error.message}</p>
-        <p className="text-sm text-slate-400">
+        <p className="font-mono text-xs text-muted">{this.state.error.message}</p>
+        <p className="text-sm text-muted">
           If it keeps happening, please{" "}
-          <a href={ISSUES_URL} className="text-blue-400 underline">report it</a> with your browser and
+          <a href={ISSUES_URL} className="text-amber underline">report it</a> with your browser and
           graphics card.
         </p>
       </Problem>

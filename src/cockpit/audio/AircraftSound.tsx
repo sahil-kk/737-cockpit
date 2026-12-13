@@ -42,15 +42,15 @@ export function AircraftSound() {
     const ok = await audio.enable(); setReady(ok); setFailed(!ok);
   };
 
-  return <section data-aircraft-audio-controls aria-label="APU and engine sound" className="absolute bottom-3 right-3 flex items-center gap-2 rounded bg-black/75 px-3 py-2 text-xs text-white">
+  return <section data-aircraft-audio-controls aria-label="APU and engine sound" className="hud-panel absolute bottom-3 right-3 flex items-center gap-3 px-3 py-2 text-xs text-paper">
     <button type="button" onClick={() => {void toggle();}} aria-label={muted ? 'Unmute aircraft sound' : ready ? 'Mute aircraft sound' : 'Enable aircraft sound'}
-      aria-pressed={ready && !muted} className="rounded border border-white/30 px-2 py-1">
+      aria-pressed={ready && !muted} className="hud-btn border border-white/15">
       {failed ? 'Retry sound' : muted ? 'Sound muted' : ready ? 'Sound on' : 'Enable sound'}
     </button>
     <label className="flex items-center gap-2">APU / engines
       <input aria-label="Aircraft sound volume" type="range" min="0" max="100" value={volume}
-        onChange={event => setVolume(Number(event.target.value))} className="w-20" />
+        onChange={event => setVolume(Number(event.target.value))} className="w-20 accent-amber" />
     </label>
-    <span className="text-white/60">Synthesized</span>
+    <span className="hud-label">Synthesized</span>
   </section>;
 }

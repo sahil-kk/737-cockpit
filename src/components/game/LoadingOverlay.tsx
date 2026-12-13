@@ -84,14 +84,14 @@ export function LoadingOverlay({ phase, seat }: { phase: LoadPhase; seat: CrewSe
       <div className="absolute inset-0 bg-gradient-to-t from-[#06090b] via-[#06090b]/70 to-[#06090b]/30" />
 
       <div className="relative flex h-full flex-col items-center justify-center px-6 font-mono text-white">
-        <div className="mb-1 text-[10px] tracking-[0.5em] text-amber-400/90">BOEING 737NG</div>
-        <h1 className="mb-1 text-3xl font-semibold tracking-[0.25em] sm:text-4xl">FLIGHT DECK</h1>
+        <div className="mb-1 text-[10px] tracking-[0.5em] text-amber">BOEING 737NG</div>
+        <h1 className="mb-1 font-display text-4xl tracking-[0.18em] sm:text-5xl">FLIGHT DECK</h1>
         <div className="mb-10 text-xs tracking-[0.3em] text-white/50">{SEAT_LABEL[seat]}</div>
 
         <div className="w-full max-w-sm rounded-md border border-white/10 bg-black/50 p-5 backdrop-blur-sm">
           <div className="mb-3 flex items-center justify-between text-[10px] tracking-[0.3em] text-white/60">
             <span>PRE-FLIGHT</span>
-            <span className="tabular-nums text-amber-400">{pct}%</span>
+            <span className="tabular-nums text-amber">{pct}%</span>
           </div>
           <ul className="mb-4 space-y-2 text-xs">
             {STEPS.map(({ phase: rowPhase, label }) => {
@@ -101,7 +101,7 @@ export function LoadingOverlay({ phase, seat }: { phase: LoadPhase; seat: CrewSe
                 <li key={rowPhase} className={`flex items-center gap-3 ${state === 'pending' ? 'text-white/30' : 'text-white/90'}`}>
                   <span className="flex h-3.5 w-3.5 items-center justify-center">
                     {state === 'done' ? <span className="text-emerald-400">✓</span>
-                      : state === 'active' ? <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+                      : state === 'active' ? <span className="h-2 w-2 animate-pulse rounded-full bg-amber" />
                         : <span className="h-1.5 w-1.5 rounded-full bg-white/25" />}
                   </span>
                   <span className="flex-1">{label}</span>
@@ -112,13 +112,13 @@ export function LoadingOverlay({ phase, seat }: { phase: LoadPhase; seat: CrewSe
             })}
           </ul>
           <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
-            <div className="h-full origin-left rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,.6)]"
+            <div className="h-full origin-left rounded-full bg-amber shadow-[0_0_12px_rgba(251,191,36,.6)]"
               style={{ transform: `scaleX(${pct / 100})` }} />
           </div>
         </div>
 
         <p key={tip} className="loading-tip mt-8 max-w-sm text-center text-xs leading-relaxed text-white/60">
-          <span className="text-amber-400/80">TIP · </span>{TIPS[tip]}
+          <span className="text-amber/80">TIP · </span>{TIPS[tip]}
         </p>
       </div>
     </div>

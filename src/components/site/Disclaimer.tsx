@@ -9,8 +9,8 @@ export function Disclaimer({ className = "" }: { className?: string }) {
       sponsored by The Boeing Company; &quot;Boeing&quot; and &quot;737&quot; are used only to describe the aircraft
       type that is modelled. Not for real-world flight training or operational use: always follow your
       approved manuals and procedures. ·{" "}
-      <a href={REPO_URL} className="underline hover:text-slate-300">Source code</a> ·{" "}
-      <a href={ISSUES_URL} className="underline hover:text-slate-300">Feedback and bug reports</a>
+      <a href={REPO_URL} className="underline hover:text-paper">Source code</a> ·{" "}
+      <a href={ISSUES_URL} className="underline hover:text-paper">Feedback and bug reports</a>
     </p>
   );
 }

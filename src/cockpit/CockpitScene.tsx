@@ -1,4 +1,5 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CockpitCamera, type CrewSeat } from "@/camera/CockpitCamera";
 import { Cockpit } from "@/cockpit/Cockpit";
@@ -37,6 +38,53 @@ function Ready({ onPhase }: { onPhase: (phase: LoadPhase) => void }) {
   return null;
 }
 
+const SEAT_OPTIONS = [['captain', 'CPT'], ['centre', 'CTR'], ['fo', 'F/O']] as const;
+const TIME_OPTIONS = TIMES_OF_DAY.map(t => [t, t.toUpperCase()] as const);
+const GRAPHICS_OPTIONS = [['low', 'LOW'], ['high', 'HIGH']] as const;
+
+/** Labelled segmented control for the cockpit top bar. */
+function Segment<T extends string>({ label, options, value, onChange, title }: {
+  label: string; options: readonly (readonly [T, string])[]; value: T; onChange: (next: T) => void; title?: string;
+}) {
+  return <div role="group" aria-label={label} title={title} className="flex items-center gap-1">
+    <span className="hud-label px-1.5">{label}</span>
+    {options.map(([id, text]) => <button key={id} type="button" aria-pressed={value === id}
+      onClick={() => onChange(id)} className="hud-btn">{text}</button>)}
+  </div>;
+}
+const Divider = () => <span aria-hidden className="mx-1 h-5 w-px bg-white/10" />;
+
+const HELP: [string, string[][]][] = [
+  ['Look', [['Move mouse', 'Look around'], ['Hold Alt', 'Keep the view still'], ['Wheel', 'Zoom']]],
+  ['Operate', [['Click', 'Operate a control'], ['Shift-click', 'Step it back / OFF'], ['Alt-wheel', 'Turn knobs and wheels']]],
+  ['Fly controls', [['W S', 'Pitch'], ['A D', 'Roll'], ['Q E', 'Rudder'], ['Z X', 'Toe brakes'], ['PgUp PgDn', 'Wheel trim']]],
+  ['Fire handles', [['Click', 'Pull when its warning is lit'], ['Shift-click', 'Override'], ['Alt-wheel', 'Discharge a bottle (pulled)']]],
+  ['Yoke', [['Hold trim', 'Nose up (Shift: down)'], ['Ctrl', 'One trim switch only'], ['Red button', 'A/P disengage']]],
+];
+
+/** Controls reference: open on the first visit, then a ? button. */
+function CockpitHelp() {
+  const [open, setOpen] = useState(() => typeof window === 'undefined' || window.localStorage.getItem('cockpitHelpSeen') !== '1');
+  const toggle = () => { setOpen(o => !o); window.localStorage.setItem('cockpitHelpSeen', '1'); };
+  return <div className="absolute bottom-3 left-3 flex flex-col items-start gap-2 text-paper">
+    {open && <section id="cockpit-help" aria-label="Cockpit controls" className="hud-panel w-[340px] p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="font-display text-base tracking-wide">Controls</h2>
+        <button type="button" onClick={toggle} className="hud-btn text-muted" aria-label="Hide controls">Hide</button>
+      </div>
+      <dl className="space-y-3 text-[13px]">
+        {HELP.map(([group, rows]) => <div key={group}>
+          <dt className="hud-label mb-1">{group}</dt>
+          {rows.map(([key, action]) => <dd key={key + action} className="flex justify-between gap-3 py-0.5">
+            <span className="font-mono text-xs text-paper">{key}</span><span className="text-right text-muted">{action}</span></dd>)}
+        </div>)}
+      </dl>
+    </section>}
+    {!open && <button type="button" onClick={toggle} aria-expanded={open} aria-controls="cockpit-help"
+      className="hud-panel hud-btn flex size-10 items-center justify-center text-base" aria-label="Show controls">?</button>}
+  </div>;
+}
+
 export function CockpitScene({ seat, onSelectView }: {
   seat: CrewSeat;
   onSelectView: (seat: CrewSeat) => void;
@@ -50,8 +98,7 @@ export function CockpitScene({ seat, onSelectView }: {
     const saved = typeof window !== 'undefined' ? window.localStorage.getItem('timeOfDay') : null;
     return TIMES_OF_DAY.includes(saved as TimeOfDay) ? saved as TimeOfDay : 'day';
   });
-  const cycleTime = () => {
-    const next = TIMES_OF_DAY[(TIMES_OF_DAY.indexOf(time) + 1) % TIMES_OF_DAY.length];
+  const setTime = (next: TimeOfDay) => {
     setTimeState(next);
     window.localStorage.setItem('timeOfDay', next);
     applyNightLightingDefaults(next);
@@ -79,34 +126,18 @@ export function CockpitScene({ seat, onSelectView }: {
       <LoadingOverlay phase={phase} seat={seat} />
       <AircraftSound />
       <InstructorStation />
-      <aside className="pointer-events-none absolute bottom-3 left-3 rounded bg-black/70 px-3 py-2 text-xs text-white">
-        Move to look · Hold Alt to operate controls · Wheel to zoom · Shift-click to decrease<br />
-        W/S pitch · A/D roll · Q/E rudder · Z/X toe brakes · PgUp/PgDn captain wheel trim (both split switches)
-        <br />FIRE handle: click pulls when its warning is lit, Shift-click = OVERRIDE · pulled: Alt-wheel discharges a bottle
-        <br />Yoke trim switches: hold = nose up, Shift = nose down, Ctrl = one switch only · red button = A/P disengage
-      </aside>
-      <nav aria-label="Cockpit view" className="absolute right-3 top-3 flex gap-1 rounded bg-black/70 p-1 text-xs text-white">
-        {([['captain', 'CAPTAIN'], ['centre', 'CENTRE'], ['fo', 'FIRST OFFICER']] as const).map(([view, label]) => (
-          <button key={view} type="button" onClick={() => onSelectView(view)}
-            aria-pressed={seat === view}
-            className={`rounded px-3 py-2 font-mono ${seat === view ? 'bg-blue-600' : 'hover:bg-slate-700'}`}>
-            {label}
-          </button>
-        ))}
-        <button type="button" onClick={cycleTime} title="Time of day: day, dusk, night"
-          className="ml-2 rounded px-3 py-2 font-mono hover:bg-slate-700">
-          TIME {time.toUpperCase()}
-        </button>
-        <button type="button" onClick={() => setQuality(quality === 'high' ? 'low' : 'high')}
-          aria-pressed={quality === 'high'} title="Shadows, ambient occlusion and glow (turn off if slow)"
-          className="rounded px-3 py-2 font-mono hover:bg-slate-700">
-          GRAPHICS {quality === 'high' ? 'HIGH' : 'LOW'}
-        </button>
-        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer"
-          title="Beta: report a bug or an inaccuracy (opens GitHub)"
-          className="ml-2 rounded px-3 py-2 font-mono text-amber-300 hover:bg-slate-700">
-          BETA · FEEDBACK
-        </a>
+      <CockpitHelp />
+      <nav aria-label="Cockpit settings" className="hud-panel absolute right-3 top-3 flex items-center gap-1 p-1 text-paper">
+        <Segment label="Seat" options={SEAT_OPTIONS} value={seat} onChange={onSelectView} />
+        <Divider />
+        <Segment label="Time" options={TIME_OPTIONS} value={time} onChange={setTime} />
+        <Divider />
+        <Segment label="Graphics" options={GRAPHICS_OPTIONS} value={quality} onChange={setQuality}
+          title="HIGH adds sun shadows, ambient occlusion and glow; use LOW on slower machines" />
+        <Divider />
+        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" title="Report a bug or an inaccuracy (opens GitHub)"
+          className="hud-btn text-amber">Feedback</a>
+        <Link href="/" className="hud-btn text-muted" title="Leave the flight deck">Exit</Link>
       </nav>
     </div>
   );

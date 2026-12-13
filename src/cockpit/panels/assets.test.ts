@@ -225,8 +225,12 @@ describe('Blender runtime asset contract', () => {
         expect(controls.find((node) => node.extras?.controlId === id)?.children?.length, id).toBeGreaterThan(0);
       }
       // Full-size: yoke axis 810 mm high, ~234 mm aft of the MIP (glTF -Z aft).
-      expect(nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation?.[1]).toBeCloseTo(.81);
-      expect(nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation?.[2]).toBeCloseTo(-.2336, 3);
+      // The wheel hangs from the column pitch pivot, 50 mm under the floor below the column.
+      const pivot = nodes.find((node) => node.name === `${seat}_column_pitch_pivot`)?.translation ?? [0, 0, 0];
+      const wheel = nodes.find((node) => node.name === `${seat}_wheel_roll_pivot`)?.translation ?? [0, 0, 0];
+      expect(pivot[1]).toBeCloseTo(-.05);
+      expect(pivot[1] + wheel[1]).toBeCloseTo(.81);
+      expect(pivot[2] + wheel[2]).toBeCloseTo(-.2336, 3);
       expect(nodes.find((node) => node.name === `${seat}_pedal_track`)?.translation?.[1]).toBeCloseTo(.064);
     }
   });

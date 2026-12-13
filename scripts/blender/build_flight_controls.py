@@ -25,6 +25,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 COLUMN_SPACING = 1.02
 YOKE_AXIS_HEIGHT = .81
 RUDDER_FLOOR = .07
+# Column pitch pivot, below the flight-deck floor (by eye; the real linkage is under the floor).
+COLUMN_PIVOT_DEPTH = -.05
 
 
 def material(name, color, metallic=0, roughness=.65):
@@ -122,9 +124,11 @@ for seat, x in [('Captain', COLUMN_SPACING / 2), ('FirstOfficer', -COLUMN_SPACIN
     station = root(seat + '_flight_controls', (x, 0, 0))
     top = YOKE_AXIS_HEIGHT - .03
     box(seat + '_column_boot', (.15, .16, .045), (0, column_aft(0), .0225), GRAPHITE, station, .015)
-    rod(seat + '_column_shroud', (0, column_aft(.04), .04), (0, column_aft(.42), .42), .046, SHROUD, station, .041)
-    rod(seat + '_control_column', (0, column_aft(.40), .40), (0, column_aft(top), top), .040, METAL, station, .034)
-    rod(seat + '_column_collar', (0, column_aft(.41), .41), (0, column_aft(.44), .44), .048, GRAPHITE, station)
+    moving = [
+        rod(seat + '_column_shroud', (0, column_aft(.04), .04), (0, column_aft(.42), .42), .046, SHROUD, station, .041),
+        rod(seat + '_control_column', (0, column_aft(.40), .40), (0, column_aft(top), top), .040, METAL, station, .034),
+        rod(seat + '_column_collar', (0, column_aft(.41), .41), (0, column_aft(.44), .44), .048, GRAPHITE, station),
+    ]
 
     wheel = root(seat + '_wheel_roll_pivot', (0, column_aft(YOKE_AXIS_HEIGHT) + .025, YOKE_AXIS_HEIGHT), station)
     wheel['controlId'] = 'yoke' + seat
@@ -150,6 +154,15 @@ for seat, x in [('Captain', COLUMN_SPACING / 2), ('FirstOfficer', -COLUMN_SPACIN
     box(seat + '_clipboard', (.085, .006, .150), (0, .024, -.005), CLIPBOARD, wheel, .004)
     box(seat + '_checklist', (.070, .001, .118), (0, .0275, -.010), PAPER, wheel, 0)
     box(seat + '_clipboard_clip', (.050, .010, .014), (0, .028, .066), METAL, wheel, .003)
+
+    # The whole column fore/aft-tilts about a pivot under the floor (the boot
+    # stays put); the runtime rotates this node for pitch input.
+    pitch = root(seat + '_column_pitch_pivot', (0, column_aft(0), COLUMN_PIVOT_DEPTH), station)
+    bpy.context.view_layer.update()
+    for obj in moving + [wheel]:
+        world = obj.matrix_world.copy()
+        obj.parent = pitch
+        obj.matrix_world = world
 
     # Rudder floor and two pedal pairs under the MIP, hanging from above.
     pedal_aft = -.17

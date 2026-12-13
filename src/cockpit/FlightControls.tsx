@@ -75,6 +75,9 @@ function checklistMaterial() {
 }
 
 /** Blender-authored controls animated from shared pilot input state. */
+/** Column tilt at full pitch input, rad: 90 mm at the yoke, 0.86 m above the pivot. */
+const COLUMN_TILT = .09 / .86;
+
 export function FlightControls() {
   const { scene } = useGLTF(PATH);
   const model = useMemo(() => {
@@ -87,11 +90,12 @@ export function FlightControls() {
   }, [scene]);
   const controls = useMemo(() => {
     const wheels = ["Captain", "FirstOfficer"].map((seat) => model.getObjectByName(`${seat}_wheel_roll_pivot`));
+    const columns = ["Captain", "FirstOfficer"].map((seat) => model.getObjectByName(`${seat}_column_pitch_pivot`));
     const pedals = ["Captain", "FirstOfficer"].flatMap((seat) => ["left", "right"].map((side) => ({
       rudder: model.getObjectByName(`${seat}_${side}_rudder_pivot`),
       brake: model.getObjectByName(`${seat}_${side}_toe_brake_pivot`),
     })));
-    return { wheels, pedals, wheelBase: wheels.map(w => w?.position.z ?? 0), switches: buildYokeSwitches(model) };
+    return { wheels, columns, pedals, switches: buildYokeSwitches(model) };
   }, [model]);
 
   useEffect(() => {
@@ -107,12 +111,15 @@ export function FlightControls() {
 
   useFrame((_, delta) => {
     const { pitch, roll, rudder, brakes, yokeTrim } = useAircraftStore.getState().flightControls;
-    controls.wheels.forEach((wheel, i) => {
+    controls.wheels.forEach((wheel) => {
       if (!wheel) return;
       // Three.js scene nodes are intentionally animated imperatively each frame.
       wheel.rotation.z = THREE.MathUtils.damp(wheel.rotation.z, -roll * .55, 12, delta);
-      // Pitch is a small fore/aft displacement of the wheel, not flight motion.
-      wheel.position.z = THREE.MathUtils.damp(wheel.position.z, controls.wheelBase[i] - pitch * .09, 12, delta);
+    });
+    // Pitch tilts the whole column (shroud, column, collar and wheel) about its
+    // under-floor pivot; full input moves the yoke about 90 mm fore/aft.
+    controls.columns.forEach((column) => {
+      if (column) column.rotation.x = THREE.MathUtils.damp(column.rotation.x, -pitch * COLUMN_TILT, 12, delta);
     });
     controls.pedals.forEach(({ rudder: pedal, brake }, index) => {
       if (pedal) pedal.rotation.x = THREE.MathUtils.damp(pedal.rotation.x,

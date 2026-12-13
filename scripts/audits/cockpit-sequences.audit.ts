@@ -343,7 +343,7 @@ describe('newly implemented sequence coverage and remaining gaps',()=>{
     expect(recorderStatus(state()).flightRecorderOff).toBe(false);
   });
   it('crew oxygen supply and passenger chemical generators',()=>{
-    select('BATTERY',1);state().setCrewMask(1,true);expect(crewOxygenFlowing(state(),1)).toBe(false);
+    select('BATTERY',1);select('oxygen',0);state().setCrewMask(1,true);expect(crewOxygenFlowing(state(),1)).toBe(false);
     select('oxygen',1);advance(10);expect(state().oxygen.crewBottlePsi).toBeLessThan(1850);
     select('passengerOxygenGuard',1);select('passengerOxygen',1);advance(721);
     expect(passengerOxygenFlowing(state())).toBe(false);

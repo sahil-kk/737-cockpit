@@ -84,6 +84,8 @@ it('CVR test passes after 5 s held on AC; erase needs parking brake; FDR runs wi
 
 it('crew oxygen flows only with the supply valve ON and drains the bottle; passenger generators run 12 min', () => {
   select('BATTERY', 1);
+  expect(state().overhead.controls.oxygen).toBe(1); // bottle valve normally open
+  select('oxygen', 0);
   state().setCrewMask(0, true);
   expect(crewOxygenFlowing(state(), 0)).toBe(false);
   select('oxygen', 1);

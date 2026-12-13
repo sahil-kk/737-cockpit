@@ -15,7 +15,8 @@ export const OVERHEAD_DEFAULTS = {
   runwayTurnoffLeft: 0, runwayTurnoffRight: 0, taxiMode: 0,
   positionLightMode: 0, ignitionSelector: 1, apuSelector: 0,
   flightControlA: 1, flightControlB: 1, yawDamper: 0,
-  oxygen: 0, passengerOxygen: 0, irsLeft: 0, irsRight: 0,
+  // Crew oxygen shutoff valve at the bottle: normally open (no panel switch on the NG).
+  oxygen: 1, passengerOxygen: 0, irsLeft: 0, irsRight: 0,
   fire1: 0, fire2: 0, fireApu: 0, fireTest: 0,
   selectedSpeed: 250, selectedHeading: 0, selectedAltitude: 10000, verticalSpeed: 0,
   courseLeft: 0, courseRight: 0,

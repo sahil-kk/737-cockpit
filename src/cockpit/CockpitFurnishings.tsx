@@ -8,6 +8,7 @@ import { useAircraftStore } from "@/store/aircraftStore";
 import { operateControl } from "@/cockpit/panels/controlBinding";
 import { playControlSound } from "@/cockpit/panels/controlSound";
 import { DOME_LABELS, useDomeLevel } from "@/cockpit/deckLighting";
+import { crewOxygenFlowing } from "@/simulation/systems/oxygen";
 
 const PATH = "/models/cockpit-shell.glb";
 
@@ -71,11 +72,26 @@ function Tiller() {
 }
 
 /** Quick-donning oxygen mask stowage box with its yellow flow indicator. */
-function OxygenMaskBox() {
-  return <group>
+/** Crew oxygen mask stowage box. Click it to don or stow that seat's mask;
+ * the flow indicator shows yellow while oxygen flows to the mask. */
+function OxygenMaskBox({ seat }: { seat: 0 | 1 }) {
+  const donned = useAircraftStore(s => s.oxygen.crewMaskOn[seat]);
+  const flowing = useAircraftStore(s => crewOxygenFlowing(s, seat));
+  const click = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    const s = useAircraftStore.getState();
+    s.setCrewMask(seat, !s.oxygen.crewMaskOn[seat]);
+    void playControlSound('push');
+  };
+  return <group name={`CTRL_crewMask${seat}`} userData={{ controlId: `crewMask${seat}`, controlType: 'toggle' }}
+    onClick={click} {...domeHover}>
     <mesh position={[0, 0, .035]}><boxGeometry args={[.14, .09, .07]} /><meshStandardMaterial color="#3b3f42" roughness={.7} /></mesh>
-    <mesh position={[0, .045, .045]}><boxGeometry args={[.13, .012, .045]} /><meshStandardMaterial color="#26292b" roughness={.6} /></mesh>
-    <mesh position={[.04, -.01, .0705]}><planeGeometry args={[.022, .022]} /><meshStandardMaterial color="#e8c21c" roughness={.5} /></mesh>
+    {/* Stowage doors: they spring open when the mask is pulled out. */}
+    <group position={[0, .045, .07]} rotation={[donned ? -1.1 : 0, 0, 0]}>
+      <mesh position={[0, 0, -.022]}><boxGeometry args={[.13, .012, .045]} /><meshStandardMaterial color="#26292b" roughness={.6} /></mesh>
+    </group>
+    <mesh position={[.04, -.01, .0705]}><planeGeometry args={[.022, .022]} />
+      <meshStandardMaterial color={flowing ? '#f2cc1c' : '#141516'} roughness={.5} /></mesh>
     <mesh position={[-.03, -.01, .0705]}><planeGeometry args={[.05, .016]} /><meshStandardMaterial color="#d9d9d2" roughness={.6} /></mesh>
   </group>;
 }
@@ -155,7 +171,7 @@ export function CockpitFurnishings() {
   return <group name="COCKPIT_FURNISHINGS">
     <group name="NOSEWHEEL_TILLER"><Mounted pose={poses.tiller}><Tiller /></Mounted></group>
     {[poses.captain, poses.fo].map((p, i) => <group key={i} name={i ? 'FO_FURNISHINGS' : 'CAPTAIN_FURNISHINGS'}>
-      <Mounted pose={p.oxygen}><OxygenMaskBox /></Mounted>
+      <Mounted pose={p.oxygen}><OxygenMaskBox seat={i === 0 ? 0 : 1} /></Mounted>
       <Mounted pose={p.crank}><WindowCrank /></Mounted>
       <Mounted pose={p.efb}><EfbMount /></Mounted>
       {p.vents.map((v, k) => <Mounted key={k} pose={v}><EyeballVent /></Mounted>)}

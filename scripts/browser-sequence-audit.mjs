@@ -173,8 +173,10 @@ try {
       const rendered = await evaluate(`${access}const root=fiber.scene.getObjectByName('CTRL_${id}');
         return {angle:root.children[1].rotation.z,legend:fiber.scene.getObjectByName('IRS_ALIGN_LEGEND_${side}').material.color.getHexString()};`);
       const s = await snapshot();
-      const passed = s.overhead.controls[id]===expected&&Math.abs(rendered.angle+expected*Math.PI/4)<.004
-        &&rendered.legend===([1,2].includes(expected)?'ffbd43':'24282a');
+      // Detents OFF/ALIGN/NAV/ATT at -70/-40/40/70 degrees (IRS_KNOB_DEG); ALIGN lamp white when lit.
+      const detentDeg = [-70, -40, 40, 70][expected];
+      const passed = s.overhead.controls[id]===expected&&Math.abs(rendered.angle-detentDeg*Math.PI/180)<.004
+        &&rendered.legend===([1,2].includes(expected)?'f4f1e8':'857d72');
       report.checks.push({name:`physical ${id} detent ${expected} / angle / ALIGN legend`,passed,rendered,state:s});
       if(!passed)throw new Error(`IRS click failed: ${id} ${expected}: ${JSON.stringify(rendered)}`);
     }

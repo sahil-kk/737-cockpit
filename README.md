@@ -57,6 +57,7 @@ Open <http://localhost:3000>, press **Play** and pick a seat.
 | PgUp / PgDn | Stabilizer trim |
 | **GRAPHICS** button (top right) | HIGH: sun shadows, ambient occlusion, glow · LOW: faster, for slower machines |
 | **TIME** button (top right) | DAY · DUSK · NIGHT (panel backlighting follows the PANEL knob) |
+| Crew oxygen masks | Click the mask box on your side wall to don / stow; the aft overhead OXYGEN gauge shows bottle pressure |
 | Dome light (ceiling, behind the seats) | Click: OFF · DIM · BRIGHT. Pedestal FLOOD and PANEL knobs light the pedestal. All need battery power; NIGHT starts with dome DIM and flood 4/10 |
 
 ### Cold-and-dark to engines running

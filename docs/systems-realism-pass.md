@@ -47,7 +47,10 @@ cover the same behaviour through the rendered cockpit.
 ## Oxygen (`oxygen.ts`)
 
 - Crew bottle starts at 1850 psi and drops about 7 psi/min per crew mask in
-  use (masks are toggled on the aft oxygen panel). Passenger chemical
+  use. Click a side-wall mask stowage box to don or stow that seat's mask; its
+  flow indicator turns yellow while oxygen flows. The crew supply valve is at
+  the bottle and normally open (no panel switch on the NG); the aft OXYGEN
+  panel shows bottle pressure on its 0–20 (PSI x 100) gauge. Passenger chemical
   generators run for 12 minutes once deployed. **The flow rates are estimates.**
 
 ## Doors, calls and recorders (`cabinSystems.ts`)

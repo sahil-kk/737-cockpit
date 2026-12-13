@@ -423,7 +423,8 @@ for identifier, label, u, v, kind in controls:
                                                          'windowHeat1', 'windowHeat2', 'probeHeat',
                                                          'wingIce', 'engineIce1', 'engineIce2',
                                                          'hydEng1', 'hydEng2', 'hydElec1', 'hydElec2',
-                                                         'equipSupply', 'equipExhaust', 'noSmoking', 'fastenBelts'):
+                                                         'equipSupply', 'equipExhaust', 'noSmoking', 'fastenBelts',
+                                                         'bleed1', 'apuBleed', 'bleed2'):
         lettering = INK if identifier.startswith(('bleed', 'apuBleed', 'pack')) or identifier == 'isolation' else WHITE
         side = -.011 if identifier == 'yawDamper' else .010
         legend('OFF_'+identifier, 'OFF', x+side, z+(.004 if identifier == 'yawDamper' else .011), .0021, mat=lettering)
@@ -667,7 +668,7 @@ def gauge(name, caption, u, v, radius=.013, label_mat=WHITE):
 static_selector('DISPLAYS', '', .055, .503)
 static_horizontal('CONTROL_PANEL', '', .165, .503)
 for name, caption, u, v in [('VHF_NAV', 'VHF NAV', .057, .341), ('IRS', 'IRS', .165, .341),
-                           ('FMC', 'FMC', .165, .405), ('SOURCE', 'SOURCE\nAUTO', .055, .473),
+                           ('FMC', 'FMC', .165, .405), ('SOURCE', 'SOURCE', .055, .4635),
                            ('CONTROL_PANEL', 'CONTROL PANEL', .165, .484)]:
     legend('NAV_TITLE_'+name, caption, xcoord(u), zcoord(v), .003)
 for name, u, v in [('VHF', .057, .361), ('IRS', .165, .361),
@@ -685,7 +686,9 @@ for title_name, prefix, u0, u1, v in [('TITLE_NAVIGATION', 'TITLE', .019, .211, 
     for side, left, right in [('LEFT', xcoord(u0), gap_left), ('RIGHT', gap_right, xcoord(u1))]:
         box('NAV_RULE_'+prefix+'_'+side, (right-left, .0005, .00045),
             ((left+right)/2, -.013, zcoord(v)), WHITE, 0)
-legend('NAV_SOURCE_DETENTS', 'ALL ON 1        ALL ON 2', xcoord(.055), zcoord(.485), .0022)
+legend('NAV_SOURCE_AUTO', 'AUTO', xcoord(.055), zcoord(.4735), .0025)
+legend('NAV_SOURCE_DETENTS_LEFT', 'ALL\nON 1', xcoord(.019), zcoord(.489), .0024)
+legend('NAV_SOURCE_DETENTS_RIGHT', 'ALL\nON 2', xcoord(.091), zcoord(.489), .0024)
 static_rocker('SPOILER_A', '', .054, .196, width=.015)
 static_rocker('SPOILER_B', '', .092, .196, width=.015)
 static_rocker('ALTERNATE_FLAPS', '', .146, .139, red=True, width=.012)
@@ -935,27 +938,35 @@ for idx, (caption, u) in enumerate((('L RECIRC FAN', .831), ('R RECIRC FAN', .95
     legend('RECIRC_MODES_'+str(idx), 'OFF\n\nAUTO', xcoord(u+(.022 if idx == 0 else -.022)), zcoord(.352), .0023, mat=INK)
 for name, u in [('L', .814), ('R', .963)]:
     legend('PACK_TITLE_'+name, name+' PACK', xcoord(u), zcoord(.438), .003, mat=INK)
-    legend('PACK_DETENTS_'+name, 'OFF\nAUTO\nHIGH', xcoord(u+.025 if name == 'L' else u-.025), zcoord(.461), .0021, mat=INK)
+    for word, v in (('OFF', .450), ('AUTO', .461), ('HIGH', .472)):
+        legend('PACK_DETENT_'+word+'_'+name, word, xcoord(u+.025 if name == 'L' else u-.025), zcoord(v), .0025, mat=INK)
     for idx, caption in enumerate(('PACK', 'WING BODY\nOVHT', 'BLEED\nTRIP OFF')):
         placard('PACK_CAUTION_'+name+'_'+str(idx), caption, u+.027 if name == 'L' else u-.027,
                 .502+idx*.019, AMBER, .014, .006, font_size=.002)
-legend('ISOLATION_TITLE', 'ISOLATION\nVALVE', xcoord(.886), zcoord(.449), .0026, mat=INK)
-legend('ISOLATION_DETENTS', 'CLOSE\n\nAUTO\n\nOPEN', xcoord(.912), zcoord(.482), .0022, mat=INK)
+legend('ISOLATION_TITLE', 'ISOLATION\nVALVE', xcoord(.886), zcoord(.4435), .0026, mat=INK)
+for word, u, v in (('CLOSE', .886, .4600), ('AUTO', .910, .480), ('OPEN', .886, .4985)):
+    legend('ISOLATION_DETENT_'+word, word, xcoord(u), zcoord(v), .0024, mat=INK)
 for name, u in [('L', .791), ('R', .984)]:
     placard('WING_ANTI_ICE_PNEUMATIC_'+name, 'WING\nANTI\nICE', u, .510, DISPLAY, .008, .011, font_size=.002)
 for idx, (u0, v0, u1, v1) in enumerate([
     (.795,.475,.795,.575), (.800,.490,.972,.490),
-    (.800,.495,.830,.495), (.830,.495,.830,.562), (.830,.562,.866,.562),
-    (.866,.562,.866,.575), (.972,.495,.943,.495), (.943,.495,.943,.562),
-    (.943,.562,.899,.562), (.899,.562,.899,.575), (.978,.475,.978,.575),
+    (.800,.495,.830,.495), (.830,.495,.830,.556), (.830,.556,.866,.556),
+    (.866,.556,.866,.575), (.972,.495,.943,.495), (.943,.495,.943,.556),
+    (.943,.556,.899,.556), (.899,.556,.899,.575), (.978,.475,.978,.575),
 ]):
     trace('PNEUMATIC_ROUTE_'+str(idx), u0, v0, u1, v1)
     bpy.data.objects['PNEUMATIC_ROUTE_'+str(idx)].data.materials.clear()
     bpy.data.objects['PNEUMATIC_ROUTE_'+str(idx)].data.materials.append(INK)
-legend('BLEED_APU_TITLE', 'APU BLEED', xcoord(.870), zcoord(.594), .0022, mat=INK)
-cylinder('PNEUMATIC_TRIP_RESET_BEZEL', .0048, .002, (xcoord(.884), -.015, zcoord(.543)), STEEL)
-cylinder('PNEUMATIC_TRIP_RESET_BUTTON', .0036, .002, (xcoord(.884), -.017, zcoord(.543)), RIM)
-legend('PNEUMATIC_TRIP_RESET_TITLE', 'TRIP\n\nRESET', xcoord(.884), zcoord(.543), .0028, mat=INK)
+# Right of the APU lever, so neither the lever nor the shared OFF/ON pair covers it.
+legend('BLEED_APU_TITLE', 'APU BLEED', xcoord(.903), zcoord(.591), .0025, mat=INK)
+# Engine 1 and APU bleed share one OFF/ON pair between them; engine 2 has its own.
+for name, u in (('1', .842), ('2', .940)):
+    legend('BLEED_OFF_'+name, 'OFF', xcoord(u), zcoord(.5645), .0025, mat=INK)
+    legend('BLEED_ON_'+name, 'ON', xcoord(u), zcoord(.5865), .0025, mat=INK)
+cylinder('PNEUMATIC_TRIP_RESET_BEZEL', .0048, .002, (xcoord(.884), -.015, zcoord(.538)), STEEL)
+cylinder('PNEUMATIC_TRIP_RESET_BUTTON', .0036, .002, (xcoord(.884), -.017, zcoord(.538)), RIM)
+legend('PNEUMATIC_TRIP_RESET_TITLE', 'TRIP', xcoord(.884), zcoord(.522), .0026, mat=INK)
+legend('PNEUMATIC_TRIP_RESET_TITLE_RESET', 'RESET', xcoord(.884), zcoord(.554), .0026, mat=INK)
 # Packs, isolation, bleed and trim air already have live toggles.
 # The earlier leak lenses printed over the PACK selector captions.
 for idx, (identifier, u) in enumerate((('hydEng1', .595), ('hydElec1', .635),
@@ -966,7 +977,8 @@ for idx, (identifier, u) in enumerate((('hydEng1', .595), ('hydElec1', .635),
 box('HYD_PUMP_PALE_TRAY', (.091, .001, .022), (xcoord(.665), -.010, zcoord(.455)), PALE, .0005)
 for idx, u in enumerate((.635, .695)):
     placard('HYD_OVERHEAT_'+str(idx), 'OVERHEAT', u, .398, AMBER, .0138, .009)
-legend('HYD_PUMP_SOURCE_LABELS', 'ENG 1   ELEC 2       ELEC 1   ENG 2', xcoord(.665), zcoord(.438), .0028, mat=INK)
+for idx, (caption, u) in enumerate((('ENG 1', .595), ('ELEC 2', .635), ('ELEC 1', .695), ('ENG 2', .737))):
+    legend('HYD_PUMP_SOURCE_LABEL_'+str(idx), caption, xcoord(u), zcoord(.4320), .0024, mat=INK)
 legend('HYD_PUMP_TITLE', 'A     HYD PUMPS     B', xcoord(.665), zcoord(.477), .003, mat=INK)
 for idx, u in enumerate((.615, .716)):
     legend('HYD_PUMP_MODES_'+str(idx), 'OFF\n\nON', xcoord(u), zcoord(.455), .0027, mat=INK)

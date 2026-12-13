@@ -80,9 +80,13 @@ export function FrontPanel() {
       }
       if (!(object instanceof THREE.Mesh)) return;
       object.material = Array.isArray(object.material) ? object.material.map(m => m.clone()) : object.material.clone();
-      // Boeing panel grey reads darker on the real MIP than the authored paint.
+      // Measured against the ATA 737-800 photo (assets/references): the lit MIP
+      // reads about RGB 105,109,110 there, a cool neutral grey; the authored
+      // paint rendered at about 70,73,67 under the cockpit lights.
       const paint = object.material as THREE.MeshStandardMaterial;
-      if (paint.name === 'MIP Boeing neutral grey paint') paint.color.multiplyScalar(.8);
+      // The MIP sits in the glareshield's shade with little direct light, so it
+      // takes more of the bounced (environment) light as well as lighter paint.
+      if (paint.name === 'MIP Boeing neutral grey paint') { paint.color.setRGB(1.85, 1.93, 2.05); paint.envMapIntensity = 2; }
       if (object.userData.status) lamps.push(object);
       if (!object.userData.display) return;
       const canvas = document.createElement('canvas');

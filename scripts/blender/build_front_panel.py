@@ -51,9 +51,16 @@ def box(name, u, v, w, h, material=PANEL, y=FACE, depth=.004, bevel=.0007):
         o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
     return o
 
+# Futura-style Boeing lettering: Jost (SIL OFL, assets/fonts). Blender fits
+# Jost's tall ascent+descent into the size, so x1.42 keeps the cap height.
+PANEL_FONT_PATH = ROOT / 'assets/fonts/Jost-Medium.ttf'
+PANEL_FONT = bpy.data.fonts.load(str(PANEL_FONT_PATH)) if PANEL_FONT_PATH.exists() else None
+
 def text(name, body, u, v, size=7, material=WHITE, y=FACE+.003):
     c=bpy.data.curves.new(name,'FONT'); c.body=body; c.align_x='CENTER'; c.align_y='CENTER'
     c.size=size*S; c.space_line=1.15; c.resolution_u=2
+    if PANEL_FONT is not None and not body.strip('8. ')=='':
+        c.font=PANEL_FONT; c.size=size*S*1.42; c.space_line=1.0
     o=bpy.data.objects.new(name,c); bpy.context.collection.objects.link(o)
     o.location=pos(u,v,y); o.rotation_euler=(math.pi/2,0,math.pi); c.materials.append(material)
     bpy.context.view_layer.objects.active=o; o.select_set(True)
@@ -189,7 +196,7 @@ def screen(name,u,v,w,h,framed=True):
         for x in (u-w/2+12,u+w/2-12): screw(x,v+h/2+10)
         disc(name+' brightness',u+w/2-32,v+h/2+10,4,IVORY,FACE+.012)
 
-def gauge(name,u,v,r=33,display=None):
+def gauge(name,u,v,r=33,display=None,title=True):
     plate(name+' mounting',u,v,r*2+14,r*2+14)
     disc(name+' bezel',u,v,r+3,BLACK,FACE+.005)
     disc(name+' face',u,v,r,DARK,FACE+.007,.001)
@@ -200,9 +207,12 @@ def gauge(name,u,v,r=33,display=None):
     if display:
         screen(display,u,v,r*1.28,r*1.28,False)
     else:
-        # No arbitrary needle position on instruments without a data source.
-        text(name+' unavailable','INOP',u,v,8,y=FACE+.009)
-    text(name+' title',name,u,v+r+19,6)
+        # No needle without a data source; a compass card's cardinal letters
+        # only (the old 'INOP' caption is not on the aircraft).
+        for letter,(dx,dv) in zip('NESW',[(0,-1),(1,0),(0,1),(-1,0)]):
+            text(name+' card '+letter,letter,u+dx*(r-13),v+dv*(r-13),7,y=FACE+.009)
+    if title:
+        text(name+' title',name,u,v+r+19,6)
 
 # Main sheet-metal profile and sculpted dark eyebrow follow the reference contour.
 silhouette('MIP contoured carrier',[(25,610),(1975,610),(1965,338),(1800,272),(1510,248),
@@ -308,21 +318,16 @@ for side,u in [('Captain',679),('FO',1340)]:
     knob(side+' test',u+53,286,'TEST',5)
     lamp(side+' below GS',u+17,321,'BELOW G/S',41,16)
 for side,u in [('Captain',125),('FO',1880)]:
-    gauge(side+' CLOCK',u,447,43,'clock'+side)
-    plate(side+' annunciator test',u,533,94,29)
-    text(side+' clock placard','CLOCK',u,536,7)
-    text(side+' registration','B737-800',u,585,8)
-    text(side+' limitation','DO NOT EXCEED AIRFRAME LIMITS',u,368,4.7)
+    # Real MIP: no 'CLOCK' / registration / limitation captions here.
+    gauge(side+' CLOCK',u,447,43,'clock'+side,title=False)
     knob(side+' display brightness',u if side=='Captain' else 1915,686,'PANEL',13)
 
 # Standby instrument column, autobrake/flap indications, landing-gear handle.
 gauge('YAW DAMPER',808,217,20,'yawDamper')
 plate('Standby top placard',833,281,111,89)
-box('Standby instrument warning plate',833,312,93,24,DARK,FACE+.003,.001)
-text('standby placard','STANDBY\nINSTRUMENTS',833,312,6,y=FACE+.004)
 screen('standby',832,416,61,66)
 knob('Standby BARO',870,445,'',7,'baroStandby')
-gauge('STANDBY RMI',833,526,40)
+gauge('STANDBY RMI',833,526,40,title=False)
 plate('Autobrake controls',1000,271,198,110)
 knob('N1 set',945,260,'N1 SET',10)
 knob('Speed reference',1006,260,'SPD REF',10)

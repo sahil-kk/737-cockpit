@@ -45,7 +45,7 @@ RIM = material('Recessed black', (.018, .022, .026), .22)
 BLACK_TOGGLE = material('Black standby toggle grip', (.006, .006, .006))
 STEEL = material('Satin toggle ferrules', (.32, .33, .33), .66)
 IVORY = material('Warm ivory grip', (.70, .70, .66))
-WHITE = material('Engraved white legends', (.78, .80, .78), emission=.11)
+WHITE = material('Engraved white legends', (.86, .87, .85), emission=.15)
 INK = material('Black screenprint on pale sections', (.046, .054, .058))
 GUARD = material('Safety red covers', (.52, .017, .012))
 BLUE = material('Blue annunciator off', (.025, .055, .12), emission=.08)
@@ -126,15 +126,36 @@ def empty(name, position):
     return obj
 
 
+# Boeing panel lettering is a geometric Futura-style face, heavier and larger
+# than Blender's default font: Jost (SIL OFL, assets/fonts) is the open stand-in.
+# Small detent words were about half the reference's height; headings close.
+PANEL_FONT_PATH = ROOT / 'assets/fonts/Jost-Medium.ttf'
+PANEL_FONT = bpy.data.fonts.load(str(PANEL_FONT_PATH)) if PANEL_FONT_PATH.exists() else None
+
+
+def panel_size(size):
+    return size * (1.12 if size < .0026 else 1.06 if size <= .0032 else 1.0)
+
+
 def legend(name, content, x, z, size=.0042, y=-.014, mat=WHITE, font=None):
     curve = bpy.data.curves.new(name, 'FONT')
     curve.body = content
     curve.align_x = 'CENTER'
     curve.align_y = 'CENTER'
-    curve.size = size
     if font is not None:
+        curve.size = size
         curve.font = font
         curve.space_line = .90
+    elif PANEL_FONT is not None and not name.startswith('STATIC_DIGITAL_SEGMENTS'):
+        # Blender fits Jost's tall ascent+descent (1.445 em) into the size, so
+        # its caps come out ~0.69x the default font's: compensate.
+        curve.size = panel_size(size) * 1.42
+        curve.font = PANEL_FONT
+        curve.space_line = .92
+        # Coarser glyph curves: the default resolution doubled the GLB size.
+        curve.resolution_u = 3
+    else:
+        curve.size = size
     curve.extrude = .00008
     obj = bpy.data.objects.new(name, curve)
     bpy.context.collection.objects.link(obj)
@@ -694,7 +715,7 @@ static_rocker('SPOILER_B', '', .092, .196, width=.015)
 static_rocker('ALTERNATE_FLAPS', '', .146, .139, red=True, width=.012)
 static_toggle('ALTERNATE_FLAPS_LEVER', '', .191, .139, detent_legends=False)
 legend('ALT_FLAPS_TITLE', 'ALTERNATE FLAPS', xcoord(.170), zcoord(.092), .003)
-legend('ALT_FLAPS_GUARD_MODES', 'OFF\n\nARM', xcoord(.166), zcoord(.130), .0027)
+legend('ALT_FLAPS_GUARD_MODES', 'OFF\n\nARM', xcoord(.172), zcoord(.130), .0027)
 legend('ALT_FLAPS_LEVER_MODES', 'UP\n\nOFF\n\nDOWN', xcoord(.209), zcoord(.139), .0025)
 legend('SPOILER_TITLE', 'SPOILER', xcoord(.073), zcoord(.143), .003)
 for idx, (caption, v) in enumerate((('FEEL\nDIFF PRESS', .196),
@@ -710,8 +731,8 @@ placard('STBY_RUD_ON', 'STBY\nRUD ON', .173, .073, AMBER, .014, .007)
 placard('SPOILER_PRESS_A', 'LOW\nPRESSURE', .054, .124, AMBER, .014, .007)
 placard('SPOILER_PRESS_B', 'LOW\nPRESSURE', .092, .124, AMBER, .014, .007)
 legend('STBY_HYD_TITLE', 'STANDBY HYD', xcoord(.173), zcoord(.010), .003)
-for name, body, u, v in (('A_STBY', 'STBY RUD', .026, .042),
-                          ('B_STBY', 'STBY RUD', .126, .042),
+for name, body, u, v in (('A_STBY', 'STBY\nRUD', .026, .042),
+                          ('B_STBY', 'STBY\nRUD', .126, .042),
                           ('A_OFF', 'OFF', .025, .065),
                           ('B_OFF', 'OFF', .126, .065),
                           ('A_ON', 'A ON', .026, .087),

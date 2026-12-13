@@ -12,6 +12,7 @@ import { Legend, useFlash } from './AftOverhead';
 import { nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
 import { usePedestalPanel } from '@/cockpit/deckLighting';
+import { FONT } from './aftPanelKit';
 import { useTimeLighting } from '@/cockpit/timeOfDay';
 import { RADIOS, RADIO_COARSE_CLICKS, formatAdf, formatComm, formatNav, stepStandby, type RadioUnit } from '@/simulation/systems/radios';
 import { CARGO_DET_DETENTS, WXR_MODES, pedestalOutputs } from '@/simulation/systems/pedestal';
@@ -35,17 +36,18 @@ const COL = { capt: .152, centre: 0, fo: -.152 };
 const deckY = (z: number) => .382 + (FORWARD_Z - z) / (FORWARD_Z - AFT_Z) * (dimensions.avionicsAftHeight - dimensions.avionicsForwardHeight);
 
 // Faceplate palette (Boeing light gull grey under cockpit lighting) and lettering.
-// Same 0.8 darkening as the MIP paint (FrontPanel): the upward-facing pedestal
-// otherwise reads lighter than the real Boeing grey under the overhead light.
+// Kept darker than the base paint: the upward-facing pedestal otherwise reads
+// lighter than the real Boeing grey under the overhead light.
 const PLATE = '#63686b', INK = '#f3f3ee', KNOB = '#1d2023';
 const PX = 8; // canvas pixels per millimetre
 
 type Ctx = CanvasRenderingContext2D;
 const text = (c: Ctx, s: string, x: number, y: number, base = 2.6, align: CanvasTextAlign = 'center', color = INK) => {
-  // Real NG lightplate legends are ~3 mm caps; keep them legible from the seat.
-  const size = base * 1.3;
-  c.fillStyle = color; c.font = `bold ${size}px Arial, Helvetica, sans-serif`; c.textAlign = align; c.textBaseline = 'middle';
-  s.split('\n').forEach((line, i, all) => c.fillText(line, x, y + (i - (all.length - 1) / 2) * size * 1.15));
+  // Real NG lightplate legends are ~3 mm Futura-style caps (Jost stands in).
+  // Caps were ~0.93 x base in Arial; now 1.12 x base (Jost caps are 0.7 em).
+  const size = base * 1.6;
+  c.fillStyle = color; c.font = `600 ${size}px ${FONT}`; c.textAlign = align; c.textBaseline = 'middle';
+  s.split('\n').forEach((line, i, all) => c.fillText(line, x, y + (i - (all.length - 1) / 2) * size * .95));
 };
 const rect = (c: Ctx, x: number, y: number, w: number, h: number, fill: string, stroke?: string) => {
   c.fillStyle = fill; c.fillRect(x, y, w, h);
@@ -101,6 +103,13 @@ function Module({ name, x, z, w = COLUMN * 1000, d, draw, signature, children }:
   useEffect(() => () => face.texture.dispose(), [face]);
   const drawRef = useRef(draw);
   useEffect(() => { drawRef.current = draw; });
+  // Repaint once the panel font has loaded (the first paint may use a fallback).
+  const [fontReady, setFontReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void document.fonts.load(`600 20px ${FONT}`).then(() => { if (live) setFontReady(true); }, () => undefined);
+    return () => { live = false; };
+  }, []);
   // eslint-disable-next-line react-hooks/immutability
   useEffect(() => {
     const c = face.canvas.getContext('2d');
@@ -110,7 +119,7 @@ function Module({ name, x, z, w = COLUMN * 1000, d, draw, signature, children }:
     // Three.js textures are imperative GPU resources, not React state.
     // eslint-disable-next-line react-hooks/immutability
     face.texture.needsUpdate = true;
-  }, [face, signature, w, d]);
+  }, [face, signature, w, d, fontReady]);
   // Lightplate backlighting (PEDESTAL PANEL knob): the face texture doubles as
   // the emissive map, so white lettering glows and the grey plate barely does.
   const backlight = usePedestalPanel() * useTimeLighting().darkness * .55;

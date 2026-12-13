@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { controlValue, nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
+import { FONT } from './aftPanelKit';
 import { FLAP_DETENTS } from '@/simulation/AircraftState';
 
 const PATH = '/models/throttle-quadrant.glb';
@@ -45,10 +46,10 @@ function deckLegend({ text, x, y, size, align = 'center', color = '#f2f2ec' }: Q
   const lines = text.split('\n');
   const px = 64, canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
-  ctx.font = `bold ${px}px Arial, Helvetica, sans-serif`;
+  ctx.font = `600 ${px}px ${FONT}`;
   const width = Math.max(...lines.map(l => ctx.measureText(l).width)) + 12;
   canvas.width = Math.ceil(width); canvas.height = Math.ceil(px * 1.15 * lines.length + 8);
-  ctx.font = `bold ${px}px Arial, Helvetica, sans-serif`;
+  ctx.font = `600 ${px}px ${FONT}`;
   ctx.fillStyle = color; ctx.textBaseline = 'middle';
   ctx.textAlign = align;
   const ax = align === 'left' ? 6 : align === 'right' ? canvas.width - 6 : canvas.width / 2;

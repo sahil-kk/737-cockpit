@@ -28,6 +28,8 @@ archived verbatim in [`docs/project-history.md`](docs/project-history.md).
 
 ### Run, verify, deploy
 
+**Code graph (graphify, saves context tokens):** `graphify query "<question>"` returns the relevant symbols with file:line from `graphify-out/graph.json` instead of reading whole files; `graphify explain "Name"` for one symbol. Run `graphify update .` first if code changed (~4 s, no LLM). `graphify-out/` is git-ignored; `.graphifyignore` keeps node_modules, assets, public and GLBs out. Installed with `uv tool install graphifyy`.
+
 ```bash
 npm run dev                        # http://localhost:3000 → Play
 npm run check                      # unit + sequences + typecheck + lint + build
@@ -48,6 +50,13 @@ Vercel's GitHub integration is **not** connected, so pushes do not auto-deploy. 
 **Cold-start procedure (verified in sim):** BAT ON → GRD PWR ON → IRS NAV → APU START (60 s) → both APU GEN ON (spring-loaded: click ON) → GRD PWR OFF → APU BLEED + ENG BLEEDS ON, packs OFF, isolation AUTO → ENG 2 GRD, start lever IDLE at ~20% N2 → ENG 1 same → GEN 1/2 ON → APU off.
 
 ## 4. Changelog (newest first)
+
+### 2026-12-13 · Session 19
+
+| # | Change | Why | Key files | Commit | Verified |
+|---|---|---|---|---|---|
+| 28 | **Publish-readiness pass (items 1–4 and 7 of the aviation-community list).** (1) **Legal:** trademark/training disclaimer (`Disclaimer.tsx`) on the home page, seat select and README; unused CC-BY Sketchfab model `public/models/737-cockpit.glb` (26 MB) and its dead `CockpitModel.tsx` deleted, `ATTRIBUTION.md` rewritten (all shipped models are our own Blender output; old credit kept since it is in git history). **Licence still not chosen (user's call).** (2) **Home page** rebuilt: hero over the deck photo, "FREE · RUNS IN YOUR BROWSER · PUBLIC BETA", PLAY + source link, what's simulated / not simulated (yet), cold-start steps, controls, footer disclaimer; disabled SCENARIOS/SETTINGS/ABOUT removed; "CENTRE (DEV)" renamed CENTRE with seat hints. (3) **Link previews:** `metadataBase`, Open Graph and Twitter `summary_large_image` metadata, `opengraph-image.jpg`/`twitter-image.jpg` (1200×630 crop of the hero) with alt text. (4) **Phones / failures:** CSS-only "best on desktop, no touch controls" notice on narrow or touch screens; `WebGLGate` shows a help screen when WebGL 2 is missing and an error boundary replaces the dark page when a model download or the GL context fails (RELOAD/HOME, link to issues). (7) **Beta honesty:** not-simulated list on the home page and README, in-cockpit BETA · FEEDBACK link to GitHub issues | User: "do 1–4 and 7" | `page.tsx`, `layout.tsx`, `play/page.tsx`, `opengraph-image.jpg`, `twitter-image.jpg`, `components/site/*`, `CrewSelect.tsx`, `CockpitScene.tsx`, `ATTRIBUTION.md`, `README.md`, `operating-guide.md` | uncommitted | 406 unit, 40 seq, tsc, lint, build; prod server: home desktop + mobile, OG tags, no-WebGL screen (getContext stubbed), error screen (model file hidden → 500), cockpit loads with feedback link |
+| 27 | **graphify code graph.** Installed `graphifyy` 0.9.129 (uv tool, open source, Graphify-Labs/graphify). Built a code-only graph (no LLM): 188 files → 1,263 symbols, 3,138 links, 92 clusters. `graphify-out/` git-ignored. Not installed: its CLAUDE.md section and PreToolUse hook (kept the repo's CLAUDE.md untouched). Q&A this session (no code change): a cloud GPU would not speed up rendering, since WebGL draws on each visitor's GPU; baking lighting and merging static meshes are the real levers | User: "use graphify to reduce context token usage" | `.gitignore`, `.graphifyignore` | uncommitted | `graphify query` on the APU/overhead question: 6 KB answer with file:line |
 
 ### 2026-12-11 · Session 18
 
@@ -118,6 +127,8 @@ Vercel's GitHub integration is **not** connected, so pushes do not auto-deploy. 
 - [x] Spring-loaded GEN / APU GEN switches (#15; GEN 1/2 already were).
 - [ ] Connect Vercel's GitHub integration — **needs the owner**: grant the Vercel GitHub app access to `sahil-kk/737-cockpit`, then run `npx vercel@latest git connect`.
 - [ ] Calibrated seat/eye-point references if the user can supply them.
+- [ ] Pick a licence (MIT / GPL / none) — **user's decision**; add LICENSE and README badge.
+- [ ] Before posting to aviation communities: guided cold-start checklist overlay, browser check (Firefox, Safari, Edge), demo GIF/video, deploy #28.
 - [x] Time of day, night panel lighting, surface wear (#24).
 - [x] Frame timing measured with headless Chrome on the Mac GPU (#26).
 - [x] Deploy #26 (`74aaa51`, 2026-12-11): Ready and aliased. Live re-measure (same setup): LOW slow frames 35 → 5, HIGH 133 → 38, uploads ~300/s → 2/s.

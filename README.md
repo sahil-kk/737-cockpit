@@ -10,7 +10,7 @@ Hundreds of working switches, lights and displays, backed by real aircraft-syste
 ![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-9-61dafb?logo=react&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-0.185-049ef4?logo=threedotjs)
 ![Blender](https://img.shields.io/badge/Models-Blender-e87d0d?logo=blender&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-401_passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-406_passing-2ea44f)
 
 ### [▶ Try it live — 737-cockpit.vercel.app](https://737-cockpit.vercel.app)
 
@@ -82,14 +82,27 @@ npm run check                    # unit tests, sequences, typecheck, lint, build
 npm run test:browser-sequences   # live click-through audit (needs npm run dev)
 ```
 
-## Status
+## Status: public beta
 
-A ground-operations trainer: no flight dynamics, navigation database or FMC
-guidance yet. Sounds are synthesized, and some panel placements are estimates.
-See [`docs/operating-guide.md`](docs/operating-guide.md) and
+A ground-operations trainer: the aircraft stays parked at the gate.
+
+**Not simulated yet**
+- No flight model, navigation database or FMC guidance (always on the ground)
+- Autopilot and flight-director modes light up but do not fly the aircraft
+- Radios and the transponder tune, but receive no signals or idents
+- Some EFIS buttons, dimmers and test switches are visual only
+- Sounds are synthesized, not recordings of the real aircraft
+- Panel sizes come from home-cockpit builder measurements; some details are set by eye
+
+Corrections from pilots and engineers are welcome: please
+[open an issue](https://github.com/sahil-kk/737-cockpit/issues). Desktop browsers only
+for now (mouse and keyboard; no touch controls). See
+[`docs/operating-guide.md`](docs/operating-guide.md) and
 [`docs/systems-realism-pass.md`](docs/systems-realism-pass.md) for the details.
 
----
+## Disclaimer
 
-<sub>Not affiliated with or endorsed by Boeing. Third-party model credits are in
-[`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md).</sub>
+Independent fan project for entertainment and familiarisation. Not affiliated with,
+endorsed by or sponsored by The Boeing Company; "Boeing" and "737" are used only to
+describe the aircraft type that is modelled. **Not for real-world flight training or
+operational use.** Model credits: [`public/models/ATTRIBUTION.md`](public/models/ATTRIBUTION.md).

@@ -9,6 +9,7 @@ import { LoadingOverlay } from '@/components/game/LoadingOverlay';
 import { CockpitGraphics, type GraphicsQuality } from '@/cockpit/CockpitGraphics';
 import { SurfaceWear } from '@/cockpit/SurfaceWear';
 import { TIMES_OF_DAY, TimeContext, type TimeOfDay } from '@/cockpit/timeOfDay';
+import { ISSUES_URL } from '@/components/site/Disclaimer';
 
 export type LoadPhase = 'download' | 'compile' | 'warm' | 'ready';
 
@@ -81,7 +82,7 @@ export function CockpitScene({ seat, onSelectView }: {
         <br />Yoke trim switches: hold = nose up, Shift = nose down, Ctrl = one switch only · red button = A/P disengage
       </aside>
       <nav aria-label="Cockpit view" className="absolute right-3 top-3 flex gap-1 rounded bg-black/70 p-1 text-xs text-white">
-        {([['captain', 'CAPTAIN'], ['centre', 'CENTRE (DEV)'], ['fo', 'FIRST OFFICER']] as const).map(([view, label]) => (
+        {([['captain', 'CAPTAIN'], ['centre', 'CENTRE'], ['fo', 'FIRST OFFICER']] as const).map(([view, label]) => (
           <button key={view} type="button" onClick={() => onSelectView(view)}
             aria-pressed={seat === view}
             className={`rounded px-3 py-2 font-mono ${seat === view ? 'bg-blue-600' : 'hover:bg-slate-700'}`}>
@@ -97,6 +98,11 @@ export function CockpitScene({ seat, onSelectView }: {
           className="rounded px-3 py-2 font-mono hover:bg-slate-700">
           GRAPHICS {quality === 'high' ? 'HIGH' : 'LOW'}
         </button>
+        <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer"
+          title="Beta: report a bug or an inaccuracy (opens GitHub)"
+          className="ml-2 rounded px-3 py-2 font-mono text-amber-300 hover:bg-slate-700">
+          BETA · FEEDBACK
+        </a>
       </nav>
     </div>
   );

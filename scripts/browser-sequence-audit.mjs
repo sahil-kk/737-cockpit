@@ -61,6 +61,8 @@ try {
         }
       };
     }
+    // The first-visit help card would sit over click targets.
+    try{localStorage.setItem('cockpitHelpSeen','1');}catch{}
     window.__sequenceRoots=new Set();
     window.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(),
       inject(renderer){const id=this.renderers.size+1;this.renderers.set(id,renderer);return id;},
@@ -84,7 +86,7 @@ try {
     if(result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
     return result.result?.value;
   };
-  if(!await evaluate(`const b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('CENTRE (DEV)'));b?.click();return !!b;`)) throw new Error('Crew selection unavailable');
+  if(!await evaluate(`const b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Centre'));b?.click();return !!b;`)) throw new Error('Crew selection unavailable');
   await wait(6000);
   const access=`
     let aircraft,fiber;const seen=new Set();
@@ -127,9 +129,9 @@ try {
     console.log(`Sequence checked: ${name}`);
     return s;
   };
-  const soundButton = async label => {
-    const point=await evaluate(`const b=document.querySelector('button[aria-label="${label}"]');
-      if(!b)throw new Error('Missing sound button ${label}');const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};`);
+  // Sound has no on-screen controls: any click unlocks it (top-left corner is bare ceiling).
+  const unlockSound = async () => {
+    const point={x:6,y:6};
     await call('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',buttons:1,clickCount:1});
     await call('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',buttons:0,clickCount:1});
     await wait(700);
@@ -147,7 +149,7 @@ try {
     console.log('Audio output checked: '+name);
   };
   if(auditAudio){
-    await soundButton('Enable aircraft sound');
+    await unlockSound();
     await soundCheck('cold/dark audio is silent',s=>s.state==='running'&&s.rms<1e-6);
   }
   await run('cold/dark', '',s=>!s.electrical.busPowered&&s.electrical.apuPhase==='off');
@@ -197,15 +199,6 @@ try {
     await run('audio throttle test: left engine spools independently',`aircraft.setThrottle(0,50);advance(5);`,s=>s.overhead.n2[0]>s.overhead.n2[1]);
     await soundCheck('left engine pitch rises without changing right engine pitch',s=>s.frequencies[2]>s.frequencies[4]+200);
     await run('audio throttle test: restore idle',`aircraft.setThrottle(0,0);advance(8);`,s=>s.overhead.n2.every(n=>n===60));
-    await soundButton('Mute aircraft sound');await soundCheck('mute silences actual output',s=>s.rms<1e-6);
-    await soundButton('Unmute aircraft sound');await soundCheck('unmute restores actual output',s=>s.rms>1e-5);
-    await evaluate(`document.querySelector('input[aria-label="Aircraft sound volume"]').focus();`);
-    for(const [key,code]of [['Home',36],['End',35]]){
-      await call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:code});
-      await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code});
-      await soundCheck(key==='Home'?'zero volume silences output':'volume restoration restores output',s=>key==='Home'?s.rms<1e-6:s.rms>1e-5);
-    }
-    await evaluate(`document.querySelector('input[aria-label="Aircraft sound volume"]').blur();`);
   }
   const generatorClick=async(index,on)=>{
     const id=`GENERATOR_${index+1}`;
@@ -251,8 +244,18 @@ try {
       root?.traverse(o=>{if(o.isMesh&&o.name.replaceAll('_',' ')===${JSON.stringify(meshName.replaceAll('_',' '))})grip=o;});
       if(!grip)throw new Error('Missing quadrant grip ${id}');
       grip.geometry.computeBoundingBox();const world=grip.localToWorld(grip.geometry.boundingBox.getCenter(fiber.camera.position.clone()));
-      if (${id.startsWith('reverse')}) fiber.camera.position.set(world.x+.18,world.y+.04,world.z-.10);
-      else fiber.camera.position.set(world.x,1.25,world.z-.1);
+      if (${id.startsWith('reverse')}) {
+        // The thrust knob hides the paddle from many angles: take the first
+        // aft/outboard viewpoint whose ray reaches the paddle before the knob.
+        const rc=new (Object.getPrototypeOf(fiber.raycaster).constructor)();let found=false;
+        for(const [dx,dy,dz] of [[.18,.04,-.10],[.18,-.02,-.12],[.22,-.04,-.06],[.12,-.05,-.16],[.2,.0,-.2],[.25,-.06,0]]){
+          fiber.camera.position.set(world.x+dx,world.y+dy,world.z+dz);
+          rc.set(fiber.camera.position,world.clone().sub(fiber.camera.position).normalize());
+          let n=rc.intersectObjects(fiber.scene.children,true)[0]?.object;while(n&&n!==root)n=n.parent;
+          if(n===root){found=true;break;}
+        }
+        if(!found)throw new Error('No clear view of ${id}');
+      } else fiber.camera.position.set(world.x,1.25,world.z-.1);
       fiber.camera.up.set(0,0,1);fiber.camera.lookAt(world);
       fiber.camera.updateMatrixWorld();const p=world.project(fiber.camera),r=fiber.gl.domElement.getBoundingClientRect();
       return {x:r.left+(p.x+1)*r.width/2,y:r.top+(1-p.y)*r.height/2};`);
@@ -319,11 +322,21 @@ try {
   await run('deliberate restart after fire reset',`aircraft.toggleBattery();aircraft.setApuSwitch(true);advance(61);`,s=>s.electrical.apuPhase==='running');
   const emergencyPointer = async (name, wheel) => {
     const point = await evaluate(`${access}
-      const grip=fiber.scene.getObjectByName(${JSON.stringify(name)});
-      if(!grip?.isMesh)throw new Error('Missing emergency grip ${name}');
-      grip.geometry.computeBoundingBox();const world=grip.localToWorld(grip.geometry.boundingBox.getCenter(fiber.camera.position.clone()));
-      if(${name.startsWith('FIRE_')})fiber.camera.position.set(world.x,world.y+.5,world.z-.05);
-      else fiber.camera.position.set(world.x,1.1,-.95);
+      const target=fiber.scene.getObjectByName(${JSON.stringify(name)});
+      if(!target)throw new Error('Missing emergency grip ${name}');
+      const meshes=[];target.traverse(o=>{if(o.isMesh)meshes.push(o);});
+      const rc=new (Object.getPrototypeOf(fiber.raycaster).constructor)();let world,clear=false;
+      // Use the first mesh/viewpoint pair whose ray reaches the control before anything else.
+      for(const grip of meshes.reverse()){
+        grip.geometry.computeBoundingBox();world=grip.localToWorld(grip.geometry.boundingBox.getCenter(fiber.camera.position.clone()));
+        for(const [x,y,z] of ${name.startsWith('FIRE_')}?[[world.x,world.y+.5,world.z-.05]]:[[world.x,1.1,-.95],[world.x,1.2,-.9],[world.x+.05,1.25,-1.0],[world.x,1.3,-1.05]]){
+          fiber.camera.position.set(x,y,z);rc.set(fiber.camera.position,world.clone().sub(fiber.camera.position).normalize());
+          let n=rc.intersectObjects(fiber.scene.children,true)[0]?.object;while(n&&n!==target)n=n.parent;
+          if(n===target||${name.startsWith('FIRE_')}){clear=true;break;}
+        }
+        if(clear)break;
+      }
+      if(!clear)throw new Error('No clear view of ${name}');
       fiber.camera.up.set(0,0,${name.startsWith('FIRE_')?1:-1});fiber.camera.lookAt(world);fiber.camera.updateMatrixWorld();
       const p=world.project(fiber.camera),r=fiber.gl.domElement.getBoundingClientRect();
       return {x:r.left+(p.x+1)*r.width/2,y:r.top+(1-p.y)*r.height/2};`);

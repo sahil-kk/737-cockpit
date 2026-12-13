@@ -22,3 +22,6 @@ const aftRun = Math.sqrt(aft.length ** 2 - aftRise ** 2);
 export const AFT_OVERHEAD_POSITION_Y = (aft.aftHeight + aft.forwardHeight) / 2 - .012;
 export const AFT_OVERHEAD_POSITION_Z = -(panel.forwardSetback + run - installation.forwardOverheadForwardShift + aftRun / 2);
 export const AFT_OVERHEAD_ROTATION_X = Math.PI / 2 + Math.atan2(aftRise, aftRun);
+/** Aft tray size (width across, length along the slope), metres. */
+export const AFT_OVERHEAD_WIDTH = aft.width;
+export const AFT_OVERHEAD_LENGTH = aft.length;

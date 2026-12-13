@@ -65,7 +65,7 @@ function OxygenPanel() {
     s.setOverhead(id, s.overhead.controls[id] ? 0 : 1);
     void playControlSound('toggle');
   };
-  return <Faceplate name="OXYGEN_PANEL" x={-72.5} y={52.5} w={145} h={75} draw={drawOxygenPanel}>
+  return <Faceplate name="OXYGEN_PANEL" x={-77.5} y={142.5} w={145} h={75} draw={drawOxygenPanel}>
     <group ref={needle} position={[GAUGE.x, GAUGE.y, .4]}>
       <mesh position={[0, -9, .3]}><boxGeometry args={[1.2, 18, .4]} /><meshStandardMaterial color="#f2f1ea" roughness={.5} /></mesh>
     </group>
@@ -91,14 +91,13 @@ function OxygenPanel() {
 
 /** F/O-side aft overhead: OXYGEN panel and blank DZUS plates. */
 export function AftOxygen() {
-  return <group name="AFT_OXYGEN_PANEL" position={[-.16, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
+  return <group name="AFT_OXYGEN_PANEL" position={[-.155, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
     rotation={[AFT_OVERHEAD_ROTATION_X, 0, Math.PI]}>
-    <mesh><boxGeometry args={[.29, .18, .008]} /><meshStandardMaterial color="#1a1d1f" roughness={.85} /></mesh>
     <group position={[0, 0, .004]}>
       <OxygenPanel />
-      <Faceplate name="AFT_BLANK_PLATE" x={-72.5} y={-37.5} w={145} h={105} draw={(c, w, h) => plate(c, w, h)} />
-      <Faceplate name="AFT_BLANK_PLATE" x={72.5} y={45} w={145} h={90} draw={(c, w, h) => plate(c, w, h)} />
-      <Faceplate name="AFT_BLANK_PLATE" x={72.5} y={-45} w={145} h={90} draw={(c, w, h) => plate(c, w, h)} />
+      {[[-77.5, 57, 94], [-77.5, -38, 94], [-77.5, -133, 94],
+        [77.5, 135.5, 89], [77.5, 45.5, 89], [77.5, -44.5, 89], [77.5, -134.5, 89]].map(([x, y, h]) =>
+        <Faceplate key={`${x}${y}`} name="AFT_BLANK_PLATE" x={x} y={y} w={145} h={h} draw={(c, w, hh) => plate(c, w, hh)} />)}
     </group>
   </group>;
 }

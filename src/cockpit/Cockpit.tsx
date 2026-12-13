@@ -5,7 +5,7 @@ import { ReferenceOverhead } from "@/cockpit/panels/ReferenceOverhead";
 import { SystemPanels } from '@/cockpit/panels/SystemPanels';
 import { FrontPanel } from '@/cockpit/panels/FrontPanel';
 import { CentreCdu } from '@/cockpit/panels/CentreCdu';
-import { AftOverhead } from '@/cockpit/panels/AftOverhead';
+import { AftOverhead, AftOverheadTray } from '@/cockpit/panels/AftOverhead';
 import { AftOxygen } from '@/cockpit/panels/AftOxygen';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { CockpitEnvironment } from "@/cockpit/CockpitEnvironment";
@@ -64,6 +64,9 @@ export function Cockpit() {
       <pointLight position={[0, 1.22, 0.30]} intensity={0.12 * fill} decay={2} color="#fff8ee" />
       <pointLight position={[0.3, 1.25, 0.30]} intensity={0.05 * fill} decay={2} color="#fff8ee" />
       <pointLight position={[-0.3, 1.25, 0.30]} intensity={0.05 * fill} decay={2} color="#fff8ee" />
+      {/* Daylight reaching the aft overhead from the side windows: without it the
+          IRS/oxygen modules sat in near-black shade compared with the forward panel. */}
+      <pointLight position={[0, 1.26, -0.98]} intensity={0.3 * fill} decay={2} color="#fff8ee" />
       {darkness > 0 && <GlareshieldFloods intensity={flood} />}
       <PedestalFlood />
 
@@ -72,6 +75,7 @@ export function Cockpit() {
       <>
         <CockpitShell />
         <CockpitFurnishings />
+        <AftOverheadTray />
         <AftOverhead />
         <AftOxygen />
         <group position={FLIGHT_CONTROL_POSITION} scale={FLIGHT_CONTROL_SCALE}><FlightControls /></group>

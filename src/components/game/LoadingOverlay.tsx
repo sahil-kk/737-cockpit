@@ -16,7 +16,6 @@ const TIPS = [
   'Shift-click steps a knob back or turns a switch off.',
   'The APU takes about a minute to start. Watch its EGT on the overhead.',
   'IRS alignment takes several minutes, so start it early.',
-  'Open the Instructor Station (top left) to set off fires and faults.',
   'Type N4727W12218 into the CDU to give the IRS its position.',
   'Scroll the mouse wheel to zoom in on a panel.',
   'The GRAPHICS button (top right) switches to LOW on slower machines.',

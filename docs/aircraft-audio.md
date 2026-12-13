@@ -6,10 +6,10 @@ are unchanged. No microphone permission, network sound assets or paid APIs are u
 
 ## Use
 
-- Choose a crew seat. Click **Enable sound**, or operate a cockpit control to unlock
+- Choose a crew seat. Click anywhere or press a key to unlock
   browser audio through a user gesture.
-- Bottom-right: sound mute/unmute and **APU / engines** volume (default 35%).
-  These affect turbine audio, not the existing switch-click samples.
+- There are no on-screen sound controls; turbine sound plays at a fixed 35% level
+  (switch-click samples are separate).
 - Cold/dark is silent. APU START produces starter noise and rising whine; RUNNING
   sustains it. OFF/fire removes combustion sound and allows a short turbine tail.
 - Each engine has its own slightly stereo-separated voice. Starter sound requires
@@ -30,7 +30,7 @@ canonical aircraft state. `aircraftAudio.ts` owns one reusable Web Audio graph:
 filtered noise, turbine/harmonic oscillators, short gain/pitch ramps, gentle stereo
 separation, master volume and a dynamics compressor. APU coast-down is audio-only
 because the existing APU system has no measured coast-down RPM; it does not delay
-electrical/bleed source removal. `AircraftSound.tsx` handles gesture unlock, UI,
+electrical/bleed source removal. `AircraftSound.tsx` handles gesture unlock,
 visibility and lifecycle. No additional aircraft simulation clock is introduced.
 
 Eleven new profile/graph regression tests cover cold/dark, APU phases, dry crank,
@@ -55,5 +55,5 @@ sound quality, speaker output or authentic aircraft fidelity. Long aircraft wait
 still use explicit simulated time; audio settling/output measurement uses real time.
 
 The first live-audio run exposed a gesture race: automatic pointer-down unlock
-could turn the explicit Enable button into Mute before pointer-up. Auto-unlock now
-excludes the sound-controls region; its button owns the complete enable gesture.
+could turn the explicit Enable button into Mute before pointer-up. The on-screen
+controls were later removed, so any click or key press now unlocks audio.

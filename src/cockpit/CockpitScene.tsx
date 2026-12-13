@@ -5,7 +5,6 @@ import { CockpitCamera, type CrewSeat } from "@/camera/CockpitCamera";
 import { Cockpit } from "@/cockpit/Cockpit";
 import { PilotKeyboard } from "@/cockpit/PilotKeyboard";
 import { AircraftSound } from '@/cockpit/audio/AircraftSound';
-import { InstructorStation } from '@/components/game/InstructorStation';
 import { LoadingOverlay } from '@/components/game/LoadingOverlay';
 import { CockpitGraphics, type GraphicsQuality } from '@/cockpit/CockpitGraphics';
 import { SurfaceWear } from '@/cockpit/SurfaceWear';
@@ -125,7 +124,6 @@ export function CockpitScene({ seat, onSelectView }: {
       </Canvas>
       <LoadingOverlay phase={phase} seat={seat} />
       <AircraftSound />
-      <InstructorStation />
       <CockpitHelp />
       <nav aria-label="Cockpit settings" className="hud-panel absolute right-3 top-3 flex items-center gap-1 p-1 text-paper">
         <Segment label="Seat" options={SEAT_OPTIONS} value={seat} onChange={onSelectView} />

@@ -6,7 +6,8 @@ import * as THREE from 'three';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { overheadOutputs } from '@/simulation/systems/overhead';
 import { recorderStatus } from '@/simulation/systems/cabinSystems';
-import { AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z, AFT_OVERHEAD_ROTATION_X } from './referenceOverheadPlacement';
+import { leDeviceLights } from '@/simulation/systems/leDevices';
+import { AFT_OVERHEAD_LENGTH, AFT_OVERHEAD_WIDTH, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z, AFT_OVERHEAD_ROTATION_X } from './referenceOverheadPlacement';
 import { operateControl, nextControlValue } from './controlBinding';
 import { playControlSound } from './controlSound';
 import { DARK_INK, Faceplate, IvoryKnob, Lamp, PLATE_LIGHT, ToggleLever, detents, hover, line, plate,
@@ -121,7 +122,7 @@ function ModeSelector({ side }: { side: 'Left' | 'Right' }) {
 /** IRS mode select unit: GPS / ILS / GLS lights, per-IRS ALIGN, ON DC, FAULT,
  * DC FAIL, and the two OFF / ALIGN / NAV / ATT selectors on the lighter plate. */
 function ModeSelectUnit() {
-  return <Faceplate name="IRS_MODE_SELECT_UNIT" x={-72.5} y={-42} w={145} h={95} draw={drawModeSelectUnit}>
+  return <Faceplate name="IRS_MODE_SELECT_UNIT" x={-77.5} y={52} w={145} h={95} draw={drawModeSelectUnit}>
     {(['GPS', 'ILS', 'GLS'] as const).map((label, i) =>
       <Lamp key={label} at={[32.6 + i * 27.1, 9.8]} size={[21.7, 9.6]} label={label} color="amber" on={false} />)}
     <ModeSelector side="Left" /><ModeSelector side="Right" />
@@ -150,7 +151,7 @@ function drawDisplayUnit(c: Ctx, w: number, h: number) {
 /** IRS display unit (ISDU): data window, DSPL SEL, SYS DSPL L/R, brightness and
  * keypad. Present-position entry is done on the CDU here, so it is not live. */
 function DisplayUnit() {
-  return <Faceplate name="IRS_DISPLAY_UNIT" x={-72.5} y={50} w={145} h={79} draw={drawDisplayUnit}>
+  return <Faceplate name="IRS_DISPLAY_UNIT" x={-77.5} y={140.5} w={145} h={79} draw={drawDisplayUnit}>
     <group position={[24, 50, 0]} rotation={[0, 0, 0]}><IvoryKnob radius={6} /></group>
     <group position={[56, 50, 0]} rotation={[0, 0, Math.PI / 2]}><ToggleLever up={false} /></group>
     <group position={[56, 59, 0]}>
@@ -178,7 +179,7 @@ function RecorderModule() {
   const aircraft = useAircraftStore();
   const test = aircraft.overhead.controls.flightRecorderTest;
   const off = recorderStatus(aircraft).flightRecorderOff;
-  return <Faceplate name="FLIGHT_RECORDER_MODULE" x={72.5} y={55} w={145} h={69} draw={drawRecorderModule}>
+  return <Faceplate name="FLIGHT_RECORDER_MODULE" x={77.5} y={145.5} w={145} h={69} draw={drawRecorderModule}>
     <Lamp at={[34, 27]} size={[17, 8.6]} label="OFF" color="amber" on={off} />
     <group name="CTRL_flightRecorderTest" position={[34, 47, 0]}
       userData={{ controlId: 'flightRecorderTest', controlType: 'toggle' }} {...hover}
@@ -191,17 +192,73 @@ function RecorderModule() {
   </Faceplate>;
 }
 
-/** Captain-side aft overhead: IRS display unit over the mode select unit, and
- * the flight recorder / warning test module over a blank DZUS plate. */
-export function AftOverhead() {
-  return <group name="AFT_IRS_PANEL" position={[.16, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
+/** LE DEVICES annunciator: a planform with, per wing, the slats (TRANSIT /
+ * EXT / FULL EXT) outboard and the Krueger flaps (TRANSIT / FULL EXT) inboard. */
+const LE_COLUMNS = [...[1, 2, 3, 4].map(n => ({ kind: 'slat' as const, n })), { kind: 'flap' as const, n: 1 }, { kind: 'flap' as const, n: 2 },
+  { kind: 'flap' as const, n: 3 }, { kind: 'flap' as const, n: 4 }, ...[5, 6, 7, 8].map(n => ({ kind: 'slat' as const, n }))];
+const leX = (i: number) => 9 + i * 11.4 + (i >= 6 ? 4 : 0);
+const leTop = (i: number) => 36 + Math.abs(i - 5.5) * 2.2;
+const LE_LAMP: [number, number] = [10, 4.4];
+
+function drawLeDevices(c: Ctx, w: number, h: number) {
+  plate(c, w, h);
+  text(c, 'LE DEVICES', w / 2, 8, 2.8, 'center', undefined, 600);
+  // Fuselage and swept leading edges behind the lamp columns.
+  c.strokeStyle = '#eceee9'; c.lineWidth = .5; c.beginPath(); c.roundRect(w / 2 - 3.2, 13, 6.4, h - 30, 3.2); c.stroke();
+  for (const side of [-1, 1]) {
+    line(c, w / 2 + side * 3.4, 22, w / 2 + side * 70, 22 + 5.5 * 2.2, '#eceee9', .5);
+  }
+  LE_COLUMNS.forEach((col, i) => {
+    const x = leX(i), top = leTop(i);
+    text(c, String(col.n), x, top - 4.5, 2.1);
+    const rows = col.kind === 'slat' ? 3 : 2;
+    c.fillStyle = '#1c1f21'; c.fillRect(x - 6, top - 1, 12, rows * 5.6 + 1.4);
+  });
+  text(c, 'SLATS', 27, h - 10, 2.2); text(c, 'FLAPS', w / 2, h - 10, 2.2); text(c, 'SLATS', w - 27, h - 10, 2.2);
+  for (const sx of [1, -1]) line(c, sx > 0 ? 6 : w - 50, h - 15, sx > 0 ? 50 : w - 6, h - 15, '#eceee9', .4);
+  line(c, 51, h - 15, w - 51, h - 15, '#eceee9', .4);
+}
+
+function LeDevicesPanel() {
+  const lights = leDeviceLights(useAircraftStore());
+  return <Faceplate name="LE_DEVICES_PANEL" x={77.5} y={-15} w={145} h={110} draw={drawLeDevices}>
+    {LE_COLUMNS.map((col, i) => {
+      const light = col.kind === 'slat' ? lights.slats[col.n - 1] : lights.flaps[col.n - 1];
+      const x = leX(i), top = leTop(i) + LE_LAMP[1] / 2;
+      const rows: [string, 'amber' | 'green', boolean][] = col.kind === 'slat'
+        ? [['TRANSIT', 'amber', light.transit], ['EXT', 'green', light.extended], ['FULL EXT', 'green', light.fullExtended]]
+        : [['TRANSIT', 'amber', light.transit], ['FULL EXT', 'green', light.fullExtended]];
+      return rows.map(([label, color, on], r) => <Lamp key={`${i}-${r}`} name={`LE_${col.kind.toUpperCase()}_${col.n}_${label.replace(' ', '_')}`}
+        at={[x, top + r * 5.6]} size={LE_LAMP} label={label} color={color} on={on} />);
+    })}
+  </Faceplate>;
+}
+
+/** The aft overhead tray behind the modules: panel-grey DZUS rails between
+ * and around the columns, like the forward overhead's frame. */
+export function AftOverheadTray() {
+  return <group name="AFT_OVERHEAD_TRAY" position={[0, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
     rotation={[AFT_OVERHEAD_ROTATION_X, 0, Math.PI]}>
-    <mesh><boxGeometry args={[.29, .18, .008]} /><meshStandardMaterial color="#1a1d1f" roughness={.85} /></mesh>
+    <mesh><boxGeometry args={[AFT_OVERHEAD_WIDTH, AFT_OVERHEAD_LENGTH, .008]} />
+      <meshStandardMaterial color="#3b4043" roughness={.8} /></mesh>
+  </group>;
+}
+
+/** Captain-side aft overhead, aft to forward: IRS display unit over the mode
+ * select unit (outboard); flight recorder / warning test module, LE DEVICES
+ * annunciator and blank DZUS plates (inboard). */
+export function AftOverhead() {
+  return <group name="AFT_IRS_PANEL" position={[.155, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
+    rotation={[AFT_OVERHEAD_ROTATION_X, 0, Math.PI]}>
     <group position={[0, 0, .004]}>
       <DisplayUnit />
       <ModeSelectUnit />
+      <Faceplate name="AFT_BLANK_PLATE" x={-77.5} y={-41} w={145} h={89} draw={(c, w, h) => plate(c, w, h)} />
+      <Faceplate name="AFT_BLANK_PLATE" x={-77.5} y={-133} w={145} h={93} draw={(c, w, h) => plate(c, w, h)} />
       <RecorderModule />
-      <Faceplate name="AFT_BLANK_PLATE" x={72.5} y={-35} w={145} h={109} draw={(c, w, h) => plate(c, w, h)} />
+      <Faceplate name="AFT_BLANK_PLATE" x={77.5} y={75.5} w={145} h={69} draw={(c, w, h) => plate(c, w, h)} />
+      <LeDevicesPanel />
+      <Faceplate name="AFT_BLANK_PLATE" x={77.5} y={-125} w={145} h={108} draw={(c, w, h) => plate(c, w, h)} />
     </group>
   </group>;
 }

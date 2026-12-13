@@ -15,7 +15,7 @@ try {
   let tab;
   for (let attempt = 0; attempt < 100; attempt++) {
     try {
-      tab = await (await fetch('http://127.0.0.1:9233/json/new?http://localhost:3000/play', { method: 'PUT' })).json();
+      tab = await (await fetch(`http://127.0.0.1:9233/json/new?${process.env.AUDIT_BASE_URL ?? 'http://localhost:3000'}/play`, { method: 'PUT' })).json();
       break;
     } catch { await wait(100); }
   }
@@ -49,8 +49,8 @@ try {
     await call('Page.reload');
   }
   await wait(2500);
-  const seat = process.env.SMOKE_SEAT === 'FO' ? 'FIRST OFFICER'
-    : process.env.SMOKE_SEAT === 'CENTRE' ? 'CENTRE (DEV)' : 'CAPTAIN';
+  const seat = process.env.SMOKE_SEAT === 'FO' ? 'First officer'
+    : process.env.SMOKE_SEAT === 'CENTRE' ? 'Centre' : 'Captain';
   const selected = await call('Runtime.evaluate', { expression: `(() => {
     const button = [...document.querySelectorAll('button')].find(b => b.textContent.includes(${JSON.stringify(seat)}));
     button?.click(); return !!button;
@@ -80,7 +80,7 @@ try {
   if (process.env.SMOKE_VIEW_SWITCH === '1') {
     const switchView = async (label) => {
       const response = await call('Runtime.evaluate', { expression: `(() => {
-        const button = [...document.querySelectorAll('nav[aria-label="Cockpit view"] button')]
+        const button = [...document.querySelectorAll('nav[aria-label="Cockpit settings"] button')]
           .find(b => b.textContent.includes(${JSON.stringify(label)}));
         button?.click();
         return !!button && button.getAttribute('aria-pressed') !== null;
@@ -105,8 +105,8 @@ try {
       })()`, returnByValue: true });
       return current.result?.result?.value;
     };
-    const fo = await switchView('FIRST OFFICER');
-    const centre = await switchView('CENTRE (DEV)');
+    const fo = await switchView('F/O');
+    const centre = await switchView('CTR');
     const atPosition = (actual, expected) => actual?.length === 3 && actual.every((n,i) => Math.abs(n-expected[i]) < .001);
     if (!atPosition(fo, COCKPIT_VIEW_POSITIONS.fo) || !atPosition(centre, COCKPIT_VIEW_POSITIONS.centre)) {
       throw new Error(`Camera did not switch positions: ${JSON.stringify({ fo, centre })}`);

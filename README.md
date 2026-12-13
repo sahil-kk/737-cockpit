@@ -32,7 +32,6 @@ and every switch you click drives a simulated system.
 | 🧭 **Navigation** | Latitude-dependent IRS alignment with CDU position entry, MCP, EFIS, radios, transponder |
 | 🛫 **Flight controls** | Yokes, rudder pedals, split stab-trim switches, autopilot trim and disconnect |
 | 🚪 **Cabin** | Door sensors, flight-deck door lock with emergency access, cabin/ground calls, oxygen, recorders |
-| 🎓 **Instructor station** | Inject fires, faults, open doors and incoming calls, or set the aircraft's position |
 
 <p align="center">
   <img src="assets/blender/inspection/front-captain-powered.png" alt="Captain's view of the powered main panel" width="49%">

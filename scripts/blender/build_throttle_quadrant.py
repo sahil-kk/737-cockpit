@@ -103,7 +103,8 @@ for id,x,grip in [('speedBrake',-.112,WHITE),('throttle1',-.04,WHITE),('throttle
         # A/T disengage switch on the outboard end of the knob.
         box('TOGA_'+id,(.011,.004,.007),(0,-.0115,height-.020),BLACK,.0012,p)
         outboard=-1 if id=='throttle1' else 1
-        at=root('CTRL_atDisengage'+id[-1],(outboard*.0262,0,height)); at.parent=p
+        # Proud of the flared end cap (grip ends at 34mm), not buried in it.
+        at=root('CTRL_atDisengage'+id[-1],(outboard*.0355,0,height)); at.parent=p
         at['controlId']='atDisengage'; at['controlType']='push'
         cylinder('AT_DISENGAGE_'+id,.0062,.004,(0,0,0),BLACK,at,(0,math.pi/2,0))
         label('Thrust number '+id,id[-1],(0,-.008,height+.0157),.014,p,INK)

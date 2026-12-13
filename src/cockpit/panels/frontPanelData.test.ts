@@ -117,11 +117,13 @@ describe('front-panel / overhead integration', () => {
     s.setOverhead('start1', 1); s.tickSystems(20); s.setOverhead('fuel1', 1); s.tickSystems(35);
     expect(snapshot().n2[0]).toBeGreaterThanOrEqual(55);
     expect(snapshot().n1[0]).toBe(22); expect(snapshot().n1[1]).toBe(0);
-    s.setThrottle(0, 50); expect(snapshot().n1[0]).toBe(61);
+    // N1 follows the spooling N2, so a thrust change takes a few seconds.
+    s.setThrottle(0, 50); expect(snapshot().n1[0]).toBe(22);
+    s.tickSystems(10); expect(snapshot().n1[0]).toBeCloseTo(61, 5);
     s.setOverhead('fuel1', 0); expect(snapshot().fuelFlow[0]).toBe(0);
-    s.setOverhead('fire1', 1); expect(snapshot().egt[0]).toBe(0);
+    s.setOverhead('fire1', 1); expect(snapshot().egt[0]).toBeGreaterThan(20); // still hot: cools over a minute
     expect(snapshot().totalFuel).toBeLessThan(5000);
-    // Engine start plus 61 s of APU burn.
+    // Engine start, thrust change and 71 s of APU burn.
     expect(snapshot().totalFuel).toBeGreaterThan(4990);
     expect(snapshot().totalFuel).toBe(Object.values(useAircraftStore.getState().fuel.tankKg).reduce((sum,kg)=>sum+kg,0));
   });

@@ -2,7 +2,12 @@
 
 import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
+import type { ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
+import { useAircraftStore } from "@/store/aircraftStore";
+import { operateControl } from "@/cockpit/panels/controlBinding";
+import { playControlSound } from "@/cockpit/panels/controlSound";
+import { DOME_LABELS, useDomeLevel } from "@/cockpit/deckLighting";
 
 const PATH = "/models/cockpit-shell.glb";
 
@@ -104,11 +109,32 @@ function EyeballVent() {
   </group>;
 }
 
+/** Click either fixture to cycle DOME WHITE: OFF → DIM → BRIGHT (needs DC power).
+ * Shift-click steps back. */
+function cycleDome(e: ThreeEvent<MouseEvent>) {
+  e.stopPropagation();
+  const s = useAircraftStore.getState();
+  const next = (s.overhead.controls.domeWhite + (e.shiftKey ? 2 : 1)) % 3;
+  operateControl(s, 'domeWhite', next);
+  void playControlSound('toggle');
+}
+const domeHover = {
+  onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; },
+  onPointerOut: () => { document.body.style.cursor = 'default'; },
+};
+
 function DomeLight() {
+  const level = useDomeLevel();
   return <group>
     <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, .005]}><cylinderGeometry args={[.07, .075, .01, 32]} /><meshStandardMaterial color="#d6d0bf" roughness={.6} /></mesh>
-    <mesh position={[0, 0, .0105]}><circleGeometry args={[.058, 32]} />
-      <meshStandardMaterial color="#f2efe4" emissive="#fff7e0" emissiveIntensity={.15} roughness={.3} /></mesh>
+    <mesh position={[0, 0, .0105]} name="CTRL_domeWhite" userData={{ controlId: 'domeWhite', controlType: 'toggle',
+      title: `DOME ${DOME_LABELS[Math.round(level * 2)]}` }} onClick={cycleDome} {...domeHover}>
+      <circleGeometry args={[.058, 32]} />
+      <meshStandardMaterial color="#f2efe4" emissive="#fff7e0" emissiveIntensity={.15 + level * .85} roughness={.3} />
+    </mesh>
+    {/* Warm white into the deck. The source sits 0.3 m below the lens: right
+        at the lens the inverse-square falloff burnt out the surrounding liner. */}
+    {level > 0 && <pointLight position={[0, 0, .3]} intensity={level * 1.1} distance={2.6} decay={2} color="#fff2dc" />}
   </group>;
 }
 

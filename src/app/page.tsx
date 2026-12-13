@@ -126,7 +126,8 @@ export default function HomePage() {
           </dl>
           <p className="mt-4 text-xs text-slate-400">
             Top-right buttons switch seat, time of day (day, dusk, night) and graphics quality.
-            Use LOW graphics on slower machines.
+            Use LOW graphics on slower machines. At night, click a ceiling dome light (OFF, DIM, BRIGHT)
+            and use the pedestal FLOOD and PANEL knobs; they need battery power.
           </p>
         </div>
       </section>

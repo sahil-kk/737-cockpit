@@ -10,6 +10,7 @@ import { CockpitGraphics, type GraphicsQuality } from '@/cockpit/CockpitGraphics
 import { SurfaceWear } from '@/cockpit/SurfaceWear';
 import { TIMES_OF_DAY, TimeContext, type TimeOfDay } from '@/cockpit/timeOfDay';
 import { ISSUES_URL } from '@/components/site/Disclaimer';
+import { applyNightLightingDefaults } from '@/cockpit/deckLighting';
 
 export type LoadPhase = 'download' | 'compile' | 'warm' | 'ready';
 
@@ -53,7 +54,10 @@ export function CockpitScene({ seat, onSelectView }: {
     const next = TIMES_OF_DAY[(TIMES_OF_DAY.indexOf(time) + 1) % TIMES_OF_DAY.length];
     setTimeState(next);
     window.localStorage.setItem('timeOfDay', next);
+    applyNightLightingDefaults(next);
   };
+  // A session that opens at night (saved TIME) gets the same starting lights.
+  useEffect(() => { applyNightLightingDefaults(time); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const setQuality = (next: GraphicsQuality) => {
     setQualityState(next);
     window.localStorage.setItem('graphicsQuality', next);

@@ -51,8 +51,9 @@ export const TIME_LIGHTING: Record<TimeOfDay, TimeLighting> = {
     sunColor: '#8ea4d4', sunIntensity: { high: .22, low: .18 },
     sky: null, background: '#060a11',
     fog: { color: '#0a0f17', near: 150, far: 1400 },
-    ambient: .045, hemisphere: { sky: '#33425e', ground: '#1c160e', intensity: .16 },
-    interiorFill: .12, darkness: 1,
+    // A little above true darkness so shapes stay readable with every light off.
+    ambient: .075, hemisphere: { sky: '#33425e', ground: '#1c160e', intensity: .24 },
+    interiorFill: .18, darkness: 1,
   },
 };
 

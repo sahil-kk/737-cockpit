@@ -12,6 +12,7 @@ import { CockpitEnvironment } from "@/cockpit/CockpitEnvironment";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { useTimeLighting } from '@/cockpit/timeOfDay';
+import { usePedestalFlood } from '@/cockpit/deckLighting';
 import { FRONT_POSITION, FRONT_SCALE, FLIGHT_CONTROL_POSITION, FLIGHT_CONTROL_SCALE } from './homebuilderPlacement';
 
 /** Panel flood lights under the glareshield lip: narrow warm cones aimed down
@@ -25,6 +26,19 @@ function GlareshieldFloods({ intensity }: { intensity: number }) {
     <spotLight position={[target.position.x, 1.16, -.16]} target={target} angle={.75} penumbra={.8}
       distance={1.2} decay={2} intensity={intensity} color="#ffd9a6" />
   </group>)}</>;
+}
+
+/** Pedestal flood (PEDESTAL FLOOD knob): a wide warm spot from the overhead's
+ * aft edge down onto the pedestal. Position and spread by eye. */
+function PedestalFlood() {
+  const level = usePedestalFlood();
+  const target = useMemo(() => { const t = new THREE.Object3D(); t.position.set(0, .72, -.75); return t; }, []);
+  if (level <= 0) return null;
+  return <group>
+    <primitive object={target} />
+    <spotLight position={[0, 1.42, -.62]} target={target} angle={.62} penumbra={.7}
+      distance={1.6} decay={2} intensity={level * 1.6} color="#ffe2b6" />
+  </group>;
 }
 
 export function Cockpit() {
@@ -51,6 +65,7 @@ export function Cockpit() {
       <pointLight position={[0.3, 1.25, 0.30]} intensity={0.05 * fill} decay={2} color="#fff8ee" />
       <pointLight position={[-0.3, 1.25, 0.30]} intensity={0.05 * fill} decay={2} color="#fff8ee" />
       {darkness > 0 && <GlareshieldFloods intensity={flood} />}
+      <PedestalFlood />
 
       {/* No Suspense here: the models suspend the scene-level boundary, so the
           loading screen stays up until every panel is in place. */}

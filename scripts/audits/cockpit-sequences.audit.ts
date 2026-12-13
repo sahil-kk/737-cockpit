@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { initialAircraftState, FLAP_DETENTS } from '@/simulation/AircraftState';
 import { useAircraftStore } from '@/store/aircraftStore';
 import { controlValue, nextControlValue, operateControl } from '@/cockpit/panels/controlBinding';
-import { overheadOutputs } from '@/simulation/systems/overhead';
+import { ENGINE_AMBIENT_EGT, overheadOutputs } from '@/simulation/systems/overhead';
 import { standbyBusPowered } from '@/simulation/systems/electrical';
 import { FUEL_PUMPS, pumpHasPressure } from '@/simulation/systems/fuel';
 import { engineIndications } from '@/simulation/systems/instruments';
@@ -94,7 +94,9 @@ describe('implemented ground-operation sequence acceptance',()=>{
     expect(state().overhead.n2[0]).toBe(0);
     select('fuel1',0); apuPower(); select('apuBleed',1); advance(25);
     expect(state().overhead.n2[0]).toBeCloseTo(25);
-    expect(engineIndications(state())[0]).toMatchObject({n1:0,egt:0,ff:0});
+    // The starter turns the fan (about 5% N1), but nothing burns: EGT stays ambient, no fuel flow.
+    expect(engineIndications(state())[0]).toMatchObject({egt:ENGINE_AMBIENT_EGT,ff:0});
+    expect(engineIndications(state())[0].n1).toBeCloseTo(5,0);
   });
   it('sequential engine 1/2 starts → engine bleed → APU bleed OFF → fuel-cutoff shutdown',()=>{
     apuPower(); startEngine(1); startEngine(2);

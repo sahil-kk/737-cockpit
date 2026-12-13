@@ -11,6 +11,8 @@ import dimensions from '@/cockpit/homebuilder-dimensions.json';
 import { Legend, useFlash } from './AftOverhead';
 import { nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
+import { usePedestalPanel } from '@/cockpit/deckLighting';
+import { useTimeLighting } from '@/cockpit/timeOfDay';
 import { RADIOS, RADIO_COARSE_CLICKS, formatAdf, formatComm, formatNav, stepStandby, type RadioUnit } from '@/simulation/systems/radios';
 import { CARGO_DET_DETENTS, WXR_MODES, pedestalOutputs } from '@/simulation/systems/pedestal';
 
@@ -109,11 +111,15 @@ function Module({ name, x, z, w = COLUMN * 1000, d, draw, signature, children }:
     // eslint-disable-next-line react-hooks/immutability
     face.texture.needsUpdate = true;
   }, [face, signature, w, d]);
+  // Lightplate backlighting (PEDESTAL PANEL knob): the face texture doubles as
+  // the emissive map, so white lettering glows and the grey plate barely does.
+  const backlight = usePedestalPanel() * useTimeLighting().darkness * .55;
   return <group name={name} position={[x, deckY(z) + .003, z]} rotation={FLAT}>
     <mesh><boxGeometry args={[w / 1000 - .0015, d / 1000 - .0015, .004]} /><meshStandardMaterial color="#4c5154" roughness={.8} /></mesh>
     <mesh position={[0, 0, .00205]}>
       <planeGeometry args={[w / 1000 - .0015, d / 1000 - .0015]} />
-      <meshStandardMaterial map={face.texture} roughness={.72} metalness={.05} />
+      <meshStandardMaterial map={face.texture} roughness={.72} metalness={.05}
+        emissive="#ffe4b8" emissiveMap={face.texture} emissiveIntensity={backlight} />
     </mesh>
     <group position={[-w / 2000, d / 2000, .002]} scale={[.001, -.001, .001]}>{children}</group>
   </group>;
@@ -442,7 +448,8 @@ function TrimPanel({ x, z }: { x: number; z: number }) {
 }
 
 const PEDESTAL_LIGHTS = [['FLOOD', 'pedFlood'], ['PANEL', 'pedPanel'], ['AFT ELEC', 'aftElecLight']] as const;
-/** Pedestal flood / panel / aft electronic panel dimmers (selection only). */
+/** Pedestal FLOOD (light over the pedestal) and PANEL (lettering backlight)
+ * dimmers; AFT ELEC is stored only. */
 function LightingPanel({ x, z }: { x: number; z: number }) {
   const c = useAircraftStore(s => s.overhead.controls);
   return <Module name="PEDESTAL_LIGHTING" x={x} z={z} d={64} signature="static" draw={(ctx, w, h) => {

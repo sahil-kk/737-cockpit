@@ -1,5 +1,5 @@
 import type { AircraftState } from "../AircraftState";
-import { overheadOutputs } from './overhead';
+import { engineN1, overheadOutputs } from './overhead';
 import { engineFeedTank, engineFuelFlowPph } from './fuel';
 
 /** Shared simplified ground-running indications, independently for each engine.
@@ -11,8 +11,10 @@ export function engineIndications(aircraft: AircraftState) {
     const running = (i === 0 ? outputs.engine1 && c.fuel1 : outputs.engine2 && c.fuel2)
       && engineFeedTank(aircraft, i) !== null;
     const throttle = aircraft.engines.throttle[i];
-    return { n1: running ? 22 + throttle * .78 : 0, n2: aircraft.overhead.n2[i],
-      egt: running ? 300 + throttle * 4.5 : 0, ff: running ? engineFuelFlowPph(throttle) : 0,
+    // N1 and EGT come from the spooling N2 and the EGT state, so they rise and
+    // fall gradually through start, thrust changes and shutdown.
+    return { n1: engineN1(aircraft.overhead.n2[i]), n2: aircraft.overhead.n2[i],
+      egt: aircraft.overhead.egt[i], ff: running ? engineFuelFlowPph(throttle) : 0,
       thrust: running ? throttle : 0 };
   });
 }

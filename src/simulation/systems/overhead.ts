@@ -99,16 +99,20 @@ export const MCP_MODE_GROUPS: readonly (readonly OverheadControl[])[] = [
   ['hdgSel','lnav','vorLoc','app'], ['levelChange','vnav','altHld','vs'], ['n1','speed'],
   ['autopilot','cmdB','cwsA','cwsB'],
 ];
+/** Cold-engine EGT, °C: ambient (no outside-air model). */
+export const ENGINE_AMBIENT_EGT = 20;
 export interface OverheadState {
   controls: typeof OVERHEAD_DEFAULTS;
   n2: [number, number];
+  /** Exhaust gas temperature, °C (see stepEgt). */
+  egt: [number, number];
   irsElapsed: [number, number];
   reverserPosition: [number, number];
   cabinAltitudeFt: number;
   cabinTemperatureC: number;
 }
 export const initialOverheadState: OverheadState = {
-  controls: { ...OVERHEAD_DEFAULTS }, n2: [0, 0], irsElapsed: [0, 0], reverserPosition: [0, 0],
+  controls: { ...OVERHEAD_DEFAULTS }, n2: [0, 0], egt: [ENGINE_AMBIENT_EGT, ENGINE_AMBIENT_EGT], irsElapsed: [0, 0], reverserPosition: [0, 0],
   cabinAltitudeFt: 0, cabinTemperatureC: 20,
 };
 
@@ -127,6 +131,32 @@ export function yokeTrimCommand(controls: AircraftState['flightControls']): numb
 export const ENGINE_STARTER_ACCEL = 1.25;
 export const ENGINE_LIGHTOFF_ACCEL = 1.4;
 export const ENGINE_COASTDOWN_RATE = 1.5;
+
+/** Representative CFM56-7 ground EGT, °C (by eye, not engine data): ambient when
+ * cold, a light-off peak near 650 that falls back to about 400 at idle, and up
+ * to 850 at full thrust. A burning engine follows in seconds; after fuel cut-off it cools over about a minute. */
+export const ENGINE_IDLE_EGT = 400;
+const EGT_START_PEAK = 650;
+const EGT_HEAT_SECONDS = 2.5; // time constant while burning fuel
+const EGT_COOL_SECONDS = 25; // time constant after fuel cut-off
+
+/** N1 %, following N2 along a simple spool curve: about 5% while the starter
+ * motors the engine to 25% N2, 22% at 60% N2 idle, 100% at full thrust. */
+export function engineN1(n2: number): number {
+  if (n2 <= 0) return 0;
+  if (n2 <= 25) return n2 * .2;
+  if (n2 <= 60) return 5 + (n2 - 25) * 17 / 35;
+  return 22 + (n2 - 60) * 1.95;
+}
+
+function stepEgt(egt: number, n2: number, firing: boolean, throttle: number, delta: number): number {
+  const target = !firing ? ENGINE_AMBIENT_EGT
+    : n2 < 55 ? EGT_START_PEAK - (EGT_START_PEAK - ENGINE_IDLE_EGT) * Math.max(0, n2 - 20) / 35
+    : ENGINE_IDLE_EGT + throttle * 4.5;
+  const next = egt + (target - egt) * (1 - Math.exp(-delta / (firing ? EGT_HEAT_SECONDS : EGT_COOL_SECONDS)));
+  // Settle exactly, so a steady engine leaves the store unchanged.
+  return Math.abs(target - next) < .05 ? target : next;
+}
 export function setOverheadControl(state: OverheadState, id: OverheadControl, value: number): OverheadState {
   if (!Number.isFinite(value)) return state;
   const ranges: Partial<Record<OverheadControl, [number, number]>> = {
@@ -143,7 +173,7 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
     rangeLeft: [5, 640], rangeRight: [5, 640],
     ...radioRanges(),
     wxrMode: [0, 3], wxrTilt: [-15, 15], wxrGain: [0, 10], cargoDetFwd: [0, 2], cargoDetAft: [0, 2],
-    pedFlood: [0, 10], pedPanel: [0, 10], aftElecLight: [0, 10],
+    pedFlood: [0, 10], pedPanel: [0, 10], aftElecLight: [0, 10], domeWhite: [0, 2],
     xpdr1: [0, 7], xpdr2: [0, 7], xpdr3: [0, 7], xpdr4: [0, 7], xpdrMode: [0, 5],
     rudderTrim: [-10, 10], aileronTrim: [-10, 10], stabilizerTrim: [0, 15],
     electricTrim: [-1, 1],
@@ -157,7 +187,7 @@ export function setOverheadControl(state: OverheadState, id: OverheadControl, va
     'xpdr1', 'xpdr2', 'xpdr3', 'xpdr4', 'xpdrMode', 'irsLeft', 'irsRight', 'electricTrim',
     'dcMeter', 'acMeter', 'ovhtDet1', 'ovhtDet2', 'fireTest', 'extTest', 'flightDeckLock', 'wiperLeft', 'wiperRight',
     'displaysSource', 'airTempSource', 'altFlapsPosition', 'controlPanelSource',
-    'wxrMode', 'wxrTilt', 'wxrGain', 'cargoDetFwd', 'cargoDetAft', 'pedFlood', 'pedPanel', 'aftElecLight'].includes(id);
+    'wxrMode', 'wxrTilt', 'wxrGain', 'cargoDetFwd', 'cargoDetAft', 'pedFlood', 'pedPanel', 'aftElecLight', 'domeWhite'].includes(id);
   if (discrete && !Number.isInteger(value)) return state;
   const [min, max] = ranges[id] ?? [0, 1];
   const controls = { ...state.controls, [id]: Math.max(min, Math.min(max, value)) };
@@ -287,12 +317,14 @@ function stepOverhead(aircraft: AircraftState, delta: number): OverheadState {
   const state = aircraft.overhead;
   const c = state.controls;
   const out = overheadOutputs(aircraft);
+  const firingNow: boolean[] = [];
   const n2 = state.n2.map((rpm, i) => {
     const fuel = i === 0 ? c.fuel1 : c.fuel2;
     const start = i === 0 ? c.start1 : c.start2;
     const fire = i === 0 ? c.fire1 : c.fire2;
     const air = i === 0 ? out.air1 : out.air2;
-    const firing = fuel && rpm >= 20 && !fire && engineFeedTank(aircraft, i as 0 | 1) !== null;
+    const firing = !!fuel && rpm >= 20 && !fire && engineFeedTank(aircraft, i as 0 | 1) !== null;
+    firingNow[i] = firing;
     const target = firing ? 60 + aircraft.engines.throttle[i] * 0.4 : start === 1 && air && out.dc && !fire ? 25 : 0;
     // Typical CFM56-7 ground start: starter to ~20% N2 in ~16 s, light-off to
     // 60% idle in ~30 s (about 45 s total). Above idle, spool rates are faster.
@@ -301,6 +333,8 @@ function stepOverhead(aircraft: AircraftState, delta: number): OverheadState {
     const step = delta * rate;
     return rpm + Math.sign(target - rpm) * Math.min(Math.abs(target - rpm), step);
   }) as [number, number];
+  const egt = state.egt.map((temp, i) =>
+    stepEgt(temp, n2[i], firingNow[i], aircraft.engines.throttle[i], delta)) as [number, number];
   const alignTime = irsAlignmentSeconds(aircraft);
   const irsElapsed = state.irsElapsed.map((time, i) => {
     const selected = i === 0 ? c.irsLeft : c.irsRight;
@@ -349,11 +383,11 @@ function stepOverhead(aircraft: AircraftState, delta: number): OverheadState {
   const n1 = out.autothrottle ? c.n1 : 0, speed = out.autothrottle ? c.speed : 0;
   const start1 = c.start1 === 1 && n2[0] >= ENGINE_STARTER_CUTOUT_N2 ? 0 : c.start1;
   const start2 = c.start2 === 1 && n2[1] >= ENGINE_STARTER_CUTOUT_N2 ? 0 : c.start2;
-  if (n2.every((value, i) => value === state.n2[i]) && irsElapsed.every((value, i) => value === state.irsElapsed[i])
+  if (n2.every((value, i) => value === state.n2[i]) && egt.every((value, i) => value === state.egt[i]) && irsElapsed.every((value, i) => value === state.irsElapsed[i])
     && cabinAltitudeFt === state.cabinAltitudeFt && cabinTemperatureC === state.cabinTemperatureC
     && autopilot === c.autopilot && autothrottle === c.autothrottle
     && cmdB === c.cmdB && cwsA === c.cwsA && cwsB === c.cwsB && n1 === c.n1 && speed === c.speed
     && start1 === c.start1 && start2 === c.start2 && stabilizerTrim === c.stabilizerTrim
     && reverserPosition.every((value, i) => value === state.reverserPosition[i])) return state;
-  return { ...state, controls: { ...c, autopilot, autothrottle, cmdB, cwsA, cwsB, n1, speed, start1, start2, stabilizerTrim }, n2, irsElapsed, reverserPosition, cabinAltitudeFt, cabinTemperatureC };
+  return { ...state, controls: { ...c, autopilot, autothrottle, cmdB, cwsA, cwsB, n1, speed, start1, start2, stabilizerTrim }, n2, egt, irsElapsed, reverserPosition, cabinAltitudeFt, cabinTemperatureC };
 }

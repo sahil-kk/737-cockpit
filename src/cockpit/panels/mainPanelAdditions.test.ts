@@ -36,9 +36,11 @@ describe('main panel additions', () => {
     }
   });
 
-  it('models the MA lights, selector legends, centre MFD strip and the green trim band', () => {
+  it('models the MA lights, selector legends, NG centre panel items and the green trim band', () => {
     const front = glbNames('public/models/front-panel.glb');
-    for (const name of ['FD captain MA lens', 'FD FO MA lens', 'MFD strip', 'Fuel flow lever',
+    for (const name of ['FD captain MA lens', 'FD FO MA lens', 'Fuel flow lever', 'MFD ENG button',
+      'Anti skid inop lens', 'LE flaps ext lens', 'Captain takeoff config lens', 'FO stab out of trim lens',
+      'Ground proximity panel',
       'N1 set AUTO', 'Speed reference VREF']) expect(front).toContain(name);
     expect(front.some(n => n.startsWith('Lower FUEL FLOW'))).toBe(false);
     const quadrant = glbNames('public/models/throttle-quadrant.glb');

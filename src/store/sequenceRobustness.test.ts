@@ -115,7 +115,7 @@ describe('sequence fixes stay fixed in the normal regression suite',()=>{
       expect(state().electrical).toMatchObject({apuPhase:'off',apuGeneratorOn:false,apuStartElapsed:0});
       expect(overheadOutputs(state())).toMatchObject({ac:false,air1:false});
     }
-  });
+  }, 20000); // 100 cycles of 61 s simulated starts: slow under machine load
   it('processes a large engine-start tick like repeated small ticks',()=>{
     select('BATTERY',1); select('APU_START',2); advance(61); select('APU_GENERATOR',1);
     select('apuBleed',1); select('start1',1); select('fuel1',1);

@@ -13,6 +13,7 @@ import { nextControlValue, operateControl } from './controlBinding';
 import { playControlSound } from './controlSound';
 import { usePedestalPanel } from '@/cockpit/deckLighting';
 import { FONT } from './aftPanelKit';
+import { QUADRANT_LIFT } from './ThrottleQuadrant';
 import { useTimeLighting } from '@/cockpit/timeOfDay';
 import { RADIOS, RADIO_COARSE_CLICKS, formatAdf, formatComm, formatNav, stepStandby, type RadioUnit } from '@/simulation/systems/radios';
 import { CARGO_DET_DETENTS, WXR_MODES, pedestalOutputs } from '@/simulation/systems/pedestal';
@@ -548,7 +549,8 @@ function ParkingBrake() {
   useFrame((_, delta) => {
     if (lever.current) lever.current.rotation.x = THREE.MathUtils.damp(lever.current.rotation.x, set ? -.55 : 0, 14, delta);
   });
-  return <group name="PARKING_BRAKE" position={[.118, .48, -.492]}>
+  // Sits on the quadrant deck, so it rises with the quadrant (QUADRANT_LIFT).
+  return <group name="PARKING_BRAKE" position={[.118, .48 + QUADRANT_LIFT, -.492]}>
     <mesh><boxGeometry args={[.03, .012, .04]} /><meshStandardMaterial color="#3a3f43" roughness={.7} /></mesh>
     <group ref={lever} position={[0, .006, .01]} name="CTRL_parkingBrake" userData={{ controlId: 'parkingBrake', controlType: 'lever' }} {...pointer}
       onClick={e => { e.stopPropagation(); const st = useAircraftStore.getState(); operateControl(st, 'parkingBrake', st.overhead.controls.parkingBrake ? 0 : 1); void playControlSound('toggle'); }}>

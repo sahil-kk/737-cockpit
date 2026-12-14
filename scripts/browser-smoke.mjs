@@ -684,7 +684,7 @@ try {
   if (process.env.SMOKE_COMPONENT_VIEW) {
     const view = process.env.SMOKE_COMPONENT_VIEW;
     const position = view === 'seat' ? [0,1.08,-.10] : [.45,1.05,-.95];
-    const target = view === 'seat' ? [.51,.68,-.70] : [0,.55,-.3575];
+    const target = view === 'seat' ? [.51,.68,-.70] : [0,.61,-.3575];
     await call('Runtime.evaluate', { expression: `(() => {
       const seen = new Set();
       function walk(node) {

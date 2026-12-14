@@ -11,6 +11,8 @@ import { frontPanelData } from './frontPanelData';
 import { canvasSignature } from './displaySignature';
 import { drawFrontDisplay } from './drawFrontDisplay';
 
+import { leDeviceLights } from '@/simulation/systems/leDevices';
+
 const PATH = '/models/front-panel.glb';
 
 function control(object: THREE.Object3D): THREE.Object3D | null {
@@ -80,13 +82,14 @@ export function FrontPanel() {
       }
       if (!(object instanceof THREE.Mesh)) return;
       object.material = Array.isArray(object.material) ? object.material.map(m => m.clone()) : object.material.clone();
-      // Measured against the ATA 737-800 photo (assets/references): the lit MIP
-      // reads about RGB 105,109,110 there, a cool neutral grey; the authored
-      // paint rendered at about 70,73,67 under the cockpit lights.
+      // Measured against the ATA 737-800 photo and the user's reference render:
+      // the lit MIP reads about RGB 100-110 in a neutral grey; the authored paint
+      // rendered at about 70,73,67 under the cockpit lights. (Neutral: a cooler
+      // tint read blue-silver against the reference.)
       const paint = object.material as THREE.MeshStandardMaterial;
       // The MIP sits in the glareshield's shade with little direct light, so it
       // takes more of the bounced (environment) light as well as lighter paint.
-      if (paint.name === 'MIP Boeing neutral grey paint') { paint.color.setRGB(1.85, 1.93, 2.05); paint.envMapIntensity = 2; }
+      if (paint.name === 'MIP Boeing neutral grey paint') { paint.color.setRGB(1.45, 1.45, 1.4); paint.envMapIntensity = 1.6; }
       if (object.userData.status) lamps.push(object);
       if (!object.userData.display) return;
       const canvas = document.createElement('canvas');
@@ -107,11 +110,14 @@ export function FrontPanel() {
   }, [model]);
   useEffect(() => {
     const data = frontPanelData(aircraft);
+    // LE FLAPS EXT: every leading-edge device extended (any flap selection).
+    const leExtended = leDeviceLights(aircraft).slats.every(slat => slat.extended || slat.fullExtended);
     for (const display of model.displays) redrawDisplay(display, data);
     for (const lamp of model.lamps) {
       const id = lamp.userData.status;
       // The red glareshield lamp is FIRE WARN: lit by a detected fire (or OVHT/FIRE test) until BELL CUTOUT.
       const on = id === 'masterCaution' ? data.masterCaution : id === 'fireTest' ? data.fireWarn
+        : id === 'leFlapsExt' ? leExtended
         : Boolean(data.outputs[id as keyof typeof data.outputs]);
       const mat = lamp.material as THREE.MeshStandardMaterial;
       const color = id === 'fireTest' ? '#f32716' : id === 'masterCaution' ? '#ffb329' : '#54ec81';

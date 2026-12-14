@@ -67,6 +67,10 @@ export function Cockpit() {
       {/* Daylight reaching the aft overhead from the side windows: without it the
           IRS/oxygen modules sat in near-black shade compared with the forward panel. */}
       <pointLight position={[0, 1.26, -0.98]} intensity={0.3 * fill} decay={2} color="#fff8ee" />
+      {/* Bounced cabin daylight onto the glareshield panels (MCP, EFIS): the
+          glareshield crown shades them from the sun, and without this fill they
+          rendered at about a third of the reference render's brightness. */}
+      <pointLight position={[0, 1.2, -0.42]} intensity={0.42 * fill} decay={2} color="#fff6ea" />
       {darkness > 0 && <GlareshieldFloods intensity={flood} />}
       <PedestalFlood />
 

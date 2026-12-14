@@ -35,7 +35,11 @@ WHITE = mat('Engraved ivory legends', (.77, .80, .76))
 IVORY = mat('Selector ivory', (.68, .67, .59), 0, .70)
 METAL = mat('Fastener steel', (.20, .21, .20), .45, .65)
 AMBER = mat('Unlit amber lens', (.045, .023, .003))
-RED = mat('Unlit red lens', (.19, .006, .004))
+RED = mat('Unlit red lens', (.035, .004, .003))
+# Glareshield panels (MCP, EFIS, caution clusters) are a darker grey than the
+# MIP in the reference, and stay out of the runtime MIP brightening.
+GLARE_GREY = (.150, .150, .142)
+GLARE = mat('Glareshield panel paint', GLARE_GREY, 0, .8)
 weathered_paint(PANEL, PANEL_GREY, 7378, ROOT)
 
 def pos(u, v, y=FACE):
@@ -78,8 +82,8 @@ def screw(u,v):
     disc('Captive fastener',u,v,4)
     box('Fastener slot',u,v,5,1,DARK,y=FACE+.0052,depth=.0003,bevel=0)
 
-def plate(name,u,v,w,h):
-    box(name,u,v,w,h)
+def plate(name,u,v,w,h,material=PANEL):
+    box(name,u,v,w,h,material)
     for x in (u-w/2+7,u+w/2-7):
         for z in (v-h/2+7,v+h/2-7): screw(x,z)
 
@@ -134,11 +138,11 @@ def button(name,u,v,label,control=None,w=27,h=25,latching=True):
         strip['status']=control
         for o in (rim,btn,lbl,strip): parent_keep(o,root)
 
-def lamp(name,u,v,label,w=29,h=17,material=AMBER,status=None):
+def lamp(name,u,v,label,w=29,h=17,material=AMBER,status=None,size=5):
     box(name+' socket',u,v,w+4,h+4,DARK)
     o=box(name+' lens',u,v,w,h,material,FACE+.003,.002)
     if status: o['status']=status
-    text(name+' legend',label,u,v,5,y=FACE+.0042)
+    text(name+' legend',label,u,v,size,y=FACE+.0042)
 
 def toggle(name,u,v,control=None,up='',down='',middle=''):
     """Bat-handle toggle switch: boss on the face, lever toward the crew. The
@@ -182,7 +186,7 @@ def centre_button(name,u,v,label):
 def screen(name,u,v,w,h,framed=True):
     if framed:
         plate('DISPLAY_'+name,u,v,w+26,h+25)
-        box(name+' rubber surround',u,v,w+11,h+11,BLACK,FACE+.004,.006,.003)
+        box(name+' rubber surround',u,v,w+5,h+5,EDGE,FACE+.004,.006,.002)
     mesh=bpy.data.meshes.new(name+' pixels')
     mesh.from_pydata([pos(u+w/2,v+h/2,FACE+.008),pos(u-w/2,v+h/2,FACE+.008),
                      pos(u-w/2,v-h/2,FACE+.008),pos(u+w/2,v-h/2,FACE+.008)],[],[(3,2,1,0)])
@@ -228,12 +232,12 @@ for side in (0,1):
 box('MIP bottom rounded rail',1000,615,1970,19,EDGE,FACE+.010,.014,.004)
 
 # EFIS + MCP across the upper eyebrow, not floating in the centre of the MIP.
-plate('MCP face',1000,103,720,113)
+plate('MCP face',1000,103,720,113,GLARE)
 for u,label,name in [(695,'COURSE','courseLeft'),(825,'IAS / MACH','selectedSpeed'),
                      (947,'HEADING','selectedHeading'),(1060,'ALTITUDE','selectedAltitude'),
                      (1180,'VERT SPEED','verticalSpeed'),(1306,'COURSE','courseRight')]:
     text(name+' heading',label,u,57,6)
-    screen('mcp_'+name,u,75,68 if name not in ('courseLeft','courseRight') else 40,18,False)
+    screen('mcp_'+name,u,75,80 if name not in ('courseLeft','courseRight') else 46,21,False)
     # V/S is operated by the dedicated thumbwheel below; no inert knob.
     if name != 'verticalSpeed': knob(name,u,111,'',11,name)
 # Bank-angle limit: outer ring of the heading selector, 10-30 degrees.
@@ -273,7 +277,7 @@ lamp('FD FO MA',1312,140,'MA',13,9,DARK,'fdMasterFo')
 box('AP disconnect bar',1250,151,71,12,IVORY,FACE+.009)
 thumbwheel('Vertical speed wheel',1150,118,'verticalSpeed')
 for side,u,baro,rng,n in [('Captain',549,'baroLeft','rangeLeft','1'),('FO',1455,'baroRight','rangeRight','2')]:
-    plate(side+' EFIS',u,108,181,101)
+    plate(side+' EFIS',u,108,181,101,GLARE)
     for dx,label,id in [(-55,'MINS',None),(55,'BARO',baro),(-28,'MODE',None),(28,'RANGE',rng)]:
         knob(side+label,u+dx,91 if abs(dx)==55 else 123,label,8,id)
     # Outer selector legends and the centre push buttons of each EFIS knob.
@@ -291,7 +295,7 @@ for side,u,baro,rng,n in [('Captain',549,'baroLeft','rangeLeft','1'),('FO',1455,
     for dx,k in ((-74,n+' L'),(74,n+' R')):
         toggle(side+' VOR ADF '+k,u+dx,122,None,'VOR','ADF')
 for side,u in [('Captain',351),('FO',1650)]:
-    plate(side+' caution cluster',u,121,161,52)
+    plate(side+' caution cluster',u,121,161,52,GLARE)
     lamp(side+' fire',u-54,121,'FIRE\nWARN',25,30,RED,'fireTest')
     lamp(side+' master',u-17,121,'MASTER\nCAUTION',29,30,AMBER,'masterCaution')
     for row in range(2):
@@ -306,8 +310,8 @@ for name,u in [('pfdLeft',350),('ndLeft',625),('engine',1030),('ndRight',1375),(
 screen('systems',1030,776,237,165)
 for side,u in [('Captain',493),('FO',1510)]:
     plate(side+' display selectors',u,295,179,82)
-    knob(side+' main panel DU',u-39,310,'',12)
-    knob(side+' lower DU',u+39,310,'',12)
+    knob(side+' main panel DU',u-39,312,'',14)
+    knob(side+' lower DU',u+39,312,'',14)
     text(side+' main DU title','MAIN PANEL DUs',u-39,265,6)
     text(side+' lower DU title','LOWER DU',u+39,265,6)
     ring_legends(side+' main DU',u-39,310,21,['OUTBD PFD','NORM','ENG PRI','PFD','MFD'],-80,80,3.2)
@@ -316,7 +320,13 @@ for side,u in [('Captain',679),('FO',1340)]:
     plate(side+' AFDS alerts',u,287,152,47)
     for i,label in enumerate(['A/P','A/T','FMC']): lamp(side+label,u-46+i*23,282,label,17,18)
     knob(side+' test',u+53,286,'TEST',5)
-    lamp(side+' below GS',u+17,321,'BELOW G/S',41,16)
+    # NG warning row under the AFDS lights: BELOW G/S, TAKEOFF CONFIG and
+    # CABIN ALTITUDE (red), SPEED BRAKE ARMED / DO NOT ARM, STAB OUT OF TRIM.
+    row=[('below GS','BELOW\nG/S',AMBER),('takeoff config','TAKEOFF\nCONFIG',RED),
+         ('cabin altitude','CABIN\nALTITUDE',RED),('speedbrake','SPEED BRAKE\nDO NOT ARM',AMBER),
+         ('stab out of trim','STAB OUT\nOF TRIM',AMBER)]
+    for i,(key,label,material) in enumerate(row):
+        lamp(side+' '+key,u-60+i*30,332,label,28,15,material=material,size=3.2)
 for side,u in [('Captain',125),('FO',1880)]:
     # Real MIP: no 'CLOCK' / registration / limitation captions here.
     gauge(side+' CLOCK',u,447,43,'clock'+side,title=False)
@@ -328,16 +338,33 @@ plate('Standby top placard',833,281,111,89)
 screen('standby',832,416,61,66)
 knob('Standby BARO',870,445,'',7,'baroStandby')
 gauge('STANDBY RMI',833,526,40,title=False)
-plate('Autobrake controls',1000,271,198,110)
-knob('N1 set',945,260,'N1 SET',10)
-knob('Speed reference',1006,260,'SPD REF',10)
+# Engine display control panel (NG): N1 SET and SPD REF over the FUEL FLOW
+# RESET/RATE/USED switch and the MFD ENG / SYS / C/R buttons.
+plate('Autobrake controls',968,275,128,112)
+knob('N1 set',940,250,'N1 SET',10)
+knob('Speed reference',997,250,'SPD REF',10)
 # Outer selector positions (NG): N1 SET 2/1/AUTO/BOTH; SPD REF AUTO..SET.
-ring_legends('N1 set',945,260,17,['2','1','AUTO','BOTH'],-80,80,3.2)
-ring_legends('Speed reference',1006,260,17,['AUTO','V1','VR','WT','VREF','80','SET'],-120,120,2.8)
-knob('Autobrake',1063,284,'AUTO BRAKE',13,'autobrakeSelector')
-for i,label in enumerate(['RTO','OFF','1','2','3','MAX']): text('autobrake '+label,label,1029+i*13,256,4.5)
-lamp('Autobrake disarm',1062,235,'DISARM',33,16)
-gauge('FLAPS',1136,273,28,'flaps')
+ring_legends('N1 set',940,250,17,['2','1','AUTO','BOTH'],-80,80,3.2)
+ring_legends('Speed reference',997,250,17,['AUTO','V1','VR','WT','VREF','80','SET'],-120,120,2.8)
+toggle('Fuel flow',936,306,None,'USED','RESET','RATE')
+text('Fuel flow title','FUEL FLOW',936,323,3.4)
+text('MFD title','MFD',995,291,3.8)
+for i,label in enumerate(['ENG','SYS','C/R']): button('MFD '+label,973+i*22,309,label,None,19,15,latching=False)
+# AUTO BRAKE selector with DISARM above and ANTI SKID INOP below.
+plate('Autobrake selector plate',1065,275,64,112)
+knob('Autobrake',1065,284,'',13,'autobrakeSelector')
+text('Autobrake legend','AUTO BRAKE',1065,252,4.2)
+# Detents read round the knob, RTO lower left to MAX lower right.
+for i,label in enumerate(['RTO','OFF','1','2','3','MAX']):
+    a=math.radians(-125+250*i/5)
+    text('autobrake '+label,label,1065+math.sin(a)*22,284-math.cos(a)*22,3.4)
+lamp('Autobrake disarm',1065,236,'DISARM',33,14)
+lamp('Anti skid inop',1065,316,'ANTI SKID\nINOP',36,14,size=3.4)
+gauge('FLAPS',1136,262,26,'flaps',title=False)
+text('FLAPS title','FLAPS',1136,302,4.4)
+# LE FLAPS TRANSIT (amber) / EXT (green) under the flap position indicator.
+lamp('LE flaps transit',1121,322,'LE FLAPS\nTRANSIT',27,14,size=3.0)
+lamp('LE flaps ext',1151,322,'LE FLAPS\nEXT',27,14,material=DARK,status='leFlapsExt',size=3.0)
 plate('Gear strip',1213,429,67,350)
 for u,v,label in [(1213,244,'NOSE'),(1194,274,'LEFT'),(1232,274,'RIGHT')]: lamp('Gear '+label,u,v,label,21,22,material=DARK)
 box('Gear lever recess',1220,410,39,167,BLACK,FACE+.005,.004,.006)
@@ -358,13 +385,17 @@ for side,u in [('Captain',490),('FO',1640)]:
 for u in (235,1840):
     plate('Air outlet plate',u,686,100,69)
     for dx in (-23,23): disc('Eyeball air outlet rim',u+dx,689,17,METAL); disc('Eyeball air outlet',u+dx,689,12,BLACK,FACE+.009,.008)
-# Centre panel strip between the upper and lower DUs (NG): FUEL FLOW
-# RESET/RATE/USED toggle on the left, MFD ENG / SYS / C/R buttons on the right.
-plate('MFD strip',1030,668,237,34)
-toggle('Fuel flow',960,668,None,'USED','RESET','RATE')
-text('Fuel flow title','FUEL\nFLOW',932,668,3.6)
-text('MFD title','MFD',1035,668,3.8)
-for i,label in enumerate(['ENG','SYS','C/R']): button('MFD '+label,1065+i*32,668,label,None,26,18,latching=False)
+# GROUND PROXIMITY panel (F/O lower MIP): guarded FLAP / GEAR / TERR
+# INHIBIT switches, INOP light and SYS TEST (visual only; GPWS not modelled).
+plate('Ground proximity panel',1335,690,250,92)
+text('GPWS title','GROUND PROXIMITY',1335,655,5)
+lamp('GPWS inop',1240,688,'INOP',24,14,size=4)
+button('GPWS sys test',1240,718,'SYS\nTEST',None,24,20,latching=False)
+for i,label in enumerate(['FLAP','GEAR','TERR']):
+    gu=1290+i*45
+    toggle('GPWS '+label.lower()+' inhibit',gu,693,None,'NORM','INHIBIT')
+    box('GPWS '+label.lower()+' guard',gu,693,16,30,RED,FACE+.016,.004,.0012)
+    text('GPWS '+label.lower()+' title',label+' INHIBIT',gu,722,3.4)
 
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'assets/blender/front-panel.blend'))
 bpy.ops.object.select_all(action='SELECT')

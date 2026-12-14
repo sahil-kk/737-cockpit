@@ -10,6 +10,8 @@ import { playControlSound } from './controlSound';
 import { FONT } from './aftPanelKit';
 import { FLAP_DETENTS } from '@/simulation/AircraftState';
 
+/** Metres the deck and levers sit above the original datum (see build script). */
+export const QUADRANT_LIFT = .06;
 const PATH = '/models/throttle-quadrant.glb';
 
 /** Authored deck profile (build_throttle_quadrant.py): height above the
@@ -31,7 +33,7 @@ export const QUADRANT_LEGENDS: QuadrantLegend[] = [
   { text: 'STAB\nTRIM', x: -.075, y: .095, size: .0045 },
   { text: 'IDLE', x: 0, y: -.112, size: .0068 },
   { text: 'CUTOFF', x: 0, y: -.157, size: .0064 },
-  { text: 'ENG START LEVERS', x: 0, y: -.093, size: .0042 },
+  { text: 'ENG START LEVERS', x: 0, y: -.1025, size: .0038 },
   { text: 'STAB TRIM', x: .106, y: -.122, size: .0048 },
   { text: 'MAIN\nELECT', x: .090, y: -.134, size: .0034 },
   { text: 'AUTO\nPILOT', x: .122, y: -.134, size: .0034 },
@@ -131,7 +133,10 @@ export function ThrottleQuadrant() {
     void playControlSound(o.userData.controlType);
   };
   // Raised so the stab trim wheel axle is 437 mm above the floor (homebuilder sheet).
-  return <group position={[0, .462, -.3575]} rotation={[0, Math.PI, 0]}>
+  // The quadrant stands as a raised arched hump above the aft pedestal, its
+  // deck level with the trim wheel tops (reference): lifted 60 mm, with the
+  // trim wheels and housing foot lowered in the model to stay put.
+  return <group position={[0, .462 + QUADRANT_LIFT, -.3575]} rotation={[0, Math.PI, 0]}>
     <primitive object={model} onClick={click}
       onPointerOver={(e: ThreeEvent<PointerEvent>) => { if (control(e.object)) { e.stopPropagation(); document.body.style.cursor = 'pointer'; } }}
       onPointerOut={() => { document.body.style.cursor = 'default'; }} />

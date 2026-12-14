@@ -89,13 +89,32 @@ function OxygenPanel() {
   </Faceplate>;
 }
 
+function drawEltPanel(c: Ctx, w: number, h: number) {
+  plate(c, w, h);
+  text(c, 'ELT', 40, 12, 2.8, 'center', INK, 600);
+  text(c, 'ON', 58, 34, 2.3, 'left'); text(c, 'ARMED', 58, 56, 2.3, 'left');
+  text(c, 'ELT', 108, 24, 2.4);
+}
+
+/** Emergency locator transmitter: guarded ON / ARMED switch (shown ARMED) and
+ * its amber light. Fitted to many NGs; not modelled, visual only. */
+function EltPanel() {
+  return <Faceplate name="ELT_PANEL" x={-77.5} y={57} w={145} h={94} draw={drawEltPanel}>
+    <group position={[40, 45, 0]}><ToggleLever up={false} /></group>
+    {[-1, 1].map(side => <mesh key={side} position={[40 + side * 7.5, 45, 6]}>
+      <boxGeometry args={[1.4, 22, 12]} /><meshStandardMaterial color="#9b1c17" roughness={.5} /></mesh>)}
+    <Lamp at={[108, 38]} size={[22, 10]} label="ELT" color="amber" on={false} />
+  </Faceplate>;
+}
+
 /** F/O-side aft overhead: OXYGEN panel and blank DZUS plates. */
 export function AftOxygen() {
   return <group name="AFT_OXYGEN_PANEL" position={[-.155, AFT_OVERHEAD_POSITION_Y, AFT_OVERHEAD_POSITION_Z]}
     rotation={[AFT_OVERHEAD_ROTATION_X, 0, Math.PI]}>
     <group position={[0, 0, .004]}>
       <OxygenPanel />
-      {[[-77.5, 57, 94], [-77.5, -38, 94], [-77.5, -133, 94],
+      <EltPanel />
+      {[[-77.5, -38, 94], [-77.5, -133, 94],
         [77.5, 135.5, 89], [77.5, 45.5, 89], [77.5, -44.5, 89], [77.5, -134.5, 89]].map(([x, y, h]) =>
         <Faceplate key={`${x}${y}`} name="AFT_BLANK_PLATE" x={x} y={y} w={145} h={h} draw={(c, w, hh) => plate(c, w, hh)} />)}
     </group>

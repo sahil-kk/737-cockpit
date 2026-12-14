@@ -71,6 +71,9 @@ export const OVERHEAD_DEFAULTS = {
   evacCommand: 0, evacHornShutoff: 0,
   // Pedestal lighting: flood, panel and aft electronic panel dimmers (0–10).
   pedFlood: 0, pedPanel: 6, aftElecLight: 6,
+  // Aft overhead: EEC 1/2 alternate-action switches (1 ON = normal mode,
+  // 0 ALTN) and the SERVICE INTERPHONE switch.
+  eec1: 1, eec2: 1, serviceInterphone: 0,
 } satisfies Record<string, number>;
 export type OverheadControl = keyof typeof OVERHEAD_DEFAULTS;
 export const IRS_MODES = ['OFF', 'ALIGN', 'NAV', 'ATT'] as const;

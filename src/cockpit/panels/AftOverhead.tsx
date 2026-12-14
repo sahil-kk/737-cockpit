@@ -244,6 +244,61 @@ export function AftOverheadTray() {
   </group>;
 }
 
+function drawEnginePanel(c: Ctx, w: number, h: number) {
+  plate(c, w, h);
+  text(c, 'ENGINE', w / 2, 8, 2.8, 'center', undefined, 600);
+  line(c, w / 2, 14, w / 2, h - 8, '#eceee9', .5);
+  for (const [x, n] of [[w * .25, '1'], [w * .75, '2']] as const) {
+    text(c, n, x, 17, 2.6);
+    text(c, 'EEC', x, 64, 2.4);
+    text(c, 'ALTERNATE ACTION', x, 82, 1.7);
+  }
+}
+
+/** ENGINE panel (NG aft overhead): per engine, REVERSER and ENGINE CONTROL
+ * lights over the EEC alternate-action switch (ON = normal mode, ALTN lit
+ * amber in alternate). EEC modes and reverser/control faults are not modelled
+ * beyond the switch and its legends. */
+function EnginePanel() {
+  const aircraft = useAircraftStore();
+  const out = overheadOutputs(aircraft);
+  const c = aircraft.overhead.controls;
+  return <Faceplate name="ENGINE_PANEL" x={-77.5} y={-41} w={145} h={89} draw={drawEnginePanel}>
+    {([[36.25, 'eec1'], [108.75, 'eec2']] as const).map(([x, id]) => <group key={id}>
+      <Lamp at={[x, 27]} size={[24, 8]} label="REVERSER" color="amber" on={false} />
+      <Lamp at={[x, 38]} size={[24, 9]} label={'ENGINE\nCONTROL'} color="amber" on={false} />
+      <group name={`CTRL_${id}`} position={[x, 54, 0]} userData={{ controlId: id, controlType: 'button' }} {...hover}
+        onClick={e => { e.stopPropagation(); const st = useAircraftStore.getState();
+          operateControl(st, id, st.overhead.controls[id] ? 0 : 1); void playControlSound('toggle'); }}>
+        <Lamp at={[0, -2.6]} size={[16, 5.2]} label="ON" color="green" on={out.dc && !!c[id]} />
+        <Lamp at={[0, 2.6]} size={[16, 5.2]} label="ALTN" color="amber" on={out.dc && !c[id]} />
+      </group>
+    </group>)}
+  </Faceplate>;
+}
+
+function drawInterphonePanel(c: Ctx, w: number, h: number) {
+  plate(c, w, h);
+  text(c, 'SERVICE\nINTERPHONE', 36, 13, 2.4);
+  text(c, 'ON', 52, 30, 2.3, 'left'); text(c, 'OFF', 52, 52, 2.3, 'left');
+  line(c, 72, 8, 72, h - 8, '#eceee9', .5);
+  text(c, 'PSEU', 108, 13, 2.4);
+}
+
+/** SERVICE INTERPHONE switch and the PSEU light (proximity switch electronics
+ * unit fault; not modelled, so it stays dark). */
+function InterphonePanel() {
+  const on = useAircraftStore(s => s.overhead.controls.serviceInterphone);
+  return <Faceplate name="SERVICE_INTERPHONE_PANEL" x={77.5} y={75.5} w={145} h={69} draw={drawInterphonePanel}>
+    <group name="CTRL_serviceInterphone" position={[36, 41, 0]} userData={{ controlId: 'serviceInterphone', controlType: 'toggle' }} {...hover}
+      onClick={e => { e.stopPropagation(); const st = useAircraftStore.getState();
+        operateControl(st, 'serviceInterphone', st.overhead.controls.serviceInterphone ? 0 : 1); void playControlSound('toggle'); }}>
+      <ToggleLever up={!!on} />
+    </group>
+    <Lamp at={[108, 34]} size={[22, 10]} label="PSEU" color="amber" on={false} />
+  </Faceplate>;
+}
+
 /** Captain-side aft overhead, aft to forward: IRS display unit over the mode
  * select unit (outboard); flight recorder / warning test module, LE DEVICES
  * annunciator and blank DZUS plates (inboard). */
@@ -253,10 +308,10 @@ export function AftOverhead() {
     <group position={[0, 0, .004]}>
       <DisplayUnit />
       <ModeSelectUnit />
-      <Faceplate name="AFT_BLANK_PLATE" x={-77.5} y={-41} w={145} h={89} draw={(c, w, h) => plate(c, w, h)} />
+      <EnginePanel />
       <Faceplate name="AFT_BLANK_PLATE" x={-77.5} y={-133} w={145} h={93} draw={(c, w, h) => plate(c, w, h)} />
       <RecorderModule />
-      <Faceplate name="AFT_BLANK_PLATE" x={77.5} y={75.5} w={145} h={69} draw={(c, w, h) => plate(c, w, h)} />
+      <InterphonePanel />
       <LeDevicesPanel />
       <Faceplate name="AFT_BLANK_PLATE" x={77.5} y={-125} w={145} h={108} draw={(c, w, h) => plate(c, w, h)} />
     </group>
